@@ -33,6 +33,7 @@ RUN apt-get update \
     git \
     jq \
     librsvg2-bin \
+    mesa-vulkan-drivers \
     openssh-client \
     python3 \
     build-essential \
@@ -68,6 +69,8 @@ RUN playwright install --with-deps chromium \
   && printf 'age %s\n' "$(dpkg-query -W -f='${Version}' age)" >> /usr/local/share/image-versions.txt \
   && printf 'shellcheck %s\n' "$(dpkg-query -W -f='${Version}' shellcheck)" >> /usr/local/share/image-versions.txt \
   && printf 'rsvg-convert %s\n' "$(dpkg-query -W -f='${Version}' librsvg2-bin)" >> /usr/local/share/image-versions.txt \
+  && test -f /usr/share/vulkan/icd.d/radeon_icd.json \
+  && printf 'mesa-vulkan-drivers %s\n' "$(dpkg-query -W -f='${Version}' mesa-vulkan-drivers)" >> /usr/local/share/image-versions.txt \
   && cat /usr/local/share/image-versions.txt
 
 ENV CHROME_PATH=/usr/local/bin/chromium

@@ -142,6 +142,87 @@ Before adoption, stop and disable the old user Compose service if it is enabled.
 
 The installer is dormant: it does not enable the managed service. Follow the policy README to run the tests, then explicitly enable the service after verification. Host checks confirmed `EPERM` for explicit IPv4 and IPv6 binds to `5037`, `SUCCESS` for other binds, outbound ADB `OKAY`, and protection after container recreation. Reboot behavior remains untested.
 
+## Optional GPU Access
+
+Without a GPU, Chromium in the container has no hardware WebGL. This optional setting gives the container the host GPU render node `/dev/dri/renderD128`, so Chromium WebGL can use the AMD GPU through ANGLE (the Chromium graphics layer) on Vulkan with the Mesa RADV driver. The image installs `mesa-vulkan-drivers` for RADV. The setting applies to the Compose service only. Docker Sandboxes does not use it.
+
+GPU access is off by default. `compose.yaml` contains this entry:
+
+```yaml
+devices:
+  - ${OPENCODE_GPU_RENDER_NODE:-/dev/null}
+```
+
+When `OPENCODE_GPU_RENDER_NODE` is not set, the entry maps `/dev/null` onto itself. runc replaces its default `/dev/null` with a configured device of the same path, so this entry changes nothing and hosts without `/dev/dri` still start. Set the value only to `/dev/dri/renderD128`. Do not map `/dev/dri/card*` or the complete `/dev/dri` directory.
+
+The container user `node` maps to a host UID that is not in the host `render` group. The host installer gives that UID access with a POSIX ACL (access control list) entry on the render node. A udev rule applies the entry again after each device event and each reboot.
+
+Do these steps on the host:
+
+1. Make sure that the render node exists:
+
+   ```bash
+   ls -l /dev/dri/renderD128
+   ```
+
+   If the node does not exist, stop. Do not set `OPENCODE_GPU_RENDER_NODE`.
+
+2. Calculate the host UID of the container user with the [UID/GID mapping](#uidgid-mapping-setup) calculation. The commands use the example value `100999`.
+
+3. Install the ACL entry and the udev rule `/etc/udev/rules.d/99-openchamber-gpu.rules`:
+
+   ```bash
+   sudo bash gpu-passthrough/install.sh 100999
+   ```
+
+   The installer stops with an error and changes nothing when `/dev/dri/renderD128` does not exist. It also stops when `setfacl`, `getfacl`, or `udevadm` is missing, or when the ACL mask limits the new entry.
+
+4. Set the variable in `.env`:
+
+   ```bash
+   OPENCODE_GPU_RENDER_NODE=/dev/dri/renderD128
+   ```
+
+5. Rebuild the image and recreate the container with your startup controller. Without the optional ADB bind policy, use:
+
+   ```bash
+   docker compose build
+   docker compose up -d
+   ```
+
+   With the ADB bind policy, rebuild the image, then restart only `openchamber-managed.service`.
+
+6. Verify the renderer:
+
+   ```bash
+   docker compose exec -T opencode sh -s < gpu-passthrough/verify.sh
+   ```
+
+   The script reads `UNMASKED_RENDERER_WEBGL` through `WEBGL_debug_renderer_info` in headless Chromium. It passes only for an `AMD` or `RADV` string. It fails for `SwiftShader`, `llvmpipe`, or `lavapipe`, which are software renderers, and for a missing or inaccessible render node.
+
+Start Chromium with these flags to use the GPU:
+
+```text
+--use-angle=vulkan --ignore-gpu-blocklist
+```
+
+For Playwright, pass `args: ['--use-angle=vulkan', '--ignore-gpu-blocklist']` and `executablePath: process.env.CHROME_PATH`. The flags were tested only with the full Chromium build at `CHROME_PATH`, not with the Playwright headless shell. Do not add `--enable-features=Vulkan --disable-vulkan-surface`: with these flags, headless Chromium 159 did not finish in the test.
+
+Security impact:
+
+- The container gets only the render node. The render node permits GPU rendering and compute work. It does not permit display mode setting, so the container cannot control the host display.
+- Every process in the container can use the render node, including tools and downloaded code. The host GPU kernel driver becomes part of the attack surface. A container process can also use GPU memory or hang the GPU, which can affect the host desktop.
+- The ACL entry applies to the host UID, not to one container. Another container that maps to the same host UID also gets access.
+- `read_only`, `cap_drop: ALL`, and `no-new-privileges` do not change.
+
+To turn GPU access off, remove `OPENCODE_GPU_RENDER_NODE` from `.env` and recreate the container. To remove the host change, run:
+
+```bash
+sudo rm /etc/udev/rules.d/99-openchamber-gpu.rules
+sudo udevadm control --reload
+sudo setfacl -x u:100999 /dev/dri/renderD128
+```
+
 ## Run in Docker Sandboxes
 
 [Docker Sandboxes](https://docs.docker.com/ai/sandboxes/) runs a workload in a microVM, a small virtual machine with its own kernel. The `sbx` command-line tool controls the sandboxes. The kit descriptor `openchamber-isolated.yaml` replaces Compose for this path. The kit builds the `sandbox` stage of the `Dockerfile`.
@@ -311,8 +392,10 @@ install-android.sh            Java and Android tool installer
 tests/bootstrap.sh            Isolated bootstrap tests
 tests/android-install.sh      Isolated Android installer tests
 tests/android-runtime.sh      Disposable Android runtime checks
+tests/gpu-passthrough.sh      Isolated GPU access tests
 openchamber.service.example   Optional systemd user service
 adb-bind-policy/              Optional host ADB bind policy and managed service
+gpu-passthrough/              Optional GPU access host installer and container check
 ```
 
 ## Writable Home Storage
@@ -362,6 +445,7 @@ You can set these Compose variables in `.env`:
 - `IOS_SIGNING_DIR` (default `./ios-signing`)
 - `IOS_ARTIFACTS_DIR` (default `./ios-artifacts`)
 - `IOS_P12_PASSWORD_FILE` (default `./ios-signing/p12-password`)
+- `OPENCODE_GPU_RENDER_NODE` (optional; set `/dev/dri/renderD128` for [GPU access](#optional-gpu-access); unset by default)
 
 Do not store credentials in this repository.
 
@@ -432,9 +516,9 @@ Known snapshot limitations remain. The vendored codemap script mishandles `.giti
 
 The image uses Node.js 26 LTS on Debian 13 (trixie) through `node:26-trixie-slim`. The tag names the Debian release, so a later Debian release does not change the base without an edit. The image pins OpenChamber 2.8.1 (`@openchamber/web`) and OpenCode 2.4.3 (`@opencode/cli`). Each build installs the latest npm releases of Playwright and Quint (`@informalsystems/quint`). The build arguments `PLAYWRIGHT_VERSION` and `QUINT_VERSION` default to `latest`; an exact value in `--build-arg QUINT_VERSION=<version>` selects that version. npm verifies each package against the registry integrity hash. The build records each installed version in `/usr/local/share/image-versions.txt` and prints that file. The build requires Node >=24.14.0 before npm installation. The npm install allows the install scripts of `@opencode/cli` and `node-pty` explicitly through `--allow-scripts`.
 
-The system Python is 3.13 on Debian 13. A virtual environment created with the Debian 12 system Python 3.11, such as a `uv tool` environment, does not work after an upgrade from a Debian 12 image. Recreate it, for example with `uv tool install --reinstall <tool>`. Libraries that were extracted from Debian 12 packages into the home volume can also fail; install the matching Debian 13 package instead. The image installs the latest releases of `uv` and `uvx`, RTK OSS, `fff-mcp`, GitHub CLI `gh`, `gitleaks`, Claude Code `claude`, `actionlint`, `sops`, `cosign`, and Maestro in `/usr/local/bin`. Maestro uses `/opt/maestro` and the link `/usr/local/bin/maestro`. The image also installs the Debian packages `age`, `shellcheck`, and `librsvg2-bin`, which provides `rsvg-convert`. `install-tools.sh` supports release assets for Docker `TARGETARCH=amd64` or `arm64`, but the complete image accepts only `amd64` because of the Android SDK. The variables `UV_VERSION`, `RTK_VERSION`, `FFF_VERSION`, `GH_VERSION`, `GITLEAKS_VERSION`, `CLAUDE_VERSION`, `ACTIONLINT_VERSION`, `SOPS_VERSION`, `COSIGN_VERSION`, and `MAESTRO_VERSION` default to `latest`; an exact value without a leading `v` selects that release.
+The system Python is 3.13 on Debian 13. A virtual environment created with the Debian 12 system Python 3.11, such as a `uv tool` environment, does not work after an upgrade from a Debian 12 image. Recreate it, for example with `uv tool install --reinstall <tool>`. Libraries that were extracted from Debian 12 packages into the home volume can also fail; install the matching Debian 13 package instead. The image installs the latest releases of `uv` and `uvx`, RTK OSS, `fff-mcp`, GitHub CLI `gh`, `gitleaks`, Claude Code `claude`, `actionlint`, `sops`, `cosign`, and Maestro in `/usr/local/bin`. Maestro uses `/opt/maestro` and the link `/usr/local/bin/maestro`. The image also installs the Debian packages `age`, `shellcheck`, `librsvg2-bin`, which provides `rsvg-convert`, and `mesa-vulkan-drivers`, which provides the RADV Vulkan driver for [GPU access](#optional-gpu-access). `install-tools.sh` supports release assets for Docker `TARGETARCH=amd64` or `arm64`, but the complete image accepts only `amd64` because of the Android SDK. The variables `UV_VERSION`, `RTK_VERSION`, `FFF_VERSION`, `GH_VERSION`, `GITLEAKS_VERSION`, `CLAUDE_VERSION`, `ACTIONLINT_VERSION`, `SOPS_VERSION`, `COSIGN_VERSION`, and `MAESTRO_VERSION` default to `latest`; an exact value without a leading `v` selects that release.
 
-The installer resolves `latest` through the `https://github.com/<repository>/releases/latest` redirect, not the rate-limited GitHub API. Claude Code has no GitHub release; the installer reads the version from `https://downloads.claude.ai/claude-code-releases/latest`. The installer downloads the checksum data that each release publishes: `uv-<target>.tar.gz.sha256`, RTK `checksums.txt`, `fff-mcp-<target>.sha256`, the `gh` and `gitleaks` `*_checksums.txt` files, the Claude Code `manifest.json`, the `actionlint`, `sops`, and `cosign` checksum files, and the Maestro `checksums_sha256.txt`. It verifies every download against the line or manifest value for its exact asset name before extraction or installation. A missing checksum file, a missing or duplicate line, or a mismatch stops the build. The checksum files come from the same release as the downloads, so they detect damaged downloads but not a compromised release. The installer appends each resolved version to `/usr/local/share/image-versions.txt`. Debian records the `age`, `shellcheck`, and `librsvg2-bin` package versions in that file. RTK uses the `rtk-oss` release assets under the Apache License 2.0, not the commercial edition. The image retains the archive's `LICENSE` at `/usr/local/share/licenses/rtk/LICENSE` with mode `0644`. The build checks that `rtk hook opencode --help` succeeds. This help check does not install a hook or modify user configuration. The bundled `rtk` skill and `plugins/rtk.ts` come from RTK OSS 1.0.0 and do not change when a build installs a newer RTK. The image retains the `gh` archive's `LICENSE` at `/usr/local/share/licenses/gh/LICENSE` with mode `0644`. The image does not contain GitHub authentication. Run `gh auth login` at runtime; `gh` stores its state in `/home/node/.config/gh` in the home volume. The image retains the `gitleaks` archive's `LICENSE` at `/usr/local/share/licenses/gitleaks/LICENSE` with mode `0644`. It retains the `actionlint` archive's `LICENSE.txt` at `/usr/local/share/licenses/actionlint/LICENSE.txt` with mode `0644`. The `sops` and `cosign` downloads are raw binaries with no license file in the release asset, like `fff-mcp`. Claude Code is proprietary and has no license file. The Maestro archive has no license file. The image sets `DISABLE_AUTOUPDATER=1`, because `/usr/local` is read-only at runtime and the installed Claude Code cannot replace itself. Maestro needs Java 17 or later; the image installs Temurin 25 later in the build.
+The installer resolves `latest` through the `https://github.com/<repository>/releases/latest` redirect, not the rate-limited GitHub API. Claude Code has no GitHub release; the installer reads the version from `https://downloads.claude.ai/claude-code-releases/latest`. The installer downloads the checksum data that each release publishes: `uv-<target>.tar.gz.sha256`, RTK `checksums.txt`, `fff-mcp-<target>.sha256`, the `gh` and `gitleaks` `*_checksums.txt` files, the Claude Code `manifest.json`, the `actionlint`, `sops`, and `cosign` checksum files, and the Maestro `checksums_sha256.txt`. It verifies every download against the line or manifest value for its exact asset name before extraction or installation. A missing checksum file, a missing or duplicate line, or a mismatch stops the build. The checksum files come from the same release as the downloads, so they detect damaged downloads but not a compromised release. The installer appends each resolved version to `/usr/local/share/image-versions.txt`. Debian records the `age`, `shellcheck`, `librsvg2-bin`, and `mesa-vulkan-drivers` package versions in that file. The build checks that the RADV driver manifest `/usr/share/vulkan/icd.d/radeon_icd.json` exists. RTK uses the `rtk-oss` release assets under the Apache License 2.0, not the commercial edition. The image retains the archive's `LICENSE` at `/usr/local/share/licenses/rtk/LICENSE` with mode `0644`. The build checks that `rtk hook opencode --help` succeeds. This help check does not install a hook or modify user configuration. The bundled `rtk` skill and `plugins/rtk.ts` come from RTK OSS 1.0.0 and do not change when a build installs a newer RTK. The image retains the `gh` archive's `LICENSE` at `/usr/local/share/licenses/gh/LICENSE` with mode `0644`. The image does not contain GitHub authentication. Run `gh auth login` at runtime; `gh` stores its state in `/home/node/.config/gh` in the home volume. The image retains the `gitleaks` archive's `LICENSE` at `/usr/local/share/licenses/gitleaks/LICENSE` with mode `0644`. It retains the `actionlint` archive's `LICENSE.txt` at `/usr/local/share/licenses/actionlint/LICENSE.txt` with mode `0644`. The `sops` and `cosign` downloads are raw binaries with no license file in the release asset, like `fff-mcp`. Claude Code is proprietary and has no license file. The Maestro archive has no license file. The image sets `DISABLE_AUTOUPDATER=1`, because `/usr/local` is read-only at runtime and the installed Claude Code cannot replace itself. Maestro needs Java 17 or later; the image installs Temurin 25 later in the build.
 
 The image installs the Playwright command-line tool through npm. The build runs `playwright install --with-deps chromium`, which installs the Chromium system libraries and the Chromium, Chromium headless shell, and FFmpeg builds of that Playwright version (approximately 680 MB for Playwright 1.64.1) into `PLAYWRIGHT_BROWSERS_PATH=/opt/ms-playwright`. `/usr/local/bin/chromium` links to that Chromium, and `CHROME_PATH` names the link. `image-versions.txt` records the Chromium version. The root file system is read-only at runtime, so `playwright install` cannot add browser builds. A project must use the Playwright version in `image-versions.txt` to find a browser build. A project with another Playwright version must pass `executablePath: process.env.CHROME_PATH` when it launches Chromium. Chromium in the container needs `--no-sandbox`; Playwright adds it by default. The system libraries make an `LD_LIBRARY_PATH` setting unnecessary. A rebuild installs the latest Playwright and its browser build.
 
@@ -496,6 +580,8 @@ security_opt:
 ```
 
 `init: true` runs Docker's init process as PID 1. It reaps ended child processes, so zombie processes do not fill `pids_limit`.
+
+The service maps no host device by default. The optional [GPU access](#optional-gpu-access) maps only the render node `/dev/dri/renderD128`.
 
 The root filesystem remains read-only. Docker named volumes make `/home/node` and `/opt/android-sdk` writable. The container uses temporary filesystems for `/tmp` and `/run`. Other `/opt` tools remain read-only. It uses bind mounts for the plugin cache, workspace, OpenCode configuration, and OpenCode data. The plugin cache and SDK volume permit downloaded code to run.
 
@@ -589,8 +675,11 @@ Run the narrow startup tests without Docker:
 sh tests/bootstrap.sh
 sh tests/install-tools.sh
 sh tests/android-install.sh
+sh tests/gpu-passthrough.sh
 node --test tests/rtk-plugin.mjs
 ```
+
+The GPU test checks the opt-in `compose.yaml` entry, `.env.example`, and the `Dockerfile` package. It runs `gpu-passthrough/install.sh` against a temporary root with stub `id`, `setfacl`, `getfacl`, and `udevadm` commands, and `/dev/null` as the stand-in render node. It runs `gpu-passthrough/verify.sh` with a stub Chromium that prints fixed renderer strings. It does not use a GPU.
 
 The tests use temporary configuration, data, and cache directories. They use a stub `openchamber` command and fixed example contents. They do not validate Docker builds or the running applications.
 

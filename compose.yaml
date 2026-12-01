@@ -25,6 +25,11 @@ services:
     mem_limit: ${OPENCODE_MEMORY:-20g}
     memswap_limit: ${OPENCODE_MEMORY_SWAP:-28g}
     cpus: ${OPENCODE_CPUS:-12}
+    # Opt-in GPU access: set OPENCODE_GPU_RENDER_NODE=/dev/dri/renderD128 in .env.
+    # The default maps /dev/null onto itself; runc replaces its default /dev/null
+    # with this entry, so hosts without a render node still start.
+    devices:
+      - ${OPENCODE_GPU_RENDER_NODE:-/dev/null}
     tmpfs:
       - /tmp:rw,exec,nosuid,nodev,size=${OPENCODE_TMP_SIZE:-1g}
       - /run:rw,nosuid,nodev,size=${OPENCODE_RUN_SIZE:-1g}

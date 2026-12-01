@@ -16,3 +16,5 @@
 !/install-android.sh
 !/adb-bind-policy/
 !/adb-bind-policy/**
+!/gpu-passthrough/
+!/gpu-passthrough/**
