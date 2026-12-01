@@ -21,6 +21,42 @@ grep -Fxq '# OPENCODE_GPU_RENDER_NODE=/dev/dri/renderD128' "$root/.env.example" 
 grep -Fxq '    mesa-vulkan-drivers \' "$root/Dockerfile" || fail 'Dockerfile does not install mesa-vulkan-drivers'
 grep -Fq 'test -f /usr/share/vulkan/icd.d/radeon_icd.json' "$root/Dockerfile" || fail 'Dockerfile does not check the RADV ICD'
 
+# Sysfs: rootless Docker with host networking drops binds under /sys, so the
+# binds target /opt/host-sys and the image links /sys/dev and /sys/devices there.
+grep -Fxq '# OPENCODE_GPU_SYSFS=/sys' "$root/.env.example" || fail '.env.example has no commented GPU sysfs setting'
+! grep -Eq '^OPENCODE_GPU_SYSFS=' "$root/.env.example" || fail '.env.example must leave GPU sysfs off'
+grep -Fxq 'COPY gpu-passthrough/sysfs/ /sys/' "$root/Dockerfile" || fail 'Dockerfile does not copy the sysfs links'
+[ "$(readlink "$root/gpu-passthrough/sysfs/dev")" = ../opt/host-sys/dev ] || fail 'gpu-passthrough/sysfs/dev has the wrong target'
+[ "$(readlink "$root/gpu-passthrough/sysfs/devices")" = ../opt/host-sys/devices ] || fail 'gpu-passthrough/sysfs/devices has the wrong target'
+[ "$(cd "$root/gpu-passthrough/no-sysfs" && find . -mindepth 1 | sort | tr '\n' ' ')" = './dev ./dev/char ./dev/char/.gitkeep ./devices ./devices/.gitkeep ' ] \
+  || fail 'gpu-passthrough/no-sysfs must contain only the empty bind sources'
+
+# Interpolate ${NAME:-default} like Compose for the GPU entries only.
+render_gpu() {
+  awk '/OPENCODE_GPU_/ && !/^ *#/ {
+    while (match($0, /\$\{[A-Z_]+:-[^}]*\}/)) {
+      spec = substr($0, RSTART + 2, RLENGTH - 3)
+      split(spec, part, ":-")
+      value = (part[1] in ENVIRON && ENVIRON[part[1]] != "") ? ENVIRON[part[1]] : part[2]
+      $0 = substr($0, 1, RSTART - 1) value substr($0, RSTART + RLENGTH)
+    }
+    print
+  }' "$root/compose.yaml"
+}
+rendered_off=$(unset OPENCODE_GPU_RENDER_NODE OPENCODE_GPU_SYSFS; render_gpu)
+[ "$rendered_off" = "$(printf '%s\n' \
+  '      - /dev/null' \
+  '      - ./gpu-passthrough/no-sysfs/dev/char:/opt/host-sys/dev/char:ro' \
+  '      - ./gpu-passthrough/no-sysfs/devices:/opt/host-sys/devices:ro')" ] \
+  || fail "unexpected GPU-off entries: $rendered_off"
+rendered_on=$(OPENCODE_GPU_RENDER_NODE=/dev/dri/renderD128 OPENCODE_GPU_SYSFS=/sys render_gpu)
+[ "$rendered_on" = "$(printf '%s\n' \
+  '      - /dev/dri/renderD128' \
+  '      - /sys/dev/char:/opt/host-sys/dev/char:ro' \
+  '      - /sys/devices:/opt/host-sys/devices:ro')" ] \
+  || fail "unexpected GPU-on entries: $rendered_on"
+printf 'GPU off:\n%s\nGPU on:\n%s\n' "$rendered_off" "$rendered_on"
+
 # Host installer: stub commands log their arguments.
 mkdir -p "$temporary/bin"
 for command in setfacl udevadm; do
@@ -79,6 +115,41 @@ chmod +x "$temporary/bin/chrome"
 verify_gpu() {
   STUB_RENDERER=$1 GPU_PASSTHROUGH_ROOT="$host" CHROME_PATH="$temporary/bin/chrome" sh "$root/gpu-passthrough/verify.sh" > "$temporary/out" 2>&1
 }
+
+expect_verify_failure() {
+  message=$1
+  if verify_gpu 'ANGLE (AMD, RADV PHOENIX)'; then
+    fail "verify accepted: $message"
+  fi
+  grep -Fq "$message" "$temporary/out" || { cat "$temporary/out" >&2; fail "missing message: $message"; }
+}
+
+# Container sysfs: the image links from the repository, and the bind targets
+# under /opt/host-sys with the link layout of a host AMD render node. The link
+# texts are fixed host values, so the test checks that they still resolve
+# through /opt/host-sys.
+expect_verify_failure '/sys/dev is missing. Rebuild the image'
+mkdir -p "$host/sys" "$host/opt/host-sys/dev/char" "$host/opt/host-sys/devices"
+cp -P "$root/gpu-passthrough/sysfs/dev" "$root/gpu-passthrough/sysfs/devices" "$host/sys/"
+expect_verify_failure '/sys/dev/char/226:128 is missing. Set OPENCODE_GPU_SYSFS=/sys'
+pci=$host/opt/host-sys/devices/pci0000:00/0000:00:08.1/0000:c5:00.0
+mkdir -p "$pci/drm/renderD128"
+ln -s ../../devices/pci0000:00/0000:00:08.1/0000:c5:00.0/drm/renderD128 "$host/opt/host-sys/dev/char/226:128"
+ln -s ../../../0000:c5:00.0 "$pci/drm/renderD128/device"
+ln -s ../../../../bus/pci "$pci/subsystem"
+printf '%s\n' 'DRIVER=amdgpu' 'PCI_SLOT_NAME=0000:c5:00.0' > "$pci/uevent"
+echo 0x1002 > "$pci/vendor"
+echo 0x15bf > "$pci/device"
+echo 0x1043 > "$pci/subsystem_vendor"
+echo 0x1f63 > "$pci/subsystem_device"
+[ "$(readlink -f "$host/sys/dev/char/226:128/device/vendor")" = "$pci/vendor" ] \
+  || fail 'the /sys/dev link does not resolve to the PCI device through /opt/host-sys'
+echo 0x8086 > "$pci/vendor"
+expect_verify_failure 'not an AMD GPU (PCI vendor 0x8086'
+echo 0x1002 > "$pci/vendor"
+rm "$pci/subsystem_device"
+expect_verify_failure 'subsystem_device is not readable'
+echo 0x1f63 > "$pci/subsystem_device"
 
 verify_gpu 'ANGLE (AMD, Vulkan 1.4.305 (AMD Radeon 780M Graphics (RADV PHOENIX) (0x000015BF)), radv)' \
   || { cat "$temporary/out" >&2; fail 'verify rejected the RADV renderer'; }

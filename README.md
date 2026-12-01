@@ -155,6 +155,16 @@ devices:
 
 When `OPENCODE_GPU_RENDER_NODE` is not set, the entry maps `/dev/null` onto itself. runc replaces its default `/dev/null` with a configured device of the same path, so this entry changes nothing and hosts without `/dev/dri` still start. Set the value only to `/dev/dri/renderD128`. Do not map `/dev/dri/card*` or the complete `/dev/dri` directory.
 
+RADV also needs sysfs. libdrm `drmGetDevices2()` reads `/sys/dev/char/226:128/device` to find the PCI bus, vendor, and device of the render node. If these entries are missing, libdrm skips the node, RADV reports no physical device, and Chromium falls back to the `llvmpipe` software renderer. Rootless Docker with `network_mode: host` cannot mount sysfs, because the container user namespace does not own the host network namespace. The daemon then removes every mount under `/sys` except `/sys/fs/cgroup`, including bind mounts from `compose.yaml` (`removeSysfs` in moby `daemon/internal/rootless/specconv`). So the image contains the relative links `/sys/dev -> ../opt/host-sys/dev` and `/sys/devices -> ../opt/host-sys/devices`, and `compose.yaml` contains these read-only bind mounts:
+
+```yaml
+volumes:
+  - ${OPENCODE_GPU_SYSFS:-./gpu-passthrough/no-sysfs}/dev/char:/opt/host-sys/dev/char:ro
+  - ${OPENCODE_GPU_SYSFS:-./gpu-passthrough/no-sysfs}/devices:/opt/host-sys/devices:ro
+```
+
+When `OPENCODE_GPU_SYSFS` is not set, the mounts use empty directories from this repository. When Docker mounts a real sysfs at `/sys`, for example with rootful Docker or without host networking, that mount hides the links and the bind mounts have no effect. Set the value only to `/sys`.
+
 The container user `node` maps to a host UID that is not in the host `render` group. The host installer gives that UID access with a POSIX ACL (access control list) entry on the render node. A udev rule applies the entry again after each device event and each reboot.
 
 Do these steps on the host:
@@ -177,13 +187,14 @@ Do these steps on the host:
 
    The installer stops with an error and changes nothing when `/dev/dri/renderD128` does not exist. It also stops when `setfacl`, `getfacl`, or `udevadm` is missing, or when the ACL mask limits the new entry.
 
-4. Set the variable in `.env`:
+4. Set the variables in `.env`:
 
    ```bash
    OPENCODE_GPU_RENDER_NODE=/dev/dri/renderD128
+   OPENCODE_GPU_SYSFS=/sys
    ```
 
-5. Rebuild the image and recreate the container with your startup controller. Without the optional ADB bind policy, use:
+5. Rebuild the image and recreate the container with your startup controller. The rebuild adds the `/sys` links. Without the optional ADB bind policy, use:
 
    ```bash
    docker compose build
@@ -198,7 +209,7 @@ Do these steps on the host:
    docker compose exec -T opencode sh -s < gpu-passthrough/verify.sh
    ```
 
-   The script reads `UNMASKED_RENDERER_WEBGL` through `WEBGL_debug_renderer_info` in headless Chromium. It passes only for an `AMD` or `RADV` string. It fails for `SwiftShader`, `llvmpipe`, or `lavapipe`, which are software renderers, and for a missing or inaccessible render node.
+   The script reads `UNMASKED_RENDERER_WEBGL` through `WEBGL_debug_renderer_info` in headless Chromium. It passes only for an `AMD` or `RADV` string. It fails for `SwiftShader`, `llvmpipe`, or `lavapipe`, which are software renderers, and for a missing or inaccessible render node. Before it starts Chromium, it checks the sysfs entries that libdrm reads. It fails when `/sys/dev` is missing (rebuild the image), when `/sys/dev/char/226:128` is missing (set `OPENCODE_GPU_SYSFS`), when a PCI file is not readable, or when the PCI vendor is not AMD `0x1002`.
 
 Start Chromium with these flags to use the GPU:
 
@@ -213,9 +224,10 @@ Security impact:
 - The container gets only the render node. The render node permits GPU rendering and compute work. It does not permit display mode setting, so the container cannot control the host display.
 - Every process in the container can use the render node, including tools and downloaded code. The host GPU kernel driver becomes part of the attack surface. A container process can also use GPU memory or hang the GPU, which can affect the host desktop.
 - The ACL entry applies to the host UID, not to one container. Another container that maps to the same host UID also gets access.
+- `OPENCODE_GPU_SYSFS` makes host `/sys/dev/char` and `/sys/devices` readable in the container. The container cannot write to them. Every process in the container can read the device attributes that the host permits for all users: PCI and USB vendor, product, and serial attributes, the hardware model and firmware version under `/sys/devices/virtual/dmi/id` (the serial number files there are readable only by root), CPU topology, frequency, and vulnerability status, network interface names and MAC addresses, block device models and sizes, battery, thermal, and input device information. It does not expose host files, `/sys/fs/cgroup`, `/sys/kernel`, `/sys/firmware`, or `/sys/module`.
 - `read_only`, `cap_drop: ALL`, and `no-new-privileges` do not change.
 
-To turn GPU access off, remove `OPENCODE_GPU_RENDER_NODE` from `.env` and recreate the container. To remove the host change, run:
+To turn GPU access off, remove `OPENCODE_GPU_RENDER_NODE` and `OPENCODE_GPU_SYSFS` from `.env` and recreate the container. To remove the host change, run:
 
 ```bash
 sudo rm /etc/udev/rules.d/99-openchamber-gpu.rules
@@ -395,7 +407,7 @@ tests/android-runtime.sh      Disposable Android runtime checks
 tests/gpu-passthrough.sh      Isolated GPU access tests
 openchamber.service.example   Optional systemd user service
 adb-bind-policy/              Optional host ADB bind policy and managed service
-gpu-passthrough/              Optional GPU access host installer and container check
+gpu-passthrough/              Optional GPU access host installer, container check, and sysfs links
 ```
 
 ## Writable Home Storage
@@ -446,6 +458,7 @@ You can set these Compose variables in `.env`:
 - `IOS_ARTIFACTS_DIR` (default `./ios-artifacts`)
 - `IOS_P12_PASSWORD_FILE` (default `./ios-signing/p12-password`)
 - `OPENCODE_GPU_RENDER_NODE` (optional; set `/dev/dri/renderD128` for [GPU access](#optional-gpu-access); unset by default)
+- `OPENCODE_GPU_SYSFS` (optional; set `/sys` for [GPU access](#optional-gpu-access); unset by default)
 
 Do not store credentials in this repository.
 
@@ -581,7 +594,7 @@ security_opt:
 
 `init: true` runs Docker's init process as PID 1. It reaps ended child processes, so zombie processes do not fill `pids_limit`.
 
-The service maps no host device by default. The optional [GPU access](#optional-gpu-access) maps only the render node `/dev/dri/renderD128`.
+The service maps no host device by default. The optional [GPU access](#optional-gpu-access) maps only the render node `/dev/dri/renderD128` and binds host `/sys/dev/char` and `/sys/devices` read-only.
 
 The root filesystem remains read-only. Docker named volumes make `/home/node` and `/opt/android-sdk` writable. The container uses temporary filesystems for `/tmp` and `/run`. Other `/opt` tools remain read-only. It uses bind mounts for the plugin cache, workspace, OpenCode configuration, and OpenCode data. The plugin cache and SDK volume permit downloaded code to run.
 
@@ -679,7 +692,7 @@ sh tests/gpu-passthrough.sh
 node --test tests/rtk-plugin.mjs
 ```
 
-The GPU test checks the opt-in `compose.yaml` entry, `.env.example`, and the `Dockerfile` package. It runs `gpu-passthrough/install.sh` against a temporary root with stub `id`, `setfacl`, `getfacl`, and `udevadm` commands, and `/dev/null` as the stand-in render node. It runs `gpu-passthrough/verify.sh` with a stub Chromium that prints fixed renderer strings. It does not use a GPU.
+The GPU test checks the opt-in `compose.yaml` entries, `.env.example`, the `Dockerfile` package, and the `/sys` links. It interpolates the GPU entries of `compose.yaml` with GPU access off and on and compares them with fixed values. It runs `gpu-passthrough/install.sh` against a temporary root with stub `id`, `setfacl`, `getfacl`, and `udevadm` commands, and `/dev/null` as the stand-in render node. It runs `gpu-passthrough/verify.sh` with a stub Chromium that prints fixed renderer strings and a temporary sysfs tree with the link layout of a host AMD render node. It does not use a GPU.
 
 The tests use temporary configuration, data, and cache directories. They use a stub `openchamber` command and fixed example contents. They do not validate Docker builds or the running applications.
 

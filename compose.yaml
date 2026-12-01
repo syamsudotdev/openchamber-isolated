@@ -43,6 +43,12 @@ services:
       - ${HOME}/.local/share/usbmux-relay:/run/usbmux-relay
       - ${IOS_SIGNING_DIR:-./ios-signing}:/home/node/ios-signing:ro
       - ${IOS_ARTIFACTS_DIR:-./ios-artifacts}:/home/node/ios-artifacts
+      # Opt-in GPU sysfs for libdrm: set OPENCODE_GPU_SYSFS=/sys in .env.
+      # Rootless Docker with host networking drops bind mounts under /sys, so
+      # the image links /sys/dev and /sys/devices to these targets. The default
+      # binds empty repository directories.
+      - ${OPENCODE_GPU_SYSFS:-./gpu-passthrough/no-sysfs}/dev/char:/opt/host-sys/dev/char:ro
+      - ${OPENCODE_GPU_SYSFS:-./gpu-passthrough/no-sysfs}/devices:/opt/host-sys/devices:ro
     secrets:
       - ios_p12_password
     stdin_open: true
