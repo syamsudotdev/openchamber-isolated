@@ -10,7 +10,6 @@ Status: <implementation state>. <Decision state, for example "All decisions are 
 ## Bottom line
 
 - <3 to 7 bullets: the contract change, the behavior change, the trigger, the highest risk with `file:line`.>
-- <State whether the Quint rule applies, with a one-sentence reason.>
 
 ## 1. Decisions
 
@@ -61,15 +60,7 @@ Status: <implementation state>. <Decision state, for example "All decisions are 
 
 <Add a backend or other-team change as a separate sentence after the list.>
 
-## 6. State model (Quint)
-
-<Only when the Quint rule applies. Specification path, the plan to run each invariant with a seed, and this table.>
-
-| Invariant | Rule |
-|---|---|
-| `<name>` | <rule> |
-
-## 7. Verification
+## 6. Verification
 
 **Unit tests:** <harness, fakes, fixtures>. Write expected values from this brief, not from test output. For each new test, record a failure against a temporary fault, then a pass after you restore the code.
 
@@ -81,23 +72,23 @@ Status: <implementation state>. <Decision state, for example "All decisions are 
 
 **Manual QA:** <where the QA cases are, P0 cases, existing end-to-end flows, missing flows>.
 
-## 8. Known trade-offs and mitigations
+## 7. Known trade-offs and mitigations
 
 | # | Trade-off or risk | Mitigation | Owner |
 |---|---|---|---|
 | 1 | **<Label>:** <trade-off, risk or "Defect today: ..."> | <change number, test or accepted decision> | <team> |
 
-## 9. Out of scope
+## 8. Out of scope
 
 - <Item, with the reason.>
 
-## 10. Estimate (assumption, not measured)
+## 9. Estimate (assumption, not measured)
 
 | Work | Estimate |
 |---|---|
 | <work item> | approximately <value> |
 
-## 11. Decision record: <topic>
+## 10. Decision record: <topic>
 
 <The earlier instruction or reading, the correction, and the final decision.>
 ````

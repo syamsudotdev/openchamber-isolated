@@ -5,7 +5,6 @@ FROM node:26-trixie-slim AS openchamber
 ARG OPENCODE_VERSION=2.4.3
 ARG OPENCHAMBER_VERSION=2.8.2
 ARG PLAYWRIGHT_VERSION=latest
-ARG QUINT_VERSION=latest
 ARG UV_VERSION=latest
 ARG RTK_VERSION=latest
 ARG FFF_VERSION=latest
@@ -47,13 +46,12 @@ RUN node -e 'const [major, minor] = process.versions.node.split(".").map(Number)
     "@opencode/cli@${OPENCODE_VERSION}" \
     "@openchamber/web@${OPENCHAMBER_VERSION}" \
     "playwright@${PLAYWRIGHT_VERSION}" \
-    "@informalsystems/quint@${QUINT_VERSION}" \
   && npm cache clean --force \
   && mkdir -p /usr/local/share \
   && npm ls -g --depth=0 --json \
-    | jq -r '.dependencies | to_entries[] | select(.key | IN("@opencode/cli", "@openchamber/web", "playwright", "@informalsystems/quint")) | "\(.key) \(.value.version)"' \
+    | jq -r '.dependencies | to_entries[] | select(.key | IN("@opencode/cli", "@openchamber/web", "playwright")) | "\(.key) \(.value.version)"' \
     >> /usr/local/share/image-versions.txt \
-  && test "$(wc -l < /usr/local/share/image-versions.txt)" -eq 4
+  && test "$(wc -l < /usr/local/share/image-versions.txt)" -eq 3
 
 ENV PLAYWRIGHT_BROWSERS_PATH=/opt/ms-playwright
 
