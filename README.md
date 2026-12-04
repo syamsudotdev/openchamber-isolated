@@ -444,7 +444,6 @@ You can set these Compose variables in `.env`:
 - `OPENCHAMBER_UI_PASSWORD` (required)
 - `OPENCHAMBER_PORT` (default `3000`; set a different port for each instance on the same host, because Compose uses host networking)
 - `FIGMA_API_KEY` (optional; add it to `.env` for the Figma integration; defaults to an empty value)
-- `ALIBABA99_BASE_URL` (optional; the OpenAI-compatible endpoint of the `alibaba99` provider in `opencode.jsonc`; defaults to an empty value)
 - `OPENCODE_CACHE`
 - `OPENCODE_WORKSPACE`
 - `OPENCODE_CONFIG`
@@ -489,7 +488,7 @@ Read the password only as `openssl … -passin file:/run/secrets/ios_p12_passwor
 
 The image bundles root `opencode.jsonc` and the files in `bootstrap/opencode/`. The bundle includes agents, skills, and their nested assets. Startup copies missing files recursively into `OPENCODE_CONFIG_DIR`.
 
-The bundled `opencode.jsonc` adds the remote Atlassian MCP server and the local Figma MCP server (`figma-developer-mcp@0.13.2` through `npx`, with `FIGMA_API_KEY`). The Atlassian server asks for sign-in at runtime. It also loads the `agent-formal-verify@0.4.12` plugin and defines the OpenAI-compatible `alibaba99` provider, whose `baseURL` comes from `ALIBABA99_BASE_URL`. Connect the provider key at runtime. The bundled `oh-my-opencode-slim.json` selects the `claude` preset by default and keeps the `openai` preset.
+The bundled `opencode.jsonc` adds the remote Atlassian MCP server and the local Figma MCP server (`figma-developer-mcp@0.13.2` through `npx`, with `FIGMA_API_KEY`). The Atlassian server asks for sign-in at runtime. It also loads the `agent-formal-verify@0.4.12` plugin. The bundled `oh-my-opencode-slim.json` selects the `claude` preset by default and keeps the `openai` preset.
 
 The bundled skills are grouped in context folders under `skills/`: `agent-workflow`, `android`, `apple`, `code-quality`, `formal-methods`, `kotlin-footguns`, `ui-design`, and `writing`. OpenCode version 2.4.1 finds a skill in any folder up to six levels below `skills/` and uses the name of the folder that holds `SKILL.md` as the skill name, so the group folder does not change a skill name. A group folder must not contain its own `SKILL.md`. Keep each `*-footguns` skill in the same folder as `footgun-scan`, because `footgun-scan/scripts/scan.py` finds trap files in its sibling folders.
 
