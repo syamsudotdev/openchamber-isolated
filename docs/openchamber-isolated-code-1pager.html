@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isolated OpenChamber: how the code is organized</title>
+<style>
+:root{
+  --bg:#f7f5f0; --ink:#1b1f27; --muted:#4f5664; --line:#d9d4c8;
+  --core:#1d4ed8; --core-bg:#e6edff;
+  --host:#b45309; --host-bg:#fdf0e1;
+  --ext:#6d28d9; --ext-bg:#f0e9ff;
+  --store:#047857; --store-bg:#e3f5ee;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+main{max-width:1320px;margin:0 auto;padding:24px 36px 14px;display:flex;flex-direction:column;gap:14px;min-height:100vh}
+header h1{margin:0;font-size:2.1rem;letter-spacing:-.02em;font-weight:800}
+header h1 span{color:var(--core)}
+header p{margin:6px 0 0;font-size:1.05rem;color:var(--muted);max-width:70ch}
+.diagram{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 18px 8px;overflow-x:auto}
+.diagram svg{display:block;width:100%;min-width:860px;height:auto;max-height:400px}
+.hint{display:none;font-size:.8rem;color:var(--muted);margin:4px 2px 0}
+@media (max-width:900px){.hint{display:block}}
+.row{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}
+.panel{background:#fff;border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;padding:12px 16px}
+.panel h2{margin:0 0 8px;font-size:1rem}
+.panel h2 small{font-weight:400;color:var(--muted);font-size:.85rem}
+.bar{display:flex;height:30px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.bar div{height:100%}
+.keys{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;font-size:.85rem;color:#2c323d}
+.keys i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.keys b{font-variant-numeric:tabular-nums}
+.cap{margin:8px 0 0;font-size:.88rem;color:var(--ink);font-weight:600}
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 18px;margin:0;padding:0;list-style:none}
+.skills li{display:grid;grid-template-columns:7.5em 1fr 1.8em;align-items:center;gap:6px;font-size:.84rem}
+.skills span.t{height:11px;border-radius:3px;background:var(--ext);width:var(--w)}
+.skills b{text-align:right;font-variant-numeric:tabular-nums}
+footer{font-size:.8rem;color:var(--muted);text-align:center;margin-top:auto;letter-spacing:.02em}
+@media (max-width:900px){.row{grid-template-columns:1fr}}
+@media (max-width:560px){main{padding:18px 14px}header h1{font-size:1.6rem}header p{font-size:1rem}.keys,.skills{grid-template-columns:1fr}}
+@page{size:A4 landscape;margin:12mm}
+@media print{
+  html,body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  main{min-height:0;padding:0;gap:8px;max-width:none}
+  header h1{font-size:1.5rem} header p{font-size:.88rem;margin-top:3px}
+  .diagram{padding:6px 10px;overflow:visible;break-inside:avoid}
+  .diagram svg{min-width:0;max-height:92mm}
+  .row{grid-template-columns:1.25fr 1fr;gap:8px}
+  .panel{padding:7px 10px;break-inside:avoid}
+  .panel h2{font-size:.9rem;margin-bottom:5px}
+  .bar{height:20px} .keys{font-size:.74rem} .cap{font-size:.78rem;margin-top:5px}
+  .skills li{font-size:.74rem}
+  footer{margin-top:4px}
+  .hint{display:none}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Isolated <span>OpenChamber</span>: how the code is organized</h1>
+  <p>Six areas. One of them, the agent setup, is almost the whole repository.</p>
+</header>
+
+<section class="diagram" aria-label="Code areas diagram">
+<svg viewBox="0 0 1000 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dt">
+<title id="dt">Six code areas. The build recipe and the run wiring copy the agent setup into the image and the config folder. Host add-ons are optional startup controllers and GPU access. The safety net rebuilds and tests daily.</title>
+<defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4f5664"/></marker>
+  <style>
+    .n{font:bold 16px system-ui,sans-serif;fill:#1b1f27}
+    .d{font:italic 400 12.5px system-ui,sans-serif;fill:#3b414d}
+    .f{font:400 11.5px ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;fill:#1b1f27}
+    .s{font:400 11px system-ui,sans-serif;fill:#4f5664}
+    .c{font:700 12px system-ui,sans-serif}
+    .l{font:400 11px system-ui,sans-serif;fill:#4f5664}
+    .ar{stroke:#4f5664;stroke-width:2;fill:none;marker-end:url(#a)}
+  </style>
+</defs>
+
+<!-- 1 Build recipe -->
+<rect x="10" y="10" width="250" height="130" rx="12" fill="#e6edff" stroke="#1d4ed8" stroke-width="2"/>
+<text x="26" y="36" class="n">1  Build recipe</text>
+<text x="244" y="36" text-anchor="end" class="c" fill="#1d4ed8">4 files</text>
+<text x="26" y="55" class="d">how the image is made</text>
+<text class="f"><tspan x="26" y="80">Dockerfile</tspan><tspan x="26" dy="16">install-tools.sh</tspan><tspan x="26" dy="16">install-android.sh</tspan><tspan x="26" dy="16">.dockerignore</tspan></text>
+
+<!-- 5 Safety net -->
+<rect x="10" y="220" width="250" height="130" rx="12" fill="#f1f0ec" stroke="#4f5664" stroke-width="2"/>
+<text x="26" y="246" class="n">5  Safety net</text>
+<text x="244" y="246" text-anchor="end" class="c" fill="#4f5664">8 files</text>
+<text x="26" y="265" class="d">checks and daily updates</text>
+<text class="f"><tspan x="26" y="290">tests/ (6)</tspan><tspan x="26" dy="16">scripts/update-versions.mjs</tspan><tspan x="26" dy="16">.github/workflows/</tspan><tspan x="38" dy="16">update-versions.yml</tspan></text>
+
+<!-- 3 Agent setup -->
+<rect x="370" y="10" width="260" height="230" rx="14" fill="#f0e9ff" stroke="#6d28d9" stroke-width="3"/>
+<text x="386" y="38" class="n" style="font-size:18px">3  Agent setup</text>
+<text x="386" y="58" class="d"><tspan x="386">what the agents know</tspan><tspan x="386" dy="15">and how they behave</tspan></text>
+<text x="614" y="38" text-anchor="end" class="c" fill="#6d28d9" style="font-size:14px">2,204 files</text>
+<text class="f"><tspan x="386" y="104">opencode.jsonc</tspan><tspan x="386" dy="20">bootstrap/opencode/</tspan></text>
+<text class="s"><tspan x="398" y="140">rules, roles, agents, plugins,</tspan><tspan x="398" dy="15">model presets, 74 skills</tspan></text>
+<text class="f" x="386" y="180">bootstrap/gradle/</text>
+
+<!-- 6 Docs -->
+<rect x="370" y="262" width="260" height="88" rx="12" fill="#fff" stroke="#1b1f27" stroke-width="2"/>
+<text x="386" y="288" class="n">6  Docs</text>
+<text x="614" y="288" text-anchor="end" class="c" fill="#1b1f27">6 files</text>
+<text x="386" y="307" class="d">how to use it</text>
+<text class="f"><tspan x="386" y="326">README.md · LICENSE · .gitignore</tspan><tspan x="386" dy="15">docs/ (3)</tspan></text>
+
+<!-- 2 Run wiring -->
+<rect x="740" y="10" width="250" height="130" rx="12" fill="#e3f5ee" stroke="#047857" stroke-width="2"/>
+<text x="756" y="36" class="n">2  Run wiring</text>
+<text x="974" y="36" text-anchor="end" class="c" fill="#047857">4 files</text>
+<text x="756" y="55" class="d">how the container starts</text>
+<text class="f"><tspan x="756" y="80">compose.yaml · entrypoint.sh</tspan><tspan x="756" dy="16">.env.example</tspan><tspan x="756" dy="16">openchamber-isolated.yaml</tspan></text>
+<text class="s" x="768" y="128">(Docker Sandboxes, experimental)</text>
+
+<!-- 4 Host add-ons -->
+<rect x="740" y="220" width="250" height="130" rx="12" fill="#fdf0e1" stroke="#b45309" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="756" y="246" class="n">4  Host add-ons</text>
+<text x="974" y="246" text-anchor="end" class="c" fill="#b45309">17 files</text>
+<text x="756" y="262" class="s">(optional)</text>
+<text x="756" y="278" class="d"><tspan x="756">runs on your machine,</tspan><tspan x="756" dy="14">not in the container</tspan></text>
+<text class="f"><tspan x="756" y="311">openchamber.service.example</tspan><tspan x="756" dy="14">adb-bind-policy/</tspan><tspan x="756" dy="14">gpu-passthrough/</tspan></text>
+
+<!-- arrows -->
+<path class="ar" d="M260 110H366"/>
+<text class="l" text-anchor="middle"><tspan x="314" y="88">copies it into</tspan><tspan x="314" dy="13">the image</tspan></text>
+
+<path class="ar" d="M740 160Q685 160 634 160"/>
+<text class="l" text-anchor="middle"><tspan x="685" y="176">copies it to the</tspan><tspan x="685" dy="13">config folder at</tspan><tspan x="685" dy="13">startup; never</tspan><tspan x="685" dy="13">overwrites</tspan><tspan x="685" dy="13">your files</tspan></text>
+<path d="M800 140V160H740" stroke="#4f5664" stroke-width="2" fill="none"/>
+
+<path class="ar" d="M865 220V144"/>
+<text class="l"><tspan x="873" y="172">optional startup</tspan><tspan x="873" dy="13">controllers and</tspan><tspan x="873" dy="13">GPU access</tspan></text>
+
+<path class="ar" d="M135 220V144"/>
+<text class="l"><tspan x="143" y="178">rebuilds and</tspan><tspan x="143" dy="13">tests daily</tspan></text>
+</svg>
+<p class="hint">Swipe sideways to see the full diagram →</p>
+</section>
+
+<section class="row">
+  <div class="panel" style="--c:var(--ext)">
+    <h2>File share <small>· 2,243 tracked files</small></h2>
+    <div class="bar" role="img" aria-label="logo-design skill 1,462 files (1,432 SVG logos), other skills 721, other agent setup files 21, all other areas 39">
+      <div style="width:65.18%;background:#6d28d9"></div>
+      <div style="width:32.14%;background:#a78bfa"></div>
+      <div style="width:0.94%;background:#ddd6fe"></div>
+      <div style="width:1.74%;background:#1d4ed8"></div>
+    </div>
+    <ul class="keys">
+      <li><i style="background:#6d28d9"></i>logo-design skill: <b>1,462</b> (1,432 SVG logos), about 65%</li>
+      <li><i style="background:#a78bfa"></i>other skill files: <b>721</b> (all skills: 2,183, about 97%)</li>
+      <li><i style="background:#ddd6fe;border:1px solid #a78bfa"></i>rest of agent setup: <b>21</b> (agent setup: 2,204, about 98%)</li>
+      <li><i style="background:#1d4ed8"></i>all other five areas together: <b>39</b></li>
+    </ul>
+    <p class="cap">File count is not effort: the five small areas hold the build and runtime logic.</p>
+  </div>
+  <div class="panel" style="--c:var(--ext)">
+    <h2>74 skills in 8 groups</h2>
+    <ul class="skills">
+      <li>android<span class="t" style="--w:100%"></span><b>26</b></li>
+      <li>code-quality<span class="t" style="--w:23%"></span><b>6</b></li>
+      <li>ui-design<span class="t" style="--w:61.5%"></span><b>16</b></li>
+      <li>apple<span class="t" style="--w:15.4%"></span><b>4</b></li>
+      <li>kotlin-footguns<span class="t" style="--w:38.5%"></span><b>10</b></li>
+      <li>formal-methods<span class="t" style="--w:3.8%"></span><b>1</b></li>
+      <li>agent-workflow<span class="t" style="--w:30.8%"></span><b>8</b></li>
+      <li>writing<span class="t" style="--w:11.5%"></span><b>3</b></li>
+    </ul>
+  </div>
+</section>
+
+<footer>openchamber-isolated · 2,243 tracked files · MIT License</footer>
+</main>
+</body>
+</html>

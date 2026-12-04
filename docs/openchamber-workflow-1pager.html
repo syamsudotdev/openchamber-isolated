@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Isolated OpenChamber: how I work with agents</title>
+<style>
+:root{ --bg:#f7f5f0; --ink:#1b1f27; --muted:#4f5664; --line:#d9d4c8; --core:#1d4ed8; --core-bg:#e6edff; --host:#b45309; --host-bg:#fdf0e1; --ext:#6d28d9; --ext-bg:#f0e9ff; --store:#047857; --store-bg:#e3f5ee; }
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+code,.mono{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace}
+main{max-width:1320px;margin:0 auto;padding:28px 36px 18px;display:flex;flex-direction:column;gap:18px}
+header h1{font-size:2.3rem;font-weight:800;letter-spacing:-.02em;margin:0 0 6px;line-height:1.1}
+header h1 span{color:var(--core)}
+header p{font-size:1.1rem;color:var(--muted);max-width:60ch;margin:0;line-height:1.4}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px 12px}
+.scroll{overflow-x:auto}
+.scroll svg{display:block;width:100%;min-width:1000px;height:auto;max-height:350px}
+.hint{display:none;font-size:.85rem;color:var(--muted);margin:0 0 6px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:.85rem;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:1.5px solid}
+.steps{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;list-style:none;margin:0;padding:0}
+.steps li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.84rem;line-height:1.35;color:var(--muted)}
+.steps b{display:block;color:var(--ink);font-size:.95rem;margin-bottom:3px}
+.steps b em{font-style:normal;color:var(--core);margin-right:6px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tile{background:#fff;border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;padding:10px 14px;display:flex;gap:12px;align-items:flex-start}
+.badge{flex:none;width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;font-weight:800;display:grid;place-items:center;font-size:.9rem}
+.tile h3{margin:0 0 3px;font-size:1rem}
+.tile p{margin:0;font-size:.85rem;color:var(--muted);line-height:1.35}
+footer{font-size:.78rem;color:var(--muted)}
+@media screen and (max-width:900px){
+  main{padding:20px 16px}
+  header h1{font-size:1.8rem}
+  .hint{display:block}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .tiles{grid-template-columns:1fr}
+}
+@page{size:A4 landscape;margin:12mm}
+@media print{
+  .hint{display:none}
+  html,body{background:#fff}
+  html{font-size:12.5px}
+  main{padding:0;max-width:none;gap:10px}
+  .scroll svg{min-width:0;max-height:330px}
+  .card{padding:10px 14px 8px}
+  .card,.steps li,.tile{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Isolated <span>OpenChamber</span>: how I work with agents</h1>
+  <p>I give one lead agent a goal. It plans, hands out the work, checks the proof, and asks me only what it cannot decide.</p>
+</header>
+
+<section class="card">
+  <p class="hint">Swipe sideways to see the full diagram →</p>
+  <div class="scroll">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1248 372" role="img" aria-label="Workflow: You, lead session, child sessions, subagents, skills, devtools and MCP services" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif">
+    <defs>
+      <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4f5664"/></marker>
+    </defs>
+    <style>
+      .t{font-size:15px;font-weight:700;fill:#1b1f27}
+      .s{font-size:12px;fill:#4f5664}
+      .l{font-size:11.5px;fill:#4f5664}
+      .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+      .a{stroke:#4f5664;stroke-width:1.6;fill:none}
+    </style>
+
+    <!-- You -->
+    <rect x="8" y="130" width="150" height="112" rx="12" fill="#fdf0e1" stroke="#b45309" stroke-width="2"/>
+    <text x="83" y="160" text-anchor="middle" class="t" style="font-size:18px">You</text>
+    <text x="83" y="184" text-anchor="middle" class="s">set the goal,</text>
+    <text x="83" y="201" text-anchor="middle" class="s">approve the plan,</text>
+    <text x="83" y="218" text-anchor="middle" class="s">answer the digest</text>
+
+    <path class="a" d="M158 158 H248" marker-end="url(#ar)"/>
+    <text x="203" y="134" text-anchor="middle" class="l">goal, approval,</text>
+    <text x="203" y="149" text-anchor="middle" class="l">answers</text>
+    <path class="a" d="M250 216 H160" marker-end="url(#ar)"/>
+    <text x="203" y="234" text-anchor="middle" class="l">digest</text>
+
+    <!-- Lead -->
+    <rect x="250" y="16" width="250" height="344" rx="14" fill="#e6edff" stroke="#1d4ed8" stroke-width="2"/>
+    <text x="375" y="46" text-anchor="middle" class="t" style="font-size:17px">Lead session</text>
+    <text x="375" y="66" text-anchor="middle" class="s">owns one direction of work</text>
+    <rect x="266" y="88" width="218" height="80" rx="10" fill="#e3f5ee" stroke="#047857" stroke-width="1.6"/>
+    <text x="282" y="114" class="t" style="font-size:14px">Brief</text>
+    <text x="282" y="136" class="s">goal, rules, strands</text>
+    <rect x="266" y="184" width="218" height="160" rx="10" fill="#e3f5ee" stroke="#047857" stroke-width="1.6"/>
+    <text x="282" y="210" class="t" style="font-size:14px">Digest</text>
+    <text x="282" y="234" class="s">needs you (max 3)</text>
+    <text x="282" y="256" class="s">now</text>
+    <text x="282" y="278" class="s">news</text>
+    <text x="282" y="300" class="s">suggestions (max 3)</text>
+
+    <path class="a" d="M500 120 H598" marker-end="url(#ar)"/>
+    <text x="549" y="80" text-anchor="middle" class="l">hands out</text>
+    <text x="549" y="95" text-anchor="middle" class="l">outcomes,</text>
+    <text x="549" y="110" text-anchor="middle" class="l">not steps</text>
+    <path class="a" d="M600 250 H502" marker-end="url(#ar)"/>
+    <text x="549" y="270" text-anchor="middle" class="l">result + proof</text>
+    <text x="549" y="285" text-anchor="middle" class="l">(what ran, what</text>
+    <text x="549" y="300" text-anchor="middle" class="l">it showed)</text>
+
+    <!-- Child sessions -->
+    <rect x="616" y="4" width="304" height="344" rx="14" fill="#f3f6ff" stroke="#1d4ed8" stroke-width="1.2"/>
+    <rect x="608" y="10" width="304" height="344" rx="14" fill="#eef2ff" stroke="#1d4ed8" stroke-width="1.4"/>
+    <rect x="600" y="16" width="304" height="344" rx="14" fill="#e6edff" stroke="#1d4ed8" stroke-width="2"/>
+    <text x="616" y="44" class="t" style="font-size:17px">Child sessions</text>
+    <text x="616" y="63" class="s">one outcome each, each on a model</text>
+    <text x="616" y="78" class="s">that fits the work</text>
+
+    <rect x="612" y="160" width="100" height="40" rx="8" fill="#fff" stroke="#1d4ed8" stroke-width="1.6"/>
+    <text x="662" y="185" text-anchor="middle" class="t" style="font-size:12.5px">Orchestrator</text>
+    <path class="a" d="M712 180 H726 M726 110 V320"/>
+    <g class="sub">
+      <path class="a" d="M726 110 H738" marker-end="url(#ar)"/>
+      <path class="a" d="M726 152 H738" marker-end="url(#ar)"/>
+      <path class="a" d="M726 194 H738" marker-end="url(#ar)"/>
+      <path class="a" d="M726 236 H738" marker-end="url(#ar)"/>
+      <path class="a" d="M726 278 H738" marker-end="url(#ar)"/>
+      <path class="a" d="M726 320 H738" marker-end="url(#ar)"/>
+    </g>
+    <g font-size="12">
+      <rect x="740" y="92" width="152" height="36" rx="7" fill="#f0e9ff" stroke="#6d28d9" stroke-width="1.4"/>
+      <text x="750" y="107" class="m" font-weight="700" fill="#1b1f27">explorer</text><text x="750" y="121" class="l" style="font-size:10.5px">search code and docs</text>
+      <rect x="740" y="134" width="152" height="36" rx="7" fill="#f0e9ff" stroke="#6d28d9" stroke-width="1.4"/>
+      <text x="750" y="149" class="m" font-weight="700" fill="#1b1f27">librarian</text><text x="750" y="163" class="l" style="font-size:10.5px">library docs</text>
+      <rect x="740" y="176" width="152" height="36" rx="7" fill="#f0e9ff" stroke="#6d28d9" stroke-width="1.4"/>
+      <text x="750" y="191" class="m" font-weight="700" fill="#1b1f27">oracle</text><text x="750" y="205" class="l" style="font-size:10.5px">architecture and hard bugs</text>
+      <rect x="740" y="218" width="152" height="36" rx="7" fill="#f0e9ff" stroke="#6d28d9" stroke-width="1.4"/>
+      <text x="750" y="233" class="m" font-weight="700" fill="#1b1f27">designer</text><text x="750" y="247" class="l" style="font-size:10.5px">UI</text>
+      <rect x="740" y="260" width="152" height="36" rx="7" fill="#f0e9ff" stroke="#6d28d9" stroke-width="1.4"/>
+      <text x="750" y="275" class="m" font-weight="700" fill="#1b1f27">fixer</text><text x="750" y="289" class="l" style="font-size:10.5px">bounded code changes</text>
+      <rect x="740" y="302" width="152" height="36" rx="7" fill="#f0e9ff" stroke="#6d28d9" stroke-width="1.4"/>
+      <text x="750" y="317" class="m" font-weight="700" fill="#1b1f27">reviewer</text><text x="750" y="331" class="l" style="font-size:10.5px">review without edits</text>
+    </g>
+    <text x="612" y="226" class="l" font-style="italic">one active</text>
+    <text x="612" y="241" class="l" font-style="italic">subagent of</text>
+    <text x="612" y="256" class="l" font-style="italic">each type</text>
+    <text x="612" y="271" class="l" font-style="italic">at a time</text>
+
+    <!-- Right column -->
+    <path class="a" d="M904 72 H948" marker-end="url(#ar)"/>
+    <text x="931" y="64" text-anchor="middle" class="l">loads</text>
+    <path class="a" d="M904 212 H948" marker-end="url(#ar)"/>
+    <text x="931" y="204" text-anchor="middle" class="l">uses</text>
+    <path class="a" d="M904 326 H948" marker-end="url(#ar)"/>
+    <text x="931" y="318" text-anchor="middle" class="l">calls</text>
+
+    <rect x="950" y="8" width="292" height="128" rx="12" fill="#f0e9ff" stroke="#6d28d9" stroke-width="2"/>
+    <text x="964" y="32" class="t">Skills</text>
+    <text x="964" y="51" class="s">74 skills, loaded only when a task matches</text>
+    <g class="m" font-size="11" fill="#1b1f27">
+      <text x="964" y="74">android 26</text><text x="1116" y="74">code-quality 6</text>
+      <text x="964" y="90">ui-design 16</text><text x="1116" y="90">apple 4</text>
+      <text x="964" y="106">kotlin-footguns 10</text><text x="1116" y="106">formal-methods 1</text>
+      <text x="964" y="122">agent-workflow 8</text><text x="1116" y="122">writing 3</text>
+    </g>
+
+    <rect x="950" y="146" width="292" height="148" rx="12" fill="#e3f5ee" stroke="#047857" stroke-width="2"/>
+    <text x="964" y="170" class="t">Devtools</text>
+    <g font-size="11" fill="#1b1f27">
+      <text x="964" y="190"><tspan font-weight="700">Mobile:</tspan> Android SDK + <tspan class="m">android</tspan> CLI, Maestro</text>
+      <text x="964" y="207"><tspan font-weight="700">Web:</tspan> Chromium, Playwright</text>
+      <text x="964" y="224"><tspan font-weight="700">Verify:</tspan> gitleaks, actionlint</text>
+      <text x="964" y="241"><tspan font-weight="700">Repo and release:</tspan> <tspan class="m">gh</tspan>, sops, cosign</text>
+      <text x="964" y="258"><tspan font-weight="700">Speed:</tspan> <tspan class="m">uv</tspan>, <tspan class="m">rtk</tspan> (shorter command output),</text>
+      <text x="1008" y="275"><tspan class="m">fff</tspan> (fast code search)</text>
+    </g>
+
+    <rect x="950" y="304" width="292" height="56" rx="12" fill="#e3f5ee" stroke="#047857" stroke-width="2"/>
+    <text x="964" y="327" class="t">MCP services</text>
+    <text x="964" y="347" class="s"><tspan class="m">fff</tspan>, Atlassian, Figma</text>
+  </svg>
+  </div>
+  <div class="legend">
+    <span><i style="background:var(--host-bg);border-color:var(--host)"></i>You</span>
+    <span><i style="background:var(--core-bg);border-color:var(--core)"></i>Lead and child sessions</span>
+    <span><i style="background:var(--ext-bg);border-color:var(--ext)"></i>Subagents and skills</span>
+    <span><i style="background:var(--store-bg);border-color:var(--store)"></i>Devtools, MCP services, project state</span>
+  </div>
+</section>
+
+<ol class="steps">
+  <li><b><em>1</em>Goal</b>I open a lead session and state the outcome in my own words.</li>
+  <li><b><em>2</em>Deepen</b>First prompts are often vague, so I run <code>/brow</code>. Same goal and scope, more depth. Then it stops.</li>
+  <li><b><em>3</em>Plan</b>Lead writes the brief from that prompt, inspects read-only, and shows a plan. Nothing changes before I approve.</li>
+  <li><b><em>4</em>Hand out</b>Child sessions and subagents get outcomes and a check to run.</li>
+  <li><b><em>5</em>Build</b>Agents load matching skills and use the devtools.</li>
+  <li><b><em>6</em>Prove</b>Each answer comes with proof. Lead sends gaps back.</li>
+  <li><b><em>7</em>Verify and report</b>Formatter, linter, tests, and model checks of shared-state code on request. Lead updates the digest.</li>
+</ol>
+
+<section class="tiles">
+  <div class="tile" style="--c:var(--host)"><span class="badge">1</span><div><h3>I decide, agents do</h3><p>I approve plans and answer at most 3 open questions at a time. Agents decide the rest.</p></div></div>
+  <div class="tile" style="--c:var(--core)"><span class="badge">2</span><div><h3>Proof, not claims</h3><p>A result without what ran and what it showed is unfinished work.</p></div></div>
+  <div class="tile" style="--c:var(--ext)"><span class="badge">3</span><div><h3>Right tool, right size</h3><p>Small changes stay in the lead. Bigger ones go to a specialist or a child session.</p></div></div>
+  <div class="tile" style="--c:var(--store)"><span class="badge">4</span><div><h3>Safe stops</h3><p>After 3 identical failures, work stops with a short report and one recommended reply.</p></div></div>
+</section>
+
+<footer>Based on the bundled AGENTS.md, orchestrator role, and OpenChamber lead rules</footer>
+</main>
+</body>
+</html>

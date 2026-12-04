@@ -18,3 +18,4 @@
 !/adb-bind-policy/**
 !/gpu-passthrough/
 !/gpu-passthrough/**
+!/docs/
