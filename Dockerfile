@@ -2,8 +2,8 @@ FROM node:26-trixie-slim AS openchamber
 
 # The Update versions workflow updates the OpenCode and OpenChamber pins.
 # Each other tool installs its latest release unless a build argument selects an exact version.
-ARG OPENCODE_VERSION=2.4.4
-ARG OPENCHAMBER_VERSION=2.8.2
+ARG OPENCODE_VERSION=2.4.5
+ARG OPENCHAMBER_VERSION=2.9.0
 ARG PLAYWRIGHT_VERSION=latest
 ARG UV_VERSION=latest
 ARG RTK_VERSION=latest
