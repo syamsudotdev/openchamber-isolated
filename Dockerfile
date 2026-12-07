@@ -1,4 +1,4 @@
-FROM node:26-trixie-slim AS openchamber
+FROM node:24-trixie-slim AS openchamber
 
 # The Update versions workflow updates the OpenCode and OpenChamber pins.
 # Each other tool installs its latest release unless a build argument selects an exact version.
