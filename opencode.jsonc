@@ -60,7 +60,5 @@
   "websearch": {
     "provider": "random"
   },
-  "plugins": [
-    "agent-formal-verify@0.4.12"
-  ]
+  "plugins": []
 }
