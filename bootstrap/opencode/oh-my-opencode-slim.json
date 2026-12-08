@@ -29,18 +29,9 @@
         ],
         "mcps": []
       },
-      "librarian": {
-        "model": "claude-agent/sonnet",
-        "variant": "medium",
-        "skills": [],
-        "mcps": [
-          "context7",
-          "gh_grep"
-        ]
-      },
       "explorer": {
         "model": "opencode-go/deepseek-v4.1-flash",
-        "variant": "low",
+        "variant": "high",
         "skills": [],
         "mcps": []
       },

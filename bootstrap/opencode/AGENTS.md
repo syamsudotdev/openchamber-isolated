@@ -269,21 +269,87 @@ Reject evidence that only the production logic under test produces.
 
 Restore all temporary faults before final verification.
 
-### Formal Verification of Existing Protocols
+### Verification Workflow
 
-A protocol is code where threads or tasks share state, such as shutdown, close, hand-over, retry, or lease logic.
+A claim is a behavior that a change must make true or keep true.
 
-When the user asks to verify an existing protocol, load `formal-verify` and follow its workflow.
+An oracle is the source of the expected result of a check.
 
-For each property, add one deliberate bug to a copy of the model, and confirm that the model checker reports a violation of that property.
+Use this workflow to select the checks of the evidence path from `verification-planning`.
 
-Do not report a property as passed until its deliberate bug is reported.
+Apply the Test Evidence rules to each technique in this workflow.
 
-Map each counterexample step to a code event and a `file:line` location.
+#### Planning
 
-Check if the shipped settings can reach each counterexample.
+In each plan, list each claim, its technique, its oracle, and the stage of each check.
 
-Reproduce each reachable counterexample as a deterministic test that fails on the current code.
+Use data-driven expected values when a requirement, a spreadsheet, a manual derivation, an external system, or a previous known-good version gives the result.
+
+Use a property check when a rule holds for all valid inputs, such as a non-negative output, a round trip, idempotence, monotonicity, or conservation.
+
+Use a metamorphic relation when a rule connects the results of related inputs and the absolute result is unknown.
+
+Use differential testing for pure logic where a defect has a high cost, such as pricing, authorization rules, state transitions, serializers, and calculations.
+
+Use an end-to-end user journey for each claim that a user can observe.
+
+For state that concurrent events, retries, or event order can change, write a state-transition property: generate random event sequences, and check that each transition starts from an allowed prior state.
+
+Before implementation, write each journey: the initial state, each action, the expected observable result, and the failure condition.
+
+For an Android journey, ask the user to confirm that the journey needs no scrolling, because a scrolling list can hide a step of the journey.
+
+For a technology that is not Android or web, ask the user to find the developer tools that can drive and observe the app.
+
+#### Coding
+
+Write each oracle before the production code that it checks.
+
+Put data-driven expected values in a table, JSON, CSV, or golden file.
+
+Record the source of each expected-value file in the file or next to it.
+
+Do not generate an expected value with the production code under test.
+
+Use a previous known-good version as an oracle only when that version does not include the change.
+
+Make the second implementation for differential testing simpler than the production code or algorithmically different from it.
+
+Delegate the second implementation to a different subagent session, and give that session only the requirement and the interface.
+
+Use the property-test library of the stack when the project already uses one, such as `fast-check` for TypeScript, `pgregory.net/rapid` for Go, `io.kotest:kotest-property` for Kotlin, and Hypothesis for Python.
+
+Ask before you add a property-test library to a project.
+
+Use a random loop with a fixed seed when the stack has no maintained property-test library.
+
+Give the same random, fuzzed, or table-driven inputs to both implementations, and assert that their outputs agree.
+
+#### Testing
+
+Run data-driven, property, metamorphic, and differential checks before end-to-end journeys.
+
+Run each generated-input check with a fixed seed, and print the seed and the case count in the test output.
+
+When a generated-input check fails, reduce the input to a minimal failing input, and add that input as a fixed regression case.
+
+For differential testing, add a temporary fault to the production code, and confirm that the check reports a disagreement.
+
+Report a generated-input pass as sampled evidence, with the seed and the case count, because it does not check all inputs.
+
+Run end-to-end journeys last, on the integrated build.
+
+For an Android journey, perform each action with `adb shell input`, and run `android layout` before and after each action.
+
+Use the `android layout` output as the observed state.
+
+When `android layout` marks a required element `off-screen`, stop the journey and ask the user how to continue.
+
+For a web journey, use Playwright Test with locator assertions, and set `trace: 'retain-on-failure'`.
+
+### Defects in Existing Code
+
+When a check finds a defect in existing code and the user did not request a fix, add a deterministic reproduction test that fails on the current code.
 
 Record the failed assertion of each reproduction test on the current code.
 
@@ -457,6 +523,10 @@ Do not add persistent project documents to `.gitignore`.
 
 Do not add temporary Markdown planning files to merge commits unless the user requests them.
 
+Track oracle files and second implementations in Git with the tests that use them.
+
+Put the expected values of each committed test in the test as literal values or in a tracked oracle file.
+
 When you resolve merge conflicts, remove references to imports, classes, and other code that no longer exist.
 
 Add comments to the code file when an instruction requires inline documentation.
@@ -501,7 +571,11 @@ Pin dependencies to exact versions.
 
 ## 12. Session and Model Economy
 
-Do not override the model for a run unless the user explicitly authorizes that override.
+Use the active OMO-Slim agent setup (`oh-my-opencode-slim.json`) for each child session, subagent, and workflow phase.
+
+This setting is the user's standing decision on which models do which work. Do not propose models or ask which models to use.
+
+Do not override the model for a run unless the user specifically asks for a model.
 
 Do not override thinking settings for a run unless the user explicitly authorizes that override.
 

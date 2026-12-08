@@ -70,9 +70,42 @@ Run no more than one Gradle command at a time.
 
 A Gradle command is any `./gradlew` or `gradle` invocation, including formatting, linting, compilation, tests, assembly, and installation.
 
+Use one Gradle daemon for all Gradle work.
+
+A second Gradle command that starts while the first one runs starts a second daemon, and each daemon can use its full `-Xmx` heap.
+
 Tell each subagent not to start a Gradle command unless the orchestrator assigns the command to that subagent.
 
 Before you assign or run a Gradle command, confirm that no other Gradle command is running.
+
+### Memory Load
+
+Before you assign or run a Gradle task, predict its memory load.
+
+A high-memory task is any of these:
+
+* APK or bundle assembly and packaging, such as `assemble*`, `package*`, and `bundle*`.
+* Kotlin or Java compilation of a large module.
+* Unit tests.
+* Robolectric tests.
+
+A low-memory task is any of these:
+
+* Linting, such as `lint*` and `ktlintCheck`.
+* Formatting, such as `ktlintFormat`.
+* APK installation, such as `install*`, when the APK is already built.
+
+Classify a task that is not on these lists as high-memory until a measured run shows otherwise.
+
+Put each high-memory task in its own Gradle command.
+
+Run high-memory commands one after another, never at the same time.
+
+Put low-memory tasks together in one Gradle command when they have no conflicting inputs.
+
+Do not put a low-memory task in the same Gradle command as a high-memory task.
+
+When you measure a run, record the peak memory of the daemon (`VmHWM` in `/proc/<pid>/status`) and use it for the next prediction.
 
 Order queued Gradle commands by priority, from highest to lowest:
 
