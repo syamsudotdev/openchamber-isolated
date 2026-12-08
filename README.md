@@ -490,7 +490,7 @@ The image bundles root `opencode.jsonc` and the files in `bootstrap/opencode/`. 
 
 The bundled `opencode.jsonc` adds the remote Atlassian MCP server and the local Figma MCP server (`figma-developer-mcp@0.13.2` through `npx`, with `FIGMA_API_KEY`). The Atlassian server asks for sign-in at runtime. The bundled `oh-my-opencode-slim.json` selects the `claude` preset by default and keeps the `openai` preset.
 
-The bundled skills are grouped in context folders under `skills/`: `agent-workflow`, `android`, `apple`, `code-quality`, `engineering`, `formal-methods`, `kotlin-footguns`, `productivity`, `ui-design`, and `writing`. OpenCode version 2.4.1 finds a skill in any folder up to six levels below `skills/` and uses the name of the folder that holds `SKILL.md` as the skill name, so the group folder does not change a skill name. A group folder must not contain its own `SKILL.md`. Keep each `*-footguns` skill in the same folder as `footgun-scan`, because `footgun-scan/scripts/scan.py` finds trap files in its sibling folders.
+The bundled skills are grouped in context folders under `skills/`: `agent-workflow`, `android`, `apple`, `code-quality`, `formal-methods`, `kotlin-footguns`, `ui-design`, and `writing`. OpenCode version 2.4.1 finds a skill in any folder up to six levels below `skills/` and uses the name of the folder that holds `SKILL.md` as the skill name, so the group folder does not change a skill name. A group folder must not contain its own `SKILL.md`. Keep each `*-footguns` skill in the same folder as `footgun-scan`, because `footgun-scan/scripts/scan.py` finds trap files in its sibling folders.
 
 Startup preserves every existing destination. It does not replace user files, directories, or file symlinks, including dangling symlinks. A directory symlink or a file that blocks a required directory stops startup with an error. Startup does not follow destination directory symlinks. Do not change configuration paths concurrently with startup.
 
@@ -510,7 +510,7 @@ cp -a config/skills config/skills.backup
 for d in config/skills/*/; do n=$(basename "$d"); [ -f "$d/SKILL.md" ] && [ -n "$(find bootstrap/opencode/skills -mindepth 2 -maxdepth 2 -type d -name "$n")" ] && rm -rf -- "$d"; done
 ```
 
-The loop keeps flat skill folders that the bundle does not contain. Remove them by hand if you do not use them. Also update absolute paths in local files that point to a flat skill folder, such as `skills/footgun-scan/` in `agents/reviewer.md`. The bundled `agents/reviewer.md` uses `skills/kotlin-footguns/footgun-scan/`.
+The loop keeps flat skill folders that the bundle no longer contains, such as the removed Matt Pocock and `ponytail` skills. Remove them by hand if you do not use them. Also update absolute paths in local files that point to a flat skill folder, such as `skills/footgun-scan/` in `agents/reviewer.md`. The bundled `agents/reviewer.md` uses `skills/kotlin-footguns/footgun-scan/`.
 
 `OPENCODE_BOOTSTRAP_DIR` can override the source directory for isolated tests. Its default is `/opt/bootstrap/opencode`. Use only a trusted source directory. Bundled symlinks and special files are not supported.
 
