@@ -1,0 +1,30 @@
+# systemd user unit: OpenChamber in smolvm behind smolvm-guard, with the web UI
+# on 127.0.0.1:3000. Install: README.md, "Run as a systemd User Service".
+#
+# The main process is `openchamber-smolvm.sh serve`. It starts the guard, the
+# machine and OpenChamber, and waits on the guard and OpenChamber. When one of
+# them ends, it stops the machine and the guard and exits 1, so the machine
+# never runs on without its guard, and Restart=on-failure starts all three
+# again. KillMode=mixed sends SIGTERM to serve only: serve stops the machine
+# while the guard still runs, then the guard, and exits 0. Then systemd kills
+# what is left in the unit's cgroup (the smolvm VM process is in it).
+# openchamber-tunnel.service.example runs the Cloudflare tunnel next to it.
+[Unit]
+Description=OpenChamber in smolvm behind smolvm-guard
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=600
+StartLimitBurst=5
+
+[Service]
+Type=exec
+Environment="PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin"
+WorkingDirectory=%h/Projects/openchamber-isolated
+ExecStart=%h/Projects/openchamber-isolated/scripts/openchamber-smolvm.sh serve --project %h/Projects/openchamber-isolated/workspace
+KillMode=mixed
+TimeoutStopSec=60
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

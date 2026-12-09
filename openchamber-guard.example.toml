@@ -1,0 +1,39 @@
+# smolvm-guard configuration for scripts/openchamber-smolvm.sh. Copy it to
+# ~/.local/state/openchamber-smolvm/guard/guard.toml. The script requires the
+# listen, token_file, allow_file, log_file and ca_cert lines as written here.
+# The port differs from other smolvm-guard setups on the same host.
+listen = "127.0.0.1:43125"
+token_file = "token"
+allow_file = "allow.d"
+log_file = "guard.jsonl"
+ca_cert = "ca.pem"
+ca_key = "ca-key.pem"
+
+# Claude subscription mode: no [[key]] table names api.anthropic.com, so the
+# guard splices api.anthropic.com, claude.ai and platform.claude.com, and the
+# `claude auth login` of the claude-agent provider stays in the machine
+# (smolvm-guard README.md, "Claude subscription mode"). With any [[key]] table
+# the default API keys do not apply.
+#
+# GitHub over https: the guard adds the token on the host, so the machine holds
+# no GitHub credential (smolvm-guard README.md, "GitHub over https"). Create
+# github.token (mode 0600) in this folder with a fine-grained token for the
+# selected repositories, and replace <owner>/<repo>. Add one path per repository.
+# Without these tables, delete them and write `key = []` instead.
+
+[[key]]
+host = "github.com"
+header = "authorization"
+format = "basic"
+user = "x-access-token"
+file = "github.token"
+paths = ["/<owner>/<repo>.git/"]
+unmatched = "anonymous"
+
+[[key]]
+host = "api.github.com"
+header = "authorization"
+prefix = "Bearer "
+file = "github.token"
+paths = ["/repos/<owner>/<repo>/"]
+unmatched = "anonymous"

@@ -56,7 +56,7 @@ RUN node -e 'const [major, minor] = process.versions.node.split(".").map(Number)
 ENV PLAYWRIGHT_BROWSERS_PATH=/opt/ms-playwright
 
 # Install the Chromium build of the installed Playwright and its system libraries.
-# The root file system is read-only at runtime, so this is the only browser build.
+# This is the only browser build in the image.
 RUN playwright install --with-deps chromium \
   && rm -rf /var/lib/apt/lists/* \
   && set -- /opt/ms-playwright/chromium-*/chrome-linux64/chrome \
@@ -111,19 +111,6 @@ COPY entrypoint.sh /usr/local/bin/yolo-entrypoint
 RUN chmod 0555 /usr/local/bin/yolo-entrypoint \
   && chown -R node:node /opt/bootstrap/opencode /opt/bootstrap/gradle
 
-# Optional GPU access: rootless Docker with network_mode: host mounts no sysfs
-# and drops every bind mount under /sys (moby removeSysfs). libdrm finds the
-# render node through /sys/dev/char, whose relative host links lead to
-# /sys/devices, so these relative links point to the opt-in OPENCODE_GPU_SYSFS
-# binds under /opt/host-sys. A real sysfs mount at /sys hides the links. RUN steps cannot see the image
-# /sys under the build sysfs mount, so the check reads the build context and
-# fails when a checkout without symlink support made the links regular files.
-COPY gpu-passthrough/sysfs/ /sys/
-RUN --mount=type=bind,source=gpu-passthrough/sysfs,target=/mnt/gpu-sysfs \
-  test "$(readlink /mnt/gpu-sysfs/dev)" = ../opt/host-sys/dev \
-  && test "$(readlink /mnt/gpu-sysfs/devices)" = ../opt/host-sys/devices \
-  && mkdir -p /opt/host-sys/dev/char /opt/host-sys/devices
-
 USER node
 WORKDIR /workspace
 
@@ -145,20 +132,21 @@ ENV OPENCHAMBER_OPENCODE_HOSTNAME=127.0.0.1
 # labels use the 5-hour limit faster (anthropics/claude-code#97074).
 ENV CLAUDE_CODE_ENTRYPOINT=opencode-claude
 
-# /usr/local is read-only at runtime, so the installed Claude Code cannot
-# replace itself. Manual `claude update` still fails for the same reason.
+# An image rebuild updates Claude Code; the installed copy in /usr/local does
+# not replace itself.
 ENV DISABLE_AUTOUPDATER=1
 
 EXPOSE 3000
 
 ENTRYPOINT ["/usr/local/bin/yolo-entrypoint"]
 
-# Docker Sandboxes workload for openchamber-isolated.yaml. Keep this stage last,
-# because the kit build uses the default target; Compose and CI select openchamber.
-FROM openchamber AS sandbox
+# The smolvm image of scripts/openchamber-smolvm.sh. Keep this stage last,
+# because `docker build` without --target builds the last stage; CI selects openchamber.
+FROM openchamber AS agent
 
-# Docker Sandboxes requires the user agent with UID 1000 and home /home/agent.
-# The link keeps the /home/node paths in the bundled configuration valid.
+# The user agent with UID 1000 and home /home/agent; scripts/openchamber-smolvm.sh
+# mounts the home folder there. The link keeps the /home/node paths in the
+# bundled configuration valid.
 USER root
 RUN usermod --login agent --home /home/agent --move-home node \
   && groupmod --new-name agent node \
@@ -176,12 +164,10 @@ ENV OPENCODE_DATA_DIR=/home/agent/.local/share/opencode
 ENV OPENCHAMBER_DATA_DIR=/home/agent/.config/openchamber
 ENV NPM_CONFIG_CACHE=/home/agent/.cache/npm
 
-# The sandbox adds its proxy CA to this bundle at start.
+# The image trust bundle. README.md, "Guest Trust", says how the guard CA reaches the machine.
 ENV SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
 ENV CURL_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
 ENV REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
 ENV NODE_EXTRA_CA_CERTS=/etc/ssl/certs/ca-certificates.crt
 
-# A lifecycle hook starts OpenChamber; sandbox sessions open a login shell.
-ENTRYPOINT ["bash"]
-CMD ["-l"]
+# scripts/openchamber-smolvm.sh runs yolo-entrypoint with `smolvm machine exec`.

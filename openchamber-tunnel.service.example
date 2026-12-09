@@ -1,7 +1,11 @@
+# systemd user unit: the Cloudflare tunnel to the OpenChamber web UI on host
+# 127.0.0.1:3000. It runs on the host, outside the machine and the guard.
+# Install: README.md, "Run as a systemd User Service".
 [Unit]
-Description=Isolated OpenChamber and Cloudflare Tunnel
+Description=Cloudflare Tunnel for OpenChamber in smolvm
 Wants=network-online.target
-After=network-online.target
+After=network-online.target openchamber-smolvm.service
+BindsTo=openchamber-smolvm.service
 StartLimitIntervalSec=infinity
 StartLimitBurst=5
 
@@ -10,11 +14,9 @@ Type=simple
 Environment="PATH=%h/.local/share/mise/installs/node/latest/bin:/usr/local/bin:/usr/bin"
 Environment="CLOUDFLARE_TUNNEL_ID=replace-with-your-tunnel-id"
 WorkingDirectory=%h/Projects/openchamber-isolated
-ExecStartPre=/usr/bin/docker compose up -d
 ExecStart=/usr/bin/env cf tunnels run ${CLOUDFLARE_TUNNEL_ID}
-ExecStop=/usr/bin/docker compose down
 Restart=on-failure
 RestartSec=5
 
 [Install]
-WantedBy=default.target
+WantedBy=openchamber-smolvm.service

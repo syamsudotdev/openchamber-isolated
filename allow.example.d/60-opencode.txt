@@ -1,0 +1,17 @@
+# smolvm-guard allow list part for OpenChamber and OpenCode (syntax: smolvm-guard
+# allow.example.d/00-github.txt): one host, *.suffix or a.b.c.d/n per line.
+# Copy it into the guard's allow.d/ next to the smolvm-guard template parts;
+# 20-javascript.txt (registry.npmjs.org) and 50-ai-and-mcp.txt are also needed.
+
+# --- opencode / openchamber ---
+opencode.ai                      # OpenCode, its config schema, and the opencode-go models
+models.dev                       # OpenCode model catalog
+mcp.atlassian.com                # remote Atlassian MCP server of opencode.jsonc
+unpkg.com                        # $schema of bootstrap/opencode/oh-my-opencode-slim.json
+
+# --- Unknown: the guard log of the VM journey decides these ---
+# Add a host only after a `not_allowed` line in guard.jsonl names it.
+#   the Atlassian MCP OAuth sign-in hosts
+#   chatgpt.com, auth.openai.com     # openai provider sign-in, if you use it
+#   the websearch provider hosts
+#   OpenChamber update or telemetry hosts

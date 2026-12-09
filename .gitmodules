@@ -1,0 +1,3 @@
+[submodule "smolvm-guard"]
+	path = smolvm-guard
+	url = https://github.com/syamsudotdev/smolvm-guard.git
