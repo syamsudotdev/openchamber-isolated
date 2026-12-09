@@ -66,6 +66,19 @@ mkdir -p \
   "$XDG_CACHE_HOME/opencode-runtime/tmp" \
   "$OPENCHAMBER_DATA_DIR"
 
+# NAME_FILE names a file that holds the value of NAME, so the value stays out
+# of the `smolvm machine exec` arguments. The file wins over NAME.
+load_secret() {
+  [ -n "$2" ] || return 0
+  [ -r "$2" ] || bootstrap_error "cannot read $1_FILE $2"
+  secret=$(cat "$2")
+  [ -n "$secret" ] || bootstrap_error "empty $1_FILE $2"
+  export "$1=$secret"
+}
+load_secret OPENCHAMBER_UI_PASSWORD "${OPENCHAMBER_UI_PASSWORD_FILE:-}"
+load_secret FIGMA_API_KEY "${FIGMA_API_KEY_FILE:-}"
+unset secret
+
 exec openchamber \
   --foreground \
   --host 0.0.0.0 \

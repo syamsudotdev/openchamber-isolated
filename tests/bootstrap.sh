@@ -26,7 +26,7 @@ printf '%s\n' 'hidden asset example' > "$temporary/source/skills/example/.refere
 mkdir -p "$temporary/gradle-source/init.d"
 printf '%s\n' 'org.gradle.example=bundled' > "$temporary/gradle-source/gradle.properties"
 printf '%s\n' '// bundled init script' > "$temporary/gradle-source/init.d/example.gradle"
-printf '%s\n' '#!/bin/sh' 'printf "%s\n" "$@" > "$START_LOG"' > "$temporary/bin/openchamber"
+printf '%s\n' '#!/bin/sh' 'printf "%s\n" "$@" > "$START_LOG"' 'printf "%s" "${OPENCHAMBER_UI_PASSWORD-unset}" > "$START_LOG.password"' 'printf "%s" "${FIGMA_API_KEY-unset}" > "$START_LOG.figma"' > "$temporary/bin/openchamber"
 chmod +x "$temporary/bin/openchamber"
 export PATH="$temporary/bin:$PATH"
 export OPENCODE_BOOTSTRAP_DIR="$temporary/source"
@@ -37,7 +37,7 @@ export START_LOG="$temporary/start.log"
 export OPENCODE_CONFIG_DIR="$temporary/clean"
 export GRADLE_BOOTSTRAP_DIR="$temporary/gradle-source"
 export GRADLE_USER_HOME="$temporary/gradle-home"
-unset OPENCHAMBER_PORT
+unset OPENCHAMBER_PORT OPENCHAMBER_UI_PASSWORD OPENCHAMBER_UI_PASSWORD_FILE FIGMA_API_KEY FIGMA_API_KEY_FILE
 
 start() {
   sh "$entrypoint"
@@ -53,6 +53,37 @@ expect_file "$START_LOG" "$(printf '%s\n' --foreground --host 0.0.0.0 --port 300
 OPENCHAMBER_PORT=3001 start
 expect_file "$START_LOG" "$(printf '%s\n' --foreground --host 0.0.0.0 --port 3001)"
 [ -d "$OPENCODE_DATA_DIR" ] && [ -d "$XDG_CACHE_HOME/opencode" ] && [ -d "$OPENCHAMBER_DATA_DIR" ] || fail 'missing runtime directories'
+
+# The UI password comes from the environment, or from OPENCHAMBER_UI_PASSWORD_FILE,
+# which keeps the value out of the smolvm exec arguments.
+expect_file "$START_LOG.password" 'unset'
+OPENCHAMBER_UI_PASSWORD=from-environment start
+expect_file "$START_LOG.password" 'from-environment'
+printf '%s\n' 'from-file' > "$temporary/ui-password"
+OPENCHAMBER_UI_PASSWORD_FILE="$temporary/ui-password" start
+expect_file "$START_LOG.password" 'from-file'
+OPENCHAMBER_UI_PASSWORD=from-environment OPENCHAMBER_UI_PASSWORD_FILE="$temporary/ui-password" start
+expect_file "$START_LOG.password" 'from-file'
+rm -f "$START_LOG"
+if OPENCHAMBER_UI_PASSWORD_FILE="$temporary/missing-password" start > "$temporary/error" 2>&1; then
+  fail 'missing password file accepted'
+fi
+[ ! -e "$START_LOG" ] || fail 'application started without its password file'
+grep -Fq "OpenCode bootstrap: cannot read OPENCHAMBER_UI_PASSWORD_FILE $temporary/missing-password" "$temporary/error" \
+  || fail 'missing password file error'
+: > "$temporary/empty-password"
+rm -f "$START_LOG"
+if OPENCHAMBER_UI_PASSWORD_FILE="$temporary/empty-password" start > "$temporary/error" 2>&1; then
+  fail 'empty password file accepted'
+fi
+[ ! -e "$START_LOG" ] || fail 'application started with an empty password file'
+expect_file "$START_LOG.figma" 'unset'
+printf '%s\n' 'figma-from-file' > "$temporary/figma-api-key"
+FIGMA_API_KEY_FILE="$temporary/figma-api-key" start
+expect_file "$START_LOG.figma" 'figma-from-file'
+expect_file "$START_LOG.password" 'unset'
+start
+
 expect_file "$GRADLE_USER_HOME/gradle.properties" 'org.gradle.example=bundled'
 expect_file "$GRADLE_USER_HOME/init.d/example.gradle" '// bundled init script'
 [ -d "$XDG_CACHE_HOME/opencode-runtime/tmp" ] || fail 'missing Java temporary directory'
