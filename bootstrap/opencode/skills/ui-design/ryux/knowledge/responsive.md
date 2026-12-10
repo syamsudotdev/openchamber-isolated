@@ -2,7 +2,7 @@
 
 Makes layouts hold up at every width: what to prioritize, simplify, reorganize, and stack.
 
-> Group UI · Delivery Gate area RESPONSIVE · RYUX 2.9.3. Levels are defined in `SKILL.md`.
+> Group UI · Delivery Gate area RESPONSIVE · RYUX 2.25.12. Levels are defined in `SKILL.md`.
 
 Responsive design is behavioral. When space decreases: **prioritize → simplify → reorganize**.
 Do not squeeze everything into a smaller viewport.
@@ -25,7 +25,8 @@ Example: a data table on desktop → on tablet, scroll horizontally inside the t
 priority columns → on mobile, a different information architecture: a list of rows as summary cards
 that open a detail view.
 
-Check the stated viewport and the smallest supported width. No horizontal page scroll.
+Check the stated viewport and the smallest supported width (RX-RD-01 says how to pick it), and on
+native the largest text size. No horizontal page scroll.
 
 ## Evidence from RYUX Knowledge
 
@@ -40,20 +41,27 @@ How reference flows adapt across widths when captured: `get_flow`, `search_scree
 ### RX-RD-01 [Required] [Hard Gate] Stated viewport plus the smallest
 
 - Do: Check the stated viewport and the smallest supported width, with no horizontal page scroll at either.
-- Do not: Design for one width only.
-- Why: Users meet the layout at many widths, including small Android phones. (WCAG 2.2 SC 1.4.10 (reflow at 320 CSS px))
+  - Take the smallest width from the brief, then DESIGN.md or the code, then the platform default: web 320 CSS px, iOS 375 pt, Android 360 dp. Write the width you used in Assumptions; ask only when the platform itself is unclear (a product that may be desktop-only).
+  - On a native app, also check the largest system text size (Dynamic Type, Android font scale): it breaks layouts more often than width does.
+  - The check is a test, not a deliverable: fix what broke in the main frames and report it in the Delivery Gate. Add frames for another width only when asked, or when the structure changes there (a table becomes cards).
+  - A brief that fixes the frame size ("390x844") has set the viewport for this job: check that width and the largest text size, and name the smallest width in the final message as not checked, in one line.
+- Do not: Design for one width only when the brief leaves the widths open, test a native iOS app at 320, or hand off a set of frames that only prove the layout did not break.
+- Why: Users meet the layout at many widths and text sizes; a test at a width the platform does not have finds nothing, and proof frames bury the design. (WCAG 2.2 SC 1.4.10 (reflow at 320 CSS px); Apple Human Interface Guidelines (Dynamic Type); Android font-scale guidance; owner review of the Ujicoba run (2026-10-21): four 320 frames on a native iOS design)
 - Not when: a desktop-only internal tool with a documented minimum width
 - Trade-off: more widths to design and test
 - Check: visual QA
+- Measured: `ryux scan <url>` flags a page that scrolls sideways at a scanned width, naming the widest elements (fail)
 
 ### RX-RD-02 [Required] Prioritize, simplify, reorganize
 
 - Do: As space shrinks, decide what matters most, simplify what remains, then reorganize: stack, collapse, or move secondary content behind a control. Keep text size.
+  - On a phone a row's name keeps its line: a side value (a fee, a badge) moves under the name before the name wraps ("BCA Virtual / Account" beside "+Rp4.000").
 - Do not: Squeeze the desktop layout into a smaller viewport.
-- Why: Shrinking keeps the layout and loses the reader. (WCAG 2.2 SC 1.4.10; responsive design practice)
+- Why: Shrinking keeps the layout and loses the reader. (WCAG 2.2 SC 1.4.10; responsive design practice; owner blind rating 2026-11-21: payment names wrapped to two lines at 390 in two runs)
 - Not when: the content is already simple enough to stack as is
 - Trade-off: mobile users may need a tap to reach secondary content
-- Check: visual QA
+- Check: render at 390: option names on one line; visual QA
+- Measured: `ryux scan <url>` flags a control label that does not fit at a scanned width: part of it hidden (an ellipsis, or overflow hidden or clipped), or a short name (four words or fewer, as shown) that wraps to a second line; not a link in a sentence, a bare text link, an FAQ question, or a hidden screen-reader label (warn)
 
 ### RX-RD-03 [Required] Safe areas and thumb reach
 

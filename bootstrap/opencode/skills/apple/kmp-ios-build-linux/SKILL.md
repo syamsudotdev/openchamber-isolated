@@ -31,11 +31,11 @@ Replace its literal examples with inspected project and setup values before use.
 Find every wall in one pass, not one wall per attempt. Write `<GATE>/gate.env` ([reference: gate settings and one-liners](references/build.md#gate-settings-and-one-liners)), then use these two commands:
 
 ```sh
-bash ~/.config/opencode/skills/apple/kmp-ios-build-linux/scripts/preflight.sh <GATE>
+bash ~/.config/opencode/skills/kmp-ios-build-linux/scripts/preflight.sh <GATE>
 ```
 
 ```sh
-bash ~/.config/opencode/skills/apple/kmp-ios-build-linux/scripts/build.sh <GATE> <n>
+bash ~/.config/opencode/skills/kmp-ios-build-linux/scripts/build.sh <GATE> <n>
 ```
 
 - Run the preflight before each framework build, packaging and signing step. Fix every `FAIL` it lists in one round, then run it again. Continue only when it prints `RESULT: 0 failed`. It reads no secret.

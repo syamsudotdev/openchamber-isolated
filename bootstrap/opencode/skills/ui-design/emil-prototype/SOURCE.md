@@ -4,4 +4,5 @@
 - Author: Emil Kowalski
 - License: MIT
 - Upstream name: prototype
-- Match: modified (10 changed lines), checked on 2026-12-10 against https://raw.githubusercontent.com/emilkowalski/skills/main/skills/prototype/SKILL.md
+- Commit: 17a34418ac3085aa806f09be5669100ad13117a5
+- Match: identical except the name line, checked on 2026-12-10 against https://raw.githubusercontent.com/emilkowalski/skills/main/skills/prototype/SKILL.md

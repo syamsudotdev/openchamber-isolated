@@ -87,3 +87,14 @@ with tempfile.TemporaryDirectory() as tmp:
     assert s["recommended_names_matching_no_tracked_brand"] == {"Okta": 1} and "WARNING" in res.stdout
     assert [r["recommended"] for r in d["answers"] if r["id"] == "p01"] == [["keystone auth", "lumen", "GATEHOUSE"]]
 print("score_answers fixture checks passed")
+
+# jam_handoff.py: 8
+assert "usage" in run(os.path.join(SCRIPTS, "jam_handoff.py"), "--help").stdout
+res = run(os.path.join(SCRIPTS, "jam_handoff.py"), AEO)
+onb = json.loads(res.stdout)["onboarding"]
+assert onb["locale"] == "uk-en"
+assert onb["competitors"][0] == {"name": "Keystone", "domain": "keystone.io", "aliases": ["Keystone Auth"]}
+assert onb["notConfusedWith"][0]["domain"] == "lumen.com"
+assert "bigger site" not in res.stderr  # gatehouse.co.uk is not a subdomain
+assert "unscored" in res.stderr and "alternatives to Keystone" in res.stderr
+print("jam_handoff fixture checks passed")

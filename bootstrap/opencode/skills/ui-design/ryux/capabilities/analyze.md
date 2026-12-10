@@ -3,7 +3,8 @@
 > What is actually in this interface?
 
 Analyze answers "what exists?" and nothing more: it describes an existing design so that the next
-decision (design, build, or critique) starts from facts. It is not screenshot-to-code, and it does not judge quality; that is
+decision (design, build, or critique) starts from facts; it is the Understand stage of the core
+workflow (SKILL.md) on its own. It is not screenshot-to-code, and it does not judge quality; that is
 `capabilities/critique.md`. When the ryux MCP is connected, comparable Indonesian screens back the patterns
 you name (`search_screens`, `get_local_pattern`).
 
@@ -70,8 +71,10 @@ Cover what the captures show; skip what they do not, and say it was not visible.
 | **Imagery and motion** | art direction (product UI, photography, illustration, 3D) and its style; each visual's job; composition (where the focal point sits, the space kept for copy); motion character and level (L1 to L5) when motion was captured |
 | **Design language** | the visual language in 3 to 5 traits, each tied to evidence; component patterns; the spacing and typography systems; interaction patterns |
 
-Also note content and tone (natural Indonesian or translated, how money and dates are written) and
-local patterns (QRIS, virtual accounts, OTP, addresses, paylater, e-KYC).
+Also note content and tone (natural Indonesian or translated, how money and dates are written,
+"kamu" or "Anda") and local patterns (QRIS, virtual accounts, OTP, addresses, paylater, e-KYC). When
+there is enough copy, place the voice on the four RX-CD-11 scales with the screens it comes from;
+it is observed, not the brand's rule until the user confirms it.
 
 ### 4. Patterns and evidence
 
@@ -141,7 +144,7 @@ Each item above carries its label and source; RYUX Knowledge screen_ids where us
 - Whether the amounts are real data or examples
 ```
 
-### 6. Optional: a visual direction, not a copy
+### 6. Optional: a Visual Brief, not a copy
 
 When asked to make something "with the same visual language", extract the direction (traits, art
 direction, composition habits, motion personality) and write it as a Visual Brief for the new
@@ -149,9 +152,11 @@ product (see `knowledge/ui.md`). Never reproduce the reference's images, layout,
 
 ### 7. Optional: a DESIGN.md draft
 
-When the next step is Build, turn the inventory into a short `DESIGN.md`: tokens (color roles,
-type scale, spacing, radius), principles (the design-language traits), and patterns, each with its
-source and confidence. Keep Inferred values marked so the builder can confirm them.
+When the next step is Build, or the user asks for a DESIGN.md, write it with the structure in
+capabilities/design-md.md (RX-PR-12): this report fills Evidence, Interaction
+patterns, and the tokens (color roles, type scale, spacing, radius) in Visual and motion language, each
+with its source and confidence. Keep Inferred values marked so the builder can confirm them, and ask
+for what an analysis cannot show: the users, their job, and how the result is evaluated.
 
 ## Don'ts
 

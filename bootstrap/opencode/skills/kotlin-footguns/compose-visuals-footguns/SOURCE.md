@@ -3,5 +3,6 @@
 - Upstream: https://github.com/syamsudotdev/kotlin-footguns/tree/main/skills/compose-visuals-footguns
 - Author: maxrave-dev
 - License: GPL-3.0
-- Match: modified (3 changed lines), checked on 2026-12-10 against https://raw.githubusercontent.com/syamsudotdev/kotlin-footguns/main/skills/compose-visuals-footguns/SKILL.md
+- Commit: 2c391bc9c9f873580aa855d7a7b1c3a2ed9e68ae
+- Match: identical (folder synced from upstream), checked on 2026-12-10 against https://raw.githubusercontent.com/syamsudotdev/kotlin-footguns/main/skills/compose-visuals-footguns/SKILL.md
 - Note: This is the syamsudotdev fork of maxrave-dev/kotlin-footguns.
