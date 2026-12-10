@@ -133,7 +133,7 @@ Swift Build calls `actool` once per target that has catalogs (the app and each p
 ## 4. Build
 
 ```sh
-bash ~/.config/opencode/skills/apple/ios-xcodeproj-build-linux/scripts/build.sh <GATE> <n>
+bash scripts/build.sh <GATE> <n>
 ```
 
 The script runs `<XTOOL> dev build -c <CONFIG> --scheme <SCHEME> --verbose` from `<GATE>/src` under the clean environment of section 1.1, with the stand-ins first on `PATH`.

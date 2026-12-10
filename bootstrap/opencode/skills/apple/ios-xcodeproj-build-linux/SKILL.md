@@ -26,11 +26,11 @@ An app that loads a storyboard at launch (`UIMainStoryboardFile`, or `UISceneSto
 Find every wall in one pass, not one wall per build. After step 2, write `<GATE>/gate.env` ([reference section 1.2](references/build.md#12-gate-settings-and-one-liners)), then use only these two commands:
 
 ```sh
-bash ~/.config/opencode/skills/apple/ios-xcodeproj-build-linux/scripts/preflight.sh <GATE>
+bash scripts/preflight.sh <GATE>
 ```
 
 ```sh
-bash ~/.config/opencode/skills/apple/ios-xcodeproj-build-linux/scripts/build.sh <GATE> <n>
+bash scripts/build.sh <GATE> <n>
 ```
 
 - Run the preflight before each build. Fix every `FAIL` it lists in one round, then run it again. Start a build only when it prints `RESULT: 0 failed`.
