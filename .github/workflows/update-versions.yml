@@ -30,9 +30,19 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/update-versions.mjs
+      # Every step below runs only when a pin changed; a run without a new version ends here.
+      - name: Free disk space
+        if: steps.versions.outputs.changed == 'true'
+        run: |
+          set -eu
+          df -B1 --output=avail / | tail -n 1 | xargs printf 'Free bytes before: %s\n'
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
+          df -B1 --output=avail / | tail -n 1 | xargs printf 'Free bytes after: %s\n'
       - name: Build with the latest tools
+        if: steps.versions.outputs.changed == 'true'
         run: docker build --pull --no-cache --platform linux/amd64 --target openchamber -t openchamber-update-check .
       - name: Record installed versions
+        if: steps.versions.outputs.changed == 'true'
         run: |
           set -eu
           docker run --rm --platform linux/amd64 --entrypoint cat openchamber-update-check /usr/local/share/image-versions.txt > "$RUNNER_TEMP/image-versions.txt"
@@ -42,16 +52,50 @@ jobs:
             printf '%s\n' '```'
           } >> "$GITHUB_STEP_SUMMARY"
       - name: Check installed pins
+        if: steps.versions.outputs.changed == 'true'
         run: |
           set -eu
           for pair in '@opencode/cli OPENCODE_VERSION' '@openchamber/web OPENCHAMBER_VERSION'; do
-            set -- $pair
-            expected=$(sed -n "s/^ARG $2=//p" Dockerfile)
-            installed=$(awk -v name="$1" '$1 == name { print $2 }' "$RUNNER_TEMP/image-versions.txt")
-            test -n "$expected" && test "$installed" = "$expected" || { echo "Installed pin mismatch: $1" >&2; exit 1; }
+            name=${pair% *} arg=${pair#* }
+            expected=$(sed -n "s/^ARG $arg=//p" Dockerfile)
+            installed=$(awk -v name="$name" '$1 == name { print $2 }' "$RUNNER_TEMP/image-versions.txt")
+            test -n "$expected" && test "$installed" = "$expected" || { echo "Installed pin mismatch: $name" >&2; exit 1; }
           done
       - name: Check the runtime
+        if: steps.versions.outputs.changed == 'true'
         run: sh tests/android-runtime.sh openchamber-update-check
+      # The compose and agent stages reuse the checked openchamber stage from the build cache.
+      # The archive holds both tags, so their shared layers are stored once.
+      - name: Save the Compose and smolvm images
+        id: image
+        if: steps.versions.outputs.changed == 'true'
+        run: |
+          set -euo pipefail
+          docker build --platform linux/amd64 --target compose -t opencode-local:latest .
+          docker build --platform linux/amd64 --target agent -t openchamber-isolated:smolvm .
+          checked=$(docker image inspect -f '{{json .RootFS.Layers}}' openchamber-update-check | tr -d ']')
+          for tag in opencode-local:latest openchamber-isolated:smolvm; do
+            case $(docker image inspect -f '{{json .RootFS.Layers}}' "$tag") in
+              "$checked",*) ;;
+              *) echo "Not built on the checked image: $tag" >&2; exit 1 ;;
+            esac
+          done
+          opencode=$(sed -n 's/^ARG OPENCODE_VERSION=//p' Dockerfile)
+          openchamber=$(sed -n 's/^ARG OPENCHAMBER_VERSION=//p' Dockerfile)
+          path="$RUNNER_TEMP/openchamber-isolated-opencode-$opencode-openchamber-$openchamber.tar.zst"
+          docker save opencode-local:latest openchamber-isolated:smolvm | zstd -T0 -6 -q -o "$path"
+          zstd -t -q "$path"
+          printf 'path=%s\n' "$path" >> "$GITHUB_OUTPUT"
+          printf 'Archive: %s, %s bytes; free bytes after save: %s\n' "${path##*/}" "$(stat -c %s "$path")" \
+            "$(df -B1 --output=avail / | tail -n 1)" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Upload the image archive
+        if: steps.versions.outputs.changed == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: ${{ steps.image.outputs.path }}
+          archive: false
+          retention-days: 7
+          if-no-files-found: error
       - name: Commit and push only validated changes
         if: steps.versions.outputs.changed == 'true'
         env:

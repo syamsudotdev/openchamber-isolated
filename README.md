@@ -49,9 +49,11 @@ Without `--target`, `docker build` builds the last stage, `agent`: the `opencham
 
 smolvm boots a `docker save` or OCI archive given as `--image ./file.tar`. `machine create` stores the image by content hash, so a changed archive does not apply to an existing machine (smolvm v1.40.6 `src/cli/machine.rs:6243-6260`). To use a new image, run `stop`, then `smolvm machine delete --name openchamber --force`, then `start`. The home folder, the Android SDK folder, and the project are host folders, so they stay.
 
+A workflow run that updates a pin also uploads a built image; see [Download the Image](#download-the-image).
+
 ### Image Size
 
-smolvm refuses a local archive larger than 8 GiB unless `--max-image-size` or `SMOLVM_MAX_IMAGE_BYTES` sets a higher limit (smolvm v1.40.6 `src/cli/machine.rs:675-677`, `src/util.rs:151-179`). The size of the image was measured in a running container of the `openchamber` stage (OpenChamber 2.9.0, OpenCode 2.4.5, Playwright 1.65.2):
+smolvm refuses a local archive larger than 8 GiB unless `--max-image-size` or `SMOLVM_MAX_IMAGE_BYTES` sets a higher limit (smolvm v1.40.6 `src/cli/machine.rs:675-677`, `src/util.rs:151-179`). The size of the image was measured in a running container of the `openchamber` stage (`@openchamber/web` 2.9.0, `@opencode/cli` 2.4.5, Playwright 1.65.2):
 
 | Part | Command | Bytes |
 | --- | --- | --- |
@@ -808,15 +810,35 @@ Builds are not fully reproducible: two builds on different days can install diff
 The `Update versions` workflow runs daily at 20:00 in `America/Los_Angeles` and on a manual `workflow_dispatch` run from `main`. Each run does these steps in this order:
 
 1. `scripts/update-versions.mjs` checks npm `latest` for exact stable `@opencode/cli` and `@openchamber/web` versions. It rejects downgrades, invalid metadata, and inconsistent pins before it changes files. It changes only the two `Dockerfile` pins and their README references.
-2. The workflow builds a `linux/amd64` image with `--pull --no-cache`. Every run builds the image, also when no pin changes, so the run also checks the tools that use `latest`.
-3. The workflow writes `image-versions.txt` to the job summary.
-4. The workflow compares the installed `@opencode/cli` and `@openchamber/web` versions with the `Dockerfile` pins.
-5. The workflow runs `tests/android-runtime.sh` against the image.
-6. If a pin changed, the workflow commits only `Dockerfile` and `README.md` and pushes to `main` with `GITHUB_TOKEN`. Repository rules must permit this push.
+2. If no pin changed, the run stops here and succeeds. It builds no image and creates no commit and no artifact.
+3. The workflow removes unused preinstalled toolchains from the runner to free disk space.
+4. The workflow builds the `openchamber` stage for `linux/amd64` with `--pull --no-cache`.
+5. The workflow writes `image-versions.txt` to the job summary.
+6. The workflow compares the installed `@opencode/cli` and `@openchamber/web` versions with the `Dockerfile` pins.
+7. The workflow runs `tests/android-runtime.sh` against the image.
+8. The workflow builds the `compose` stage as `opencode-local:latest` and the `agent` stage as `openchamber-isolated:smolvm` on the checked `openchamber` stage. It saves both tags in one `zstd` archive and uploads it as an artifact. See [Download the Image](#download-the-image).
+9. The workflow commits only `Dockerfile` and `README.md` and pushes to `main` with `GITHUB_TOKEN`. Repository rules must permit this push.
 
-A run without a pin change creates no commit. A failure in any step prevents the push. A concurrent change to `main` after the final fetch causes a normal non-fast-forward push rejection; the workflow never forces a push. The commit message records the changed packages, their old and new versions, and official release links. Missing or minimal release notes produce a comparison link marked `Release notes unavailable`. GitHub API errors other than a missing release stop the update.
+A failure in any step prevents the push, so the next run tries the same update again. A concurrent change to `main` after the final fetch causes a normal non-fast-forward push rejection; the workflow never forces a push. The commit message records the changed packages, their old and new versions, and official release links. Missing or minimal release notes produce a comparison link marked `Release notes unavailable`. GitHub API errors other than a missing release stop the update.
 
 GitHub runs scheduled workflows only from the default branch. Keep `main` as the default branch. Scheduled runs can be delayed or dropped under load. GitHub can disable scheduled workflows in public repositories after 60 days without repository activity. Check the Actions page if the runs stop.
+
+### Download the Image
+
+A run that updates a pin uploads the artifact `openchamber-isolated-opencode-<OPENCODE_VERSION>-openchamber-<OPENCHAMBER_VERSION>.tar.zst`. Open that run on the Actions page of the repository and download the file from its Artifacts section. You must sign in to GitHub to download it. GitHub deletes the artifact after 7 days.
+
+The archive holds two images: `opencode-local:latest` (the `compose` stage) and `openchamber-isolated:smolvm` (the `agent` stage). Load both:
+
+```bash
+zstd -dc openchamber-isolated-opencode-*.tar.zst | docker load
+```
+
+`docker compose up` then uses `opencode-local:latest`. Do not run `docker compose build`, because it replaces the loaded image. For smolvm, save the `agent` image alone, then replace the machine as [Build the Image](#build-the-image) says:
+
+```bash
+state=~/.local/state/openchamber-smolvm
+docker save openchamber-isolated:smolvm -o "$state/openchamber.tar"
+```
 
 ## VM Journey
 
