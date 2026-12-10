@@ -229,8 +229,6 @@ Confirm that each remaining changed line is necessary.
 
 ## 6. Verification and Execution
 
-Load `verification-planning` before non-trivial changes or test-evidence planning.
-
 Perform final verification after implementation.
 
 Reuse evidence that remains valid for the current source, scope, and environment.
@@ -253,12 +251,6 @@ Base each expected result on a requirement, an independent model, a fixed exampl
 
 Reject an expected result that the production logic under test calculates.
 
-Name one plausible incorrect behavior that each test must expose.
-
-Reject a test as evidence if it passes while that incorrect behavior is present.
-
-For each new or changed automated test, record a meaningful failed assertion against the known defect or a representative temporary fault, then a pass after restoration.
-
 Record each manual test's initial state, exact actions, expected observable result, and failure condition before execution, then its actual observations after execution.
 
 Reject an operator conclusion without observable evidence.
@@ -267,15 +259,13 @@ Reject an unspecified visual check.
 
 Reject evidence that only the production logic under test produces.
 
-Restore all temporary faults before final verification.
-
 ### Verification Workflow
 
 A claim is a behavior that a change must make true or keep true.
 
 An oracle is the source of the expected result of a check.
 
-Use this workflow to select the checks of the evidence path from `verification-planning`.
+Use this workflow to select the checks for each claim.
 
 Apply the Test Evidence rules to each technique in this workflow.
 
@@ -333,8 +323,6 @@ Run each generated-input check with a fixed seed, and print the seed and the cas
 
 When a generated-input check fails, reduce the input to a minimal failing input, and add that input as a fixed regression case.
 
-For differential testing, add a temporary fault to the production code, and confirm that the check reports a disagreement.
-
 Report a generated-input pass as sampled evidence, with the seed and the case count, because it does not check all inputs.
 
 Run end-to-end journeys last, on the integrated build.
@@ -352,8 +340,6 @@ For a web journey, use Playwright Test with locator assertions, and set `trace: 
 When a check finds a defect in existing code and the user did not request a fix, add a deterministic reproduction test that fails on the current code.
 
 Record the failed assertion of each reproduction test on the current code.
-
-A reproduction test must pass only after a fix, so the pass-after-restoration rule in "Test Evidence" does not apply to it before the fix.
 
 Until the fix, mark each reproduction test with the expected-failure mechanism of the project, and report the test as a known failure, not as a failed check.
 
@@ -551,7 +537,7 @@ After ten correction edits without a passing applicable test, stop.
 
 Apply the earliest applicable stop condition, even if a role permits more attempts.
 
-Count unsuccessful attempts, not expected temporary-fault test failures.
+Count unsuccessful attempts.
 
 When you stop, report the blocker and relevant evidence.
 
