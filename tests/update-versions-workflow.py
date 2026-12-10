@@ -6,7 +6,7 @@
 
 The expected step lists are literal, not read from the workflow:
   1. with changed=false only the checkout, the Node setup and the pin update run
-  2. with changed=true every step runs, and the push is the last step
+  2. with changed=true the openchamber build, its checks and the push run, and the push is the last step
   3. every `if:` is one of the known expressions; an unknown one fails the test
 Run from the repository root: uv run tests/update-versions-workflow.py
 """
@@ -21,13 +21,10 @@ steps = workflow["jobs"]["update"]["steps"]
 
 ALWAYS = ["checkout", "setup-node", "Update validated pins"]
 CHANGED = ALWAYS + [
-    "Free disk space",
     "Build with the latest tools",
     "Record installed versions",
     "Check installed pins",
     "Check the runtime",
-    "Save the Compose and smolvm images",
-    "Upload the image archive",
     "Commit and push only validated changes",
 ]
 GATE = "steps.versions.outputs.changed == 'true'"
