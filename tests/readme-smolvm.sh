@@ -6,7 +6,6 @@
 #   3. the commands in the code blocks of README.md show each subcommand, and
 #      no other one
 #   4. README.md names no other subcommand
-#   5. README.md has `docker compose` only in "Migrate from Docker Compose"
 # Run from the repository root: bash tests/readme-smolvm.sh
 set -euo pipefail
 
@@ -48,12 +47,5 @@ named=$(grep -o -E 'openchamber-smolvm\.sh [a-z]+' "$readme" | sed 's/.* //' | s
 unknown=$(extra "$named" "$expected")
 if [[ -z $unknown ]]; then pass "README.md names only script subcommands"
 else fail "README.md names subcommands that the script does not have: $(words "$unknown")"; fi
-
-# 5. `docker compose` outside the migration section.
-hits=$(awk '/^## / { migrate = ($0 == "## Migrate from Docker Compose") }
-  /docker compose/ && !migrate { print NR ": " $0 }' "$readme")
-if [[ -z $hits ]]; then pass "README.md has docker compose only in the migration section"
-else fail "README.md has docker compose outside the migration section:
-$hits"; fi
 
 exit "$failed"

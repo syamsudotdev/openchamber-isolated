@@ -1,8 +1,11 @@
 # Isolated OpenChamber
 
-Isolated OpenChamber runs OpenChamber and OpenCode in a [smolvm](https://github.com/smol-machines/smolvm) microVM, a small virtual machine with its own kernel, behind [smolvm-guard](https://github.com/syamsudotdev/smolvm-guard), a host egress guard that decides each network flow of the machine. Docker builds the image only; smolvm boots the saved image archive. The guard and the shared runner library `scripts/smolvm-lib.sh` come from the `smolvm-guard/` submodule at a pinned commit. `scripts/openchamber-smolvm.sh` is the thin OpenChamber part.
+Isolated OpenChamber runs OpenChamber and OpenCode in one of two ways:
 
-Earlier versions ran in Docker Compose. [Migrate from Docker Compose](#migrate-from-docker-compose) copies that data. [Unverified Statements](#unverified-statements) lists what no test or run has confirmed; the [VM journey](#vm-journey) has not run yet.
+- **smolvm:** a [smolvm](https://github.com/smol-machines/smolvm) microVM, a small virtual machine with its own kernel, behind [smolvm-guard](https://github.com/syamsudotdev/smolvm-guard), a host egress guard that decides each network flow of the machine. Docker builds the image; smolvm boots the saved image archive. The guard and the shared runner library `scripts/smolvm-lib.sh` come from the `smolvm-guard/` submodule at a pinned commit. `scripts/openchamber-smolvm.sh` is the thin OpenChamber part.
+- **Docker Compose:** a restricted Docker container with a read-only root file system and limited Linux permissions. See [Run with Docker Compose](#run-with-docker-compose).
+
+Both ways are supported. [Migrate from Docker Compose](#migrate-from-docker-compose) copies the data of a Compose setup into the smolvm state folder. [Unverified Statements](#unverified-statements) lists what no test or run has confirmed; the [VM journey](#vm-journey) has not run yet.
 
 ## Features
 
@@ -12,8 +15,11 @@ Earlier versions ran in Docker Compose. [Migrate from Docker Compose](#migrate-f
 - The web UI listens on host `127.0.0.1:3000` and `[::1]:3000` only. A Cloudflare tunnel on the host can publish it.
 - The home folder and the Android SDK are host folders. They survive machine deletion and a new image.
 - adb and usbmux reach the host only through Unix sockets. The guard keeps host loopback closed.
+- The Compose container uses a read-only root file system, drops all Linux capabilities, prevents privilege escalation, and limits CPU, memory, and process use.
 
 ## Requirements
+
+For smolvm:
 
 - A Linux x86-64 host with read and write access to `/dev/kvm` (for example, membership in the `kvm` group).
 - smolvm 1.40.6 on `PATH`.
@@ -22,6 +28,8 @@ Earlier versions ran in Docker Compose. [Migrate from Docker Compose](#migrate-f
 - bash 5.1 or later for `scripts/openchamber-smolvm.sh serve`.
 - git, for the `smolvm-guard/` submodule.
 - Optional: nested KVM for the Android emulator ([Android Emulator](#android-emulator-and-nested-virtualization)), the Android platform-tools on the host for [ADB](#adb-over-a-unix-socket), and the usbmux relay for [iOS devices](#ios-signing-and-device-access).
+
+For Docker Compose: Docker Engine and Docker Compose. Use a Linux host for the documented [user-namespace procedure](#uidgid-mapping-setup).
 
 The image supports `linux/amd64` only. The build rejects other architectures before tool downloads.
 
@@ -140,7 +148,7 @@ The mounts are fixed when the machine is created. smolvm has no `--mount-socket`
 
 ## Run as a systemd User Service
 
-`openchamber-smolvm.service.example` runs `openchamber-smolvm.sh serve` as the main process (`Type=exec`). `openchamber-tunnel.service.example` runs the Cloudflare tunnel on the host with `cf tunnels run ${CLOUDFLARE_TUNNEL_ID}`, as the earlier `openchamber.service.example` did. The tunnel unit has `BindsTo=openchamber-smolvm.service`, so it stops when OpenChamber stops, and `WantedBy=openchamber-smolvm.service`, so it starts with it. The tunnel ingress configuration is not in this repository; it must point to `http://localhost:3000`.
+`openchamber-smolvm.service.example` runs `openchamber-smolvm.sh serve` as the main process (`Type=exec`). `openchamber-tunnel.service.example` runs the Cloudflare tunnel on the host with `cf tunnels run ${CLOUDFLARE_TUNNEL_ID}`, as `openchamber.service.example` does for [Compose](#compose-systemd-user-service). Do not run both tunnel units at the same time. The tunnel unit has `BindsTo=openchamber-smolvm.service`, so it stops when OpenChamber stops, and `WantedBy=openchamber-smolvm.service`, so it starts with it. The tunnel ingress configuration is not in this repository; it must point to `http://localhost:3000`.
 
 - **Failure:** `serve` stops the machine and the guard and exits 1 when the guard or OpenChamber ends. `Restart=on-failure` starts it again after 5 s. More than 5 starts in 10 minutes stop the restarts.
 - **Stop:** `KillMode=mixed` sends SIGTERM to `serve` only. `serve` stops the machine while the guard still runs, then the guard, and exits 0. `TimeoutStopSec=60`.
@@ -172,7 +180,7 @@ scripts/openchamber-smolvm.sh url
 | adb socket | `$state/adb/adb.sock` | `/run/host-adb/adb.sock` | socket |
 | usbmux socket | `~/.local/share/usbmux-relay/usbmuxd` | `/run/usbmux-relay/usbmuxd` | socket |
 
-The home and SDK folders replace the Compose volumes `opencode-home` and `android-sdk`. An existing folder hides the image's later changes to `/home/agent` and `/opt/android-sdk`. To take the image SDK again, stop, delete the machine, move `$state/android-sdk` away, and start. Files outside these mounts are in the machine's container overlay. They survive `machine stop` and are lost at `machine delete`.
+The home and SDK folders take the place of the Compose volumes `opencode-home` and `android-sdk`. An existing folder hides the image's later changes to `/home/agent` and `/opt/android-sdk`. To take the image SDK again, stop, delete the machine, move `$state/android-sdk` away, and start. Files outside these mounts are in the machine's container overlay. They survive `machine stop` and are lost at `machine delete`.
 
 The state directory also holds `guard/` (`guard.toml`, `allow.d/`, `token`, the guard CA, and `guard.jsonl`, the decision log; host only) and `run/` (process IDs, the guard's stderr, the project and the mount layout of the machine, and the web UI address).
 
@@ -242,7 +250,7 @@ The image installs no emulator and no system image. Install them into the SDK fo
 
 `OPENCHAMBER_SMOLVM_GPU=1` creates the machine with `--gpu`: a virtio-gpu device with Venus, Vulkan forwarded to the host, not a passthrough of the host render node (smolvm `docs/gpu.md`). The host needs a Vulkan driver and `libEGL`, `libgbm`, and `libdrm`; whether it also needs `/dev/dri` access is Unknown. The image's `mesa-vulkan-drivers` package has the Venus driver `virtio_icd.json` (Debian trixie file list). smolvm's documentation says that ANGLE can use the Venus device for WebGL. With this image this is not tested, and the WebGL renderer is Unknown (VM journey row 10). Every process in the machine can use the GPU device.
 
-The Compose setup gave the container the host render node with a POSIX ACL entry and a udev rule. To remove that host change after the migration, run:
+[Compose GPU Access](#compose-gpu-access) gives the Compose container the host render node with a POSIX ACL entry and a udev rule. smolvm does not use that host change. To remove it when you no longer use Compose GPU access, run:
 
 ```bash
 sudo rm /etc/udev/rules.d/99-openchamber-gpu.rules
@@ -250,9 +258,340 @@ sudo udevadm control --reload
 sudo setfacl -x u:100999 /dev/dri/renderD128   # the host UID that you gave the installer
 ```
 
+## Run with Docker Compose
+
+`compose.yaml` runs the same OpenChamber and OpenCode in one restricted Docker container on the host. It builds the `compose` stage of the `Dockerfile`: the `openchamber` stage, with the user `node` and home `/home/node`, and the [GPU sysfs links](#compose-gpu-access). The guard, the machine, and the `scripts/openchamber-smolvm.sh` settings do not apply to Compose. Do not run the Compose service and the smolvm machine on the same port at the same time.
+
+### Compose Quick Start
+
+Clone the repository. Then enter the project directory.
+
+Create the bind-mount directories:
+
+```bash
+mkdir -p cache config data workspace
+```
+
+Create the local environment file:
+
+```bash
+cp .env.example .env
+```
+
+Set a strong `OPENCHAMBER_UI_PASSWORD` value in `.env`. Git ignores this file.
+
+Build the image:
+
+```bash
+docker compose build
+```
+
+Complete the UID/GID setup before you start the container.
+
+### UID/GID Mapping Setup
+
+Docker user-namespace remapping changes how container user IDs map to host user IDs. A host directory can appear as `root:root` in the container even when your host user owns it.
+
+Inspect the container user and the namespace maps:
+
+```bash
+docker compose run --rm --entrypoint sh opencode -lc \
+  'id; echo UID_MAP; cat /proc/self/uid_map; echo GID_MAP; cat /proc/self/gid_map'
+```
+
+Example output:
+
+```text
+uid=1000(node) gid=1000(node)
+         0       1000          1
+         1     100000      65536
+```
+
+Use this calculation for the example container UID:
+
+```text
+host UID = host range start + container UID - container range start
+host UID = 100000 + 1000 - 1
+host UID = 100999
+```
+
+Use the same calculation for the GID. Set the bind-mount ownership with the calculated values:
+
+```bash
+sudo chown -R 100999:100999 cache config data workspace
+```
+
+Inspect the mapping on each Docker host. Do not assume that all hosts use `100999`.
+
+### Run the Container
+
+Use this direct startup path only on hosts without the optional [ADB bind policy](adb-bind-policy/README.md). After adoption, use only the root systemd `openchamber-managed.service` to start or restart the container.
+
+Set `OPENCHAMBER_UI_PASSWORD` in `.env`. Then run the service:
+
+```bash
+docker compose up
+```
+
+Do not use `OPENCHAMBER_ALLOW_UNAUTHENTICATED_LAN=true` on an untrusted network.
+
+### Compose systemd User Service
+
+Use this user service only on hosts without the optional ADB bind policy. Do not run the user service and the managed root service as two controllers of the same container.
+
+The example user service starts Docker Compose and a Cloudflare tunnel. It does not require a root system service.
+
+Copy the example:
+
+```bash
+mkdir -p ~/.config/systemd/user
+cp openchamber.service.example ~/.config/systemd/user/openchamber.service
+```
+
+Edit `~/.config/systemd/user/openchamber.service`. Set `WorkingDirectory` to this repository when it is not at `%h/Projects/openchamber-isolated`. Replace `replace-with-your-tunnel-id` with your Cloudflare tunnel ID.
+
+Reload systemd and start the service:
+
+```bash
+systemctl --user daemon-reload
+systemctl --user enable --now openchamber.service
+```
+
+Inspect the service:
+
+```bash
+systemctl --user status openchamber.service
+docker compose ps
+```
+
+Remove the optional service:
+
+```bash
+systemctl --user disable --now openchamber.service
+rm ~/.config/systemd/user/openchamber.service
+systemctl --user daemon-reload
+```
+
+### Optional Host ADB Bind Policy
+
+Compose uses host networking. Reserve host TCP port `5037` for the host ADB server; the container must not bind that port.
+
+The approved [ADB bind policy](adb-bind-policy/README.md) uses cgroup BPF, a kernel program attached to a process group, to reject container binds to port `5037` while allowing outbound ADB connections. This optional startup path is specific to host user `syamsudotdev`, UID `1000`, and checkout `/home/syamsudotdev/Projects/openchamber-isolated`. A separate checkout at `/workspace/personals/openchamber-isolated` does not change those host settings.
+
+Before adoption, stop and disable the old user Compose service if it is enabled. Do not stop an already protected container merely to repeat setup. Avoid two startup controllers. After adoption, start or restart only through the root systemd `openchamber-managed.service`; direct Docker Compose or user-service startup bypasses policy attachment.
+
+The installer is dormant: it does not enable the managed service. Follow the policy README to run the tests, then explicitly enable the service after verification. Host checks confirmed `EPERM` for explicit IPv4 and IPv6 binds to `5037`, `SUCCESS` for other binds, outbound ADB `OKAY`, and protection after container recreation. Reboot behavior remains untested.
+
+### Compose GPU Access
+
+Without a GPU, Chromium in the container has no hardware WebGL. This optional setting gives the container the host GPU render node `/dev/dri/renderD128`, so Chromium WebGL can use the AMD GPU through ANGLE (the Chromium graphics layer) on Vulkan with the Mesa RADV driver. The image installs `mesa-vulkan-drivers` for RADV. The setting applies to the Compose service only; smolvm uses `--gpu` ([Optional GPU Access](#optional-gpu-access)).
+
+GPU access is off by default. `compose.yaml` contains this entry:
+
+```yaml
+devices:
+  - ${OPENCODE_GPU_RENDER_NODE:-/dev/null}
+```
+
+When `OPENCODE_GPU_RENDER_NODE` is not set, the entry maps `/dev/null` onto itself. runc replaces its default `/dev/null` with a configured device of the same path, so this entry changes nothing and hosts without `/dev/dri` still start. Set the value only to `/dev/dri/renderD128`. Do not map `/dev/dri/card*` or the complete `/dev/dri` directory.
+
+RADV also needs sysfs. libdrm `drmGetDevices2()` reads `/sys/dev/char/226:128/device` to find the PCI bus, vendor, and device of the render node. If these entries are missing, libdrm skips the node, RADV reports no physical device, and Chromium falls back to the `llvmpipe` software renderer. Rootless Docker with `network_mode: host` cannot mount sysfs, because the container user namespace does not own the host network namespace. The daemon then removes every mount under `/sys` except `/sys/fs/cgroup`, including bind mounts from `compose.yaml` (`removeSysfs` in moby `daemon/internal/rootless/specconv`). So the `compose` stage of the image contains the relative links `/sys/dev -> ../opt/host-sys/dev` and `/sys/devices -> ../opt/host-sys/devices`, and `compose.yaml` contains these read-only bind mounts:
+
+```yaml
+volumes:
+  - ${OPENCODE_GPU_SYSFS:-./gpu-passthrough/no-sysfs}/dev/char:/opt/host-sys/dev/char:ro
+  - ${OPENCODE_GPU_SYSFS:-./gpu-passthrough/no-sysfs}/devices:/opt/host-sys/devices:ro
+```
+
+When `OPENCODE_GPU_SYSFS` is not set, the mounts use empty directories from this repository. When Docker mounts a real sysfs at `/sys`, for example with rootful Docker or without host networking, that mount hides the links and the bind mounts have no effect. Set the value only to `/sys`.
+
+The container user `node` maps to a host UID that is not in the host `render` group. The host installer gives that UID access with a POSIX ACL (access control list) entry on the render node. A udev rule applies the entry again after each device event and each reboot.
+
+Do these steps on the host:
+
+1. Make sure that the render node exists:
+
+   ```bash
+   ls -l /dev/dri/renderD128
+   ```
+
+   If the node does not exist, stop. Do not set `OPENCODE_GPU_RENDER_NODE`.
+
+2. Calculate the host UID of the container user with the [UID/GID mapping](#uidgid-mapping-setup) calculation. The commands use the example value `100999`.
+
+3. Install the ACL entry and the udev rule `/etc/udev/rules.d/99-openchamber-gpu.rules`:
+
+   ```bash
+   sudo bash gpu-passthrough/install.sh 100999
+   ```
+
+   The installer stops with an error and changes nothing when `/dev/dri/renderD128` does not exist. It also stops when `setfacl`, `getfacl`, or `udevadm` is missing, or when the ACL mask limits the new entry.
+
+4. Set the variables in `.env`:
+
+   ```bash
+   OPENCODE_GPU_RENDER_NODE=/dev/dri/renderD128
+   OPENCODE_GPU_SYSFS=/sys
+   ```
+
+5. Rebuild the image and recreate the container with your startup controller. The rebuild adds the `/sys` links. Without the optional ADB bind policy, use:
+
+   ```bash
+   docker compose build
+   docker compose up -d
+   ```
+
+   With the ADB bind policy, rebuild the image, then restart only `openchamber-managed.service`.
+
+6. Verify the renderer:
+
+   ```bash
+   docker compose exec -T opencode sh -s < gpu-passthrough/verify.sh
+   ```
+
+   The script reads `UNMASKED_RENDERER_WEBGL` through `WEBGL_debug_renderer_info` in headless Chromium. It passes only for an `AMD` or `RADV` string. It fails for `SwiftShader`, `llvmpipe`, or `lavapipe`, which are software renderers, and for a missing or inaccessible render node. Before it starts Chromium, it checks the sysfs entries that libdrm reads. It fails when `/sys/dev` is missing (rebuild the image), when `/sys/dev/char/226:128` is missing (set `OPENCODE_GPU_SYSFS`), when a PCI file is not readable, or when the PCI vendor is not AMD `0x1002`.
+
+Start Chromium with these flags to use the GPU:
+
+```text
+--use-angle=vulkan --ignore-gpu-blocklist
+```
+
+For Playwright, pass `args: ['--use-angle=vulkan', '--ignore-gpu-blocklist']` and `executablePath: process.env.CHROME_PATH`. The flags were tested only with the full Chromium build at `CHROME_PATH`, not with the Playwright headless shell. Do not add `--enable-features=Vulkan --disable-vulkan-surface`: with these flags, headless Chromium 159 did not finish in the test.
+
+Security impact:
+
+- The container gets only the render node. The render node permits GPU rendering and compute work. It does not permit display mode setting, so the container cannot control the host display.
+- Every process in the container can use the render node, including tools and downloaded code. The host GPU kernel driver becomes part of the attack surface. A container process can also use GPU memory or hang the GPU, which can affect the host desktop.
+- The ACL entry applies to the host UID, not to one container. Another container that maps to the same host UID also gets access.
+- `OPENCODE_GPU_SYSFS` makes host `/sys/dev/char` and `/sys/devices` readable in the container. The container cannot write to them. Every process in the container can read the device attributes that the host permits for all users: PCI and USB vendor, product, and serial attributes, the hardware model and firmware version under `/sys/devices/virtual/dmi/id` (the serial number files there are readable only by root), CPU topology, frequency, and vulnerability status, network interface names and MAC addresses, block device models and sizes, battery, thermal, and input device information. It does not expose host files, `/sys/fs/cgroup`, `/sys/kernel`, `/sys/firmware`, or `/sys/module`.
+- `read_only`, `cap_drop: ALL`, and `no-new-privileges` do not change.
+
+To turn GPU access off, remove `OPENCODE_GPU_RENDER_NODE` and `OPENCODE_GPU_SYSFS` from `.env` and recreate the container. To remove the host change, use the commands at the end of [Optional GPU Access](#optional-gpu-access).
+
+### Compose Storage
+
+Docker mounts the `opencode-home` named volume at `/home/node`. The complete container home directory is writable and persists across container replacement.
+
+Docker stores this volume in Docker-managed disk storage. It does not modify your host home directory. Its default size limit is the available space on the filesystem that contains the Docker data directory.
+
+Inspect the volume:
+
+```bash
+docker volume inspect openchamber-isolated_opencode-home
+```
+
+The nested `cache/`, `config/`, and `data/` bind mounts continue to use the project directories. They override the related paths in the named volume.
+
+Compose mounts the writable `android-sdk` named volume at `/opt/android-sdk`. Docker copies the image SDK contents into a fresh empty volume on first use. The image assigns the SDK to `node:node`, so the seeded volume permits SDK installation and updates as `node`. An existing SDK volume masks the SDK of later image builds; update it with `sdkmanager`, or remove the volume to reseed it.
+
+This command permanently removes the named home and Android SDK volumes, including runtime-installed SDK packages:
+
+```bash
+docker compose down -v
+```
+
+### Compose Variables
+
+You can set these Compose variables in `.env`:
+
+- `OPENCHAMBER_UI_PASSWORD` (required)
+- `OPENCHAMBER_PORT` (default `3000`; set a different port for each instance on the same host, because Compose uses host networking)
+- `FIGMA_API_KEY` (optional; add it to `.env` for the Figma integration; defaults to an empty value)
+- `OPENCODE_CACHE`
+- `OPENCODE_WORKSPACE`
+- `OPENCODE_CONFIG`
+- `OPENCODE_DATA`
+- `OPENCODE_PIDS_LIMIT`
+- `OPENCODE_MEMORY`
+- `OPENCODE_MEMORY_SWAP`
+- `OPENCODE_CPUS`
+- `OPENCODE_TMP_SIZE`
+- `OPENCODE_RUN_SIZE`
+- `IOS_SIGNING_DIR` (default `./ios-signing`)
+- `IOS_ARTIFACTS_DIR` (default `./ios-artifacts`)
+- `IOS_P12_PASSWORD_FILE` (default `./ios-signing/p12-password`)
+- `OPENCODE_GPU_RENDER_NODE` (optional; set `/dev/dri/renderD128` for [GPU access](#compose-gpu-access); unset by default)
+- `OPENCODE_GPU_SYSFS` (optional; set `/sys` for [GPU access](#compose-gpu-access); unset by default)
+
+Inspect the resolved configuration:
+
+```bash
+docker compose config
+```
+
+### Compose iOS Signing and Device Access
+
+Compose mounts the host usbmux relay directory `~/.local/share/usbmux-relay` at `/run/usbmux-relay` and sets `USBMUXD_SOCKET_ADDRESS=UNIX:/run/usbmux-relay/usbmuxd`. The host must provide the relay socket in that directory.
+
+Compose also mounts these host directories. They persist across container replacement and `docker compose down -v`. Git ignores them, and they stay outside `/workspace`:
+
+- `IOS_SIGNING_DIR` at `/home/node/ios-signing`, read-only: the `.p12`, the provisioning profiles, and the password file.
+- `IOS_ARTIFACTS_DIR` at `/home/node/ios-artifacts`, writable: signed IPAs and build evidence.
+
+Compose provides the `.p12` password as the file secret `/run/secrets/ios_p12_password` from `IOS_P12_PASSWORD_FILE`. The container does not start when this file is missing. Without Swarm, Compose bind-mounts the host file read-only and ignores the long-syntax `uid`, `gid`, and `mode` options. Give each path the container `node` owner from the [UID/GID mapping](#uidgid-mapping-setup) calculation. The commands use the example value `100999`:
+
+```bash
+sudo install -d -o 100999 -g 100999 -m 700 ios-signing ios-artifacts
+sudo install -o 100999 -g 100999 -m 600 /dev/null ios-signing/p12-password
+read -rs PW && printf '%s' "$PW" | sudo tee ios-signing/p12-password >/dev/null; unset PW
+```
+
+`tee` writes into the existing file, so the file never has a wider mode.
+
+Put the `.p12` and the profiles in `ios-signing/` with the same owner and mode `600`. Then recreate the container.
+
+Read the password only as `openssl … -passin file:/run/secrets/ios_p12_password`. Do not put it in an environment variable, `.env`, or `-passin env:`, because every process inherits the environment and `docker inspect` shows it. The agent user `node` can read the password file. The file only removes the need to supply the password for each session; an OpenChamber secret card remains a fallback. Keep the decrypted key on the `/tmp` `tmpfs`, inside the one guarded signing command.
+
+### Compose Security Model
+
+The Compose service keeps these controls:
+
+```yaml
+read_only: true
+cap_drop:
+  - ALL
+security_opt:
+  - no-new-privileges:true
+```
+
+`init: true` runs Docker's init process as PID 1. It reaps ended child processes, so zombie processes do not fill `pids_limit`.
+
+The service maps no host device by default. The optional [GPU access](#compose-gpu-access) maps only the render node `/dev/dri/renderD128` and binds host `/sys/dev/char` and `/sys/devices` read-only.
+
+The root filesystem remains read-only. Docker named volumes make `/home/node` and `/opt/android-sdk` writable. The container uses temporary filesystems for `/tmp` (1 GB by default) and `/run`. Other `/opt` tools remain read-only. It uses bind mounts for the plugin cache, workspace, OpenCode configuration, and OpenCode data. The plugin cache and SDK volume permit downloaded code to run.
+
+Compose has no egress guard. The container uses host networking, so it reaches every host and host loopback port that the host can reach, including the host ADB server on port `5037`. The host network configuration controls connectivity and exposure; container restrictions do not make network services private.
+
+### Compose Troubleshooting
+
+Inspect the cache directory:
+
+```bash
+docker compose run --rm --entrypoint sh opencode -lc \
+  'id; stat -c "%n uid=%u gid=%g mode=%a" /home/node/.cache'
+```
+
+The directory must use container UID/GID `1000:1000`. The host `cache/` directory stores this data.
+
+Inspect the bind mounts:
+
+```bash
+docker compose run --rm --entrypoint sh opencode -lc \
+  'stat -c "%n uid=%u gid=%g mode=%a" /workspace /home/node/.config/opencode /home/node/.local/share/opencode'
+```
+
+Repeat the UID/GID mapping procedure if these paths use the wrong owner.
+
+Open a shell without the normal entry point:
+
+```bash
+docker compose run --rm --entrypoint sh opencode
+```
+
 ## Migrate from Docker Compose
 
-Compose kept the home in the volume `<project>_opencode-home`, the SDK in `<project>_android-sdk`, and `cache/`, `config/`, `data/`, and `workspace/` in the checkout. `scripts/migrate-compose-volumes.sh` copies them into `$state/home` and `$state/android-sdk`. Use a checkout of the earlier version (commit `bb09054`) for the Compose commands.
+Compose stays supported ([Run with Docker Compose](#run-with-docker-compose)). This section moves an existing Compose setup to smolvm. Compose keeps the home in the volume `<project>_opencode-home`, the SDK in `<project>_android-sdk`, and `cache/`, `config/`, `data/`, and `workspace/` in the checkout. `scripts/migrate-compose-volumes.sh` copies them into `$state/home` and `$state/android-sdk`. The script does not delete the Compose volumes or folders. Step 3 changes the owner of the Compose folders; to use them with Compose again, repeat the [UID/GID mapping](#uidgid-mapping-setup) `chown`.
 
 1. Stop the Compose service. Without the ADB bind policy:
 
@@ -261,7 +600,7 @@ Compose kept the home in the volume `<project>_opencode-home`, the SDK in `<proj
    docker compose down          # without -v: the volumes stay
    ```
 
-   With the ADB bind policy, follow "Rollback" in `adb-bind-policy/README.md` of commit `bb09054` (`git show bb09054:adb-bind-policy/README.md`).
+   With the ADB bind policy, follow "Rollback" in [adb-bind-policy/README.md](adb-bind-policy/README.md).
 2. Copy the data. Run it from the checkout folder that Compose used, or pass `--compose-dir DIR`; `--project NAME` overrides the Compose project name:
 
    ```bash
@@ -287,7 +626,12 @@ Compose kept the home in the volume `<project>_opencode-home`, the SDK in `<proj
 ## Directory Layout
 
 ```text
-Dockerfile                          Image definition; the last stage, agent, is the smolvm image
+Dockerfile                          Image definition; the compose stage is the Compose image, the last stage, agent, is the smolvm image
+compose.yaml                        Docker Compose runtime configuration
+.env.example                        Compose environment example
+openchamber.service.example         systemd user unit for Compose and the Cloudflare tunnel
+adb-bind-policy/                    Optional host ADB bind policy and managed Compose service
+gpu-passthrough/                    Compose GPU access: host installer, container check, and sysfs links
 entrypoint.sh                       OpenChamber startup script (yolo-entrypoint)
 scripts/openchamber-smolvm.sh       Starts and stops the guard and the OpenChamber machine
 scripts/migrate-compose-volumes.sh  Copies the Compose volumes and folders into the smolvm state
@@ -302,6 +646,8 @@ opencode.jsonc                      Bundled OpenCode configuration
 install-tools.sh                    Command-line tool installer
 install-android.sh                  Java and Android tool installer
 tests/                              Isolated tests
+cache/ config/ data/ workspace/     Compose bind mounts (not tracked)
+ios-signing/ ios-artifacts/         Compose iOS signing inputs and artifacts (not tracked)
 ```
 
 ## Configuration
@@ -313,7 +659,7 @@ The image defines these main paths:
 - `OPENCHAMBER_DATA_DIR=/home/agent/.config/openchamber`
 - `XDG_CACHE_HOME=/home/agent/.cache`
 
-The `openchamber` stage, which CI and `tests/android-runtime.sh` use, has the same paths under `/home/node`. For the variables of the runner, see [Run OpenChamber](#run-openchamber). Do not store credentials in this repository.
+The `openchamber` stage, which CI and `tests/android-runtime.sh` use, and the `compose` stage have the same paths under `/home/node`. For the variables of the runner, see [Run OpenChamber](#run-openchamber). For the Compose variables, see [Compose Variables](#compose-variables). Do not store credentials in this repository.
 
 ### Bundled OpenCode Configuration
 
@@ -347,7 +693,7 @@ The loop keeps flat skill folders that the bundle no longer contains, such as th
 
 `OPENCODE_BOOTSTRAP_DIR` can override the source directory for isolated tests. Its default is `/opt/bootstrap/opencode`. Use only a trusted source directory. Bundled symlinks and special files are not supported.
 
-Startup also copies missing files from `bootstrap/gradle/` into the Gradle user home, `GRADLE_USER_HOME` or `/home/node/.gradle` by default, with the same preservation rules. `GRADLE_BOOTSTRAP_DIR` overrides the source directory; its default is `/opt/bootstrap/gradle`. The bundled `gradle.properties` limits the Gradle daemon to 10 GB of heap, the Kotlin daemon to 4 GB, and Gradle to two workers, within the default 20 GiB of machine memory (`OPENCHAMBER_SMOLVM_MEM`). It sets `java.io.tmpdir` to `/home/node/.cache/opencode-runtime/tmp`, so large temporary files stay in the home folder; startup creates that directory. The bundled `init.d/test-forks.gradle` runs tests in up to two forks at a time and restarts each fork after every 20 test classes. Adjust or remove the files in the Gradle user home to change these limits.
+Startup also copies missing files from `bootstrap/gradle/` into the Gradle user home, `GRADLE_USER_HOME` or `/home/node/.gradle` by default, with the same preservation rules. `GRADLE_BOOTSTRAP_DIR` overrides the source directory; its default is `/opt/bootstrap/gradle`. The bundled `gradle.properties` limits the Gradle daemon to 10 GB of heap, the Kotlin daemon to 4 GB, and Gradle to two workers, within the default 20 GiB of machine memory (`OPENCHAMBER_SMOLVM_MEM`) and the default 20 GB Compose memory limit (`OPENCODE_MEMORY`). It sets `java.io.tmpdir` to `/home/node/.cache/opencode-runtime/tmp`, so large temporary files stay in the home folder and not in the 1 GB Compose `/tmp` `tmpfs`; startup creates that directory. The bundled `init.d/test-forks.gradle` runs tests in up to two forks at a time and restarts each fork after every 20 test classes. Adjust or remove the files in the Gradle user home to change these limits.
 
 The image sets `LANG=C.UTF-8` and `LC_ALL=C.UTF-8`.
 
@@ -398,7 +744,7 @@ Building the image accepts the Android SDK licenses through `sdkmanager`. The us
 
 The installer reads Temurin's download link and SHA256 from the Adoptium API: `assets/latest/25/hotspot` for `latest`, or `assets/release_name/eclipse/jdk-<TEMURIN_VERSION>` for an exact value such as `25.0.5+8`. It reads the URLs and SHA1 checksums of the latest stable (`channel-0`) Linux command-line tools and platform-tools from Google's `repository2-3.xml`. It verifies each archive before it creates any destination, and it appends the resolved versions to `/usr/local/share/image-versions.txt`. The Android CLI uses the official mutable `latest` download and has no official immutable digest for this baseline. `platforms;android-36` selects an API level, not a fixed package revision. Its revision can change between builds. These downloads prevent full reproducibility.
 
-The machine mounts the host folder `$state/android-sdk` at `/opt/android-sdk`, with the owner `agent`. The first start seeds it from the image ([Data Persistence](#data-persistence)). Both Android environment variables continue to point to `/opt/android-sdk`. SDK packages and SDK lock and state files persist across machine deletion and a new image.
+The machine mounts the host folder `$state/android-sdk` at `/opt/android-sdk`, with the owner `agent`. The first start seeds it from the image ([Data Persistence](#data-persistence)). Compose mounts the named volume `android-sdk` there instead ([Compose Storage](#compose-storage)). Both Android environment variables continue to point to `/opt/android-sdk`. SDK packages and SDK lock and state files persist across machine deletion and a new image.
 
 An existing SDK folder masks the image SDK directory, including SDK changes from later image builds. Rebuilding the image does not refresh that folder. Update packages in the folder with SDK `sdkmanager`, or back up needed data and move the SDK folder away before reseeding it from the new image. Moving the folder away loses runtime-installed packages and SDK state. Java, the Android CLI installation, and other `/opt` tools are in the image; change the installer and rebuild the image to update them. Emulator, NDK, CMake, AVD configuration, and device authentication data are not bundled.
 
@@ -408,16 +754,18 @@ Image construction runs `java -version`, `javac -version`, `android -V`, `sdkman
 
 Java 25 requires a compatible Gradle wrapper and Android build configuration. Do not assume that every Android project can run with this Java version.
 
-The image does not start or configure the host ADB server. `serve` points the bundled `adb` client to the host server through a Unix socket ([ADB Over a Unix Socket](#adb-over-a-unix-socket)). Device access depends on that server's connectivity and authorization.
+The image does not start or configure the host ADB server. `serve` points the bundled `adb` client to the host server through a Unix socket ([ADB Over a Unix Socket](#adb-over-a-unix-socket)). The Compose container uses host networking and reaches the host server on TCP port `5037`; the [ADB bind policy](#optional-host-adb-bind-policy) keeps the container from binding that port. Device access depends on that server's connectivity and authorization.
 
 ## Security Model
+
+This section is about the smolvm machine. For Compose, see [Compose Security Model](#compose-security-model).
 
 - **Boundary:** the machine has its own kernel. The host shares with it only the mounts and the two sockets of [Data Persistence](#data-persistence), the guard CA, and the published loopback ports.
 - **Egress:** in mediated mode every TCP flow of the machine goes to the guard, which allows, splices, or denies it from the allow list. The guard holds the GitHub token; the machine holds the Claude login.
 - **Inbound:** `--auto-ports` binds host loopback only. The script refuses `SMOLVM_PUBLISH_ADDR`, which would widen it.
-- **Devices:** the adb socket gives the machine the full control of the host adb server over the connected Android devices, and the usbmux socket the same for iOS devices, as host networking and the relay mount did with Compose. Every process in the machine can use them.
-- **Lost Compose controls:** smolvm v1.40.6 has no flag for a read-only root file system, `cap_drop`, or `pids_limit`; an equivalent of `no-new-privileges` is Unknown. Processes run as `agent` (UID 1000); the container overlay is writable and is lost at `machine delete`. The microVM boundary and the guard replace these controls.
-- **Downloaded code:** the home folder, the SDK folder, and the project are writable and keep downloaded code, as the Compose volumes did.
+- **Devices:** the adb socket gives the machine the full control of the host adb server over the connected Android devices, and the usbmux socket the same for iOS devices, as host networking and the relay mount do with Compose. Every process in the machine can use them.
+- **Compose controls that smolvm lacks:** smolvm v1.40.6 has no flag for a read-only root file system, `cap_drop`, or `pids_limit`; an equivalent of `no-new-privileges` is Unknown. Processes run as `agent` (UID 1000); the container overlay is writable and is lost at `machine delete`. The microVM boundary and the guard replace these controls.
+- **Downloaded code:** the home folder, the SDK folder, and the project are writable and keep downloaded code, as the Compose volumes do.
 
 ## Update Versions
 
@@ -434,7 +782,7 @@ Each build installs the latest release of each other tool. A cached Docker layer
 docker build --platform linux/amd64 --pull --no-cache -t openchamber-isolated:smolvm .
 ```
 
-Then save the archive again and recreate the machine ([Build the Image](#build-the-image)).
+Then save the archive again and recreate the machine ([Build the Image](#build-the-image)). For Compose, run `docker compose build --pull --no-cache`, then recreate the container with your startup controller; `--build-arg` works the same way with `docker compose build`.
 
 To select an exact version of one tool, pass its build argument, for example `docker build --platform linux/amd64 --no-cache --build-arg UV_VERSION=0.13.8 -t openchamber-isolated:smolvm .`. Each of these arguments defaults to `latest`:
 
@@ -533,10 +881,13 @@ bash tests/openchamber-smolvm.sh
 bash tests/readme-smolvm.sh
 bash tests/migrate-compose-volumes.sh
 bash tests/adb-socket-bridge.sh
+sh tests/gpu-passthrough.sh
 (cd smolvm-guard && cargo test --locked)
 ```
 
 `tests/openchamber-smolvm.sh` runs `scripts/openchamber-smolvm.sh` with a fake smolvm on `PATH` and the real guard binary; it builds the guard with cargo unless `SMOLVM_GUARD_BIN` names one. It checks the exact `machine create` and `machine exec` arguments, that the guard runs before the machine, that `allow.example.d/60-opencode.txt` parses in the guard, the preflight refusals, and that no argument holds the UI password. `tests/readme-smolvm.sh` checks that this README shows each subcommand of the script and no other one. `tests/migrate-compose-volumes.sh` uses a fake `docker`. `tests/adb-socket-bridge.sh` needs the real `adb` of the Android platform-tools ([ADB Over a Unix Socket](#adb-over-a-unix-socket)).
+
+The GPU test checks the opt-in `compose.yaml` entries, `.env.example`, the `Dockerfile` package, and the `/sys` links, and that only the `compose` stage copies the links and that `compose.yaml` builds that stage. It interpolates the GPU entries of `compose.yaml` with GPU access off and on and compares them with fixed values. It runs `gpu-passthrough/install.sh` against a temporary root with stub `id`, `setfacl`, `getfacl`, and `udevadm` commands, and `/dev/null` as the stand-in render node. It runs `gpu-passthrough/verify.sh` with a stub Chromium that prints fixed renderer strings and a temporary sysfs tree with the link layout of a host AMD render node. It does not use a GPU.
 
 `tests/bootstrap.sh` uses temporary configuration, data, and cache directories, a stub `openchamber` command, and fixed example contents. It also checks the `OPENCHAMBER_UI_PASSWORD_FILE` and `FIGMA_API_KEY_FILE` variables. It does not validate Docker builds or the running applications.
 
@@ -549,7 +900,7 @@ docker build --platform linux/amd64 --target openchamber -t openchamber-verify .
 sh tests/android-runtime.sh
 ```
 
-The `Update versions` workflow and `tests/android-runtime.sh` use the `openchamber` stage, with the user `node`; the last stage, `agent`, is the smolvm image. The Dockerfile defaults `TARGETARCH` to `amd64` for legacy builders. No `--progress` option is required. To test another image, pass its exact name as the first argument:
+The `Update versions` workflow and `tests/android-runtime.sh` use the `openchamber` stage, with the user `node`. The `compose` stage adds the GPU sysfs links for Compose. The last stage, `agent`, is the smolvm image. The Dockerfile defaults `TARGETARCH` to `amd64` for legacy builders. No `--progress` option is required. To test another image, pass its exact name as the first argument:
 
 ```bash
 sh tests/android-runtime.sh openchamber-isolated:smolvm
@@ -559,7 +910,7 @@ The runtime test creates a unique disposable named SDK volume and runs two dispo
 
 The first container checks that the requested packages are missing and runs `android --sdk="$ANDROID_HOME" sdk install build-tools/36.0.0 platforms/android-37.0` directly, without an availability precheck. If an exact package is unavailable, the test surfaces the Android CLI error and fails; it does not substitute another package. The image already contains accepted SDK licenses. The second container checks both installed package artifacts and a marker retained from the first container. It also checks a new SDK write after recreation. Each container uses a fresh anonymous `/home/node` volume, which Docker removes with `--rm`. The script removes the disposable SDK volume on exit.
 
-The test requires Docker, a built image, network access for CLI and SDK downloads, and sufficient Docker storage. It does not start smolvm or OpenChamber, and it does not check ADB server connectivity. It does not validate Gradle builds or emulator use.
+The test requires Docker, a built image, network access for CLI and SDK downloads, and sufficient Docker storage. It does not start smolvm, the Compose service, or OpenChamber, and it does not check ADB server connectivity or the optional host ADB bind policy. It does not validate Gradle builds or emulator use.
 
 ## Unverified Statements
 
@@ -571,6 +922,7 @@ The test requires Docker, a built image, network access for CLI and SDK download
 6. The usbmux socket in a machine (row 8), the emulator with `--nested` (row 9), and WebGL with `--gpu` (row 10).
 7. `systemd-analyze verify` did not run on the example units: the development environment has no systemd.
 8. The tunnel ingress target `http://localhost:3000` is in the Cloudflare configuration, not in this repository.
+9. No Docker build or `docker compose up` ran for the Compose setup in this version. `docker compose config` resolved `compose.yaml`, and the restored Compose files match commit `508b52f` except the build target `compose`.
 
 ## License
 

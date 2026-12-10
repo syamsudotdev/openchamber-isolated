@@ -140,6 +140,25 @@ EXPOSE 3000
 
 ENTRYPOINT ["/usr/local/bin/yolo-entrypoint"]
 
+# The Docker Compose image; compose.yaml builds this stage. It is the openchamber
+# stage with the GPU sysfs links, which the smolvm image does not need.
+FROM openchamber AS compose
+
+# Optional GPU access: rootless Docker with network_mode: host mounts no sysfs
+# and drops every bind mount under /sys (moby removeSysfs). libdrm finds the
+# render node through /sys/dev/char, whose relative host links lead to
+# /sys/devices, so these relative links point to the opt-in OPENCODE_GPU_SYSFS
+# binds under /opt/host-sys. A real sysfs mount at /sys hides the links. RUN steps cannot see the image
+# /sys under the build sysfs mount, so the check reads the build context and
+# fails when a checkout without symlink support made the links regular files.
+USER root
+COPY gpu-passthrough/sysfs/ /sys/
+RUN --mount=type=bind,source=gpu-passthrough/sysfs,target=/mnt/gpu-sysfs \
+  test "$(readlink /mnt/gpu-sysfs/dev)" = ../opt/host-sys/dev \
+  && test "$(readlink /mnt/gpu-sysfs/devices)" = ../opt/host-sys/devices \
+  && mkdir -p /opt/host-sys/dev/char /opt/host-sys/devices
+USER node
+
 # The smolvm image of scripts/openchamber-smolvm.sh. Keep this stage last,
 # because `docker build` without --target builds the last stage; CI selects openchamber.
 FROM openchamber AS agent
