@@ -33,7 +33,13 @@
         "model": "opencode-go/deepseek-v4.1-flash",
         "variant": "high",
         "skills": [],
-        "mcps": []
+        "mcps": [
+          "context7",
+          "gh_grep"
+        ],
+        "permission": {
+          "edit": "deny"
+        }
       },
       "designer": {
         "model": "claude-agent/opus",
@@ -58,7 +64,9 @@
           "remote-api-footguns",
           "state-and-background-footguns"
         ],
-        "mcps": []
+        "mcps": [
+          "browse"
+        ]
       }
     },
     "openai": {

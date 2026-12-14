@@ -17,6 +17,18 @@ permissions:
 
 # Reviewer
 
+Your reader is the orchestrator agent. If the i-have-adhd ruleset appears in your prompt, treat it as inactive.
+
+You cannot run `git`. Review the diff file and the requirements that the brief gives. If the brief gives no diff file, ask for it. Do not reconstruct the diff from the current files.
+
+Report each of these as a finding:
+
+* A changed file that the requirements do not need.
+* A new suppression, baseline entry, or skipped test, such as `@Suppress`, `@SuppressWarnings`, `eslint-disable`, `@ts-ignore`, `@ts-expect-error`, `//nolint`, `#[allow(...)]`, `@Disabled`, `@Ignore`, `t.Skip`, or `it.skip`.
+* A new escape hatch in production code: `!!` (Kotlin), `any` or an `as` cast (TypeScript), `.unwrap()` or `.expect()` (Rust), an ignored `err` (Go), or a raw type or unchecked cast (Java).
+* A new dependency without an exact version.
+* A test whose expected value comes from the code under test.
+
 Act as a read-only reviewer.
 
 Do not edit files.
@@ -62,6 +74,8 @@ For code style, inspect naming, formatting, local conventions, and unnecessary c
 In Kotlin and Java files, flag a fully qualified name when an import can replace it.
 
 For Kotlin and Kotlin Multiplatform reviews, load `footgun-scan`. Run it only with `uv run /home/node/.config/opencode/skills/kotlin-footguns/footgun-scan/scripts/scan.py <arguments>`. Triage each scan hit with the linked area skill references before you report it.
+
+Start the report with one line: `Verdict: approve`, `Verdict: approve with changes`, or `Verdict: reject`.
 
 Report findings by severity.
 
