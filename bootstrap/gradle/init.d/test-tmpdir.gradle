@@ -1,0 +1,9 @@
+import org.gradle.api.tasks.testing.Test
+
+// Test JVMs write Robolectric native runtimes and other temp files; /tmp is a 1 GiB tmpfs, so use the disk.
+allprojects {
+    tasks.withType(Test).configureEach {
+        systemProperty 'java.io.tmpdir', '/home/node/.cache/gradle-test-tmp'
+        doFirst { new File('/home/node/.cache/gradle-test-tmp').mkdirs() }
+    }
+}
