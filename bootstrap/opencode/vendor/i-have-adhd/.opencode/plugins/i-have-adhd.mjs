@@ -52,6 +52,28 @@ function alwaysOnInjection() {
   }
 }
 
+// A subagent session has a parent session. The ruleset is for the user, not for a parent agent.
+const parentSessionCache = new Map();
+
+function sessionHasParent(value) {
+  const info = value && typeof value === 'object' && 'data' in value ? value.data : value;
+  return Boolean(info && typeof info === 'object' && info.parentID);
+}
+
+async function isSubagentSession(sessionID, lookup) {
+  if (!sessionID || typeof lookup !== 'function') return false;
+  if (parentSessionCache.has(sessionID)) return parentSessionCache.get(sessionID);
+  try {
+    const result = sessionHasParent(await lookup(sessionID));
+    if (parentSessionCache.size >= 1000) parentSessionCache.clear();
+    parentSessionCache.set(sessionID, result);
+    return result;
+  } catch {
+    // Fail open: inject the ruleset when the session lookup fails.
+    return false;
+  }
+}
+
 export default {
   id: SKILL_ID,
 
@@ -92,17 +114,28 @@ export default {
     }
 
     try {
-      await ctx.session.hook('context', (event) => {
-        const injected = alwaysOnInjection();
-        if (!injected) return;
-        event.system.push({ type: 'text', text: injected });
+      const lookup =
+        typeof ctx.session.get === 'function' ? (sessionID) => ctx.session.get({ sessionID }) : null;
+      await ctx.session.hook('context', async (event) => {
+        try {
+          const injected = alwaysOnInjection();
+          if (!injected) return;
+          if (await isSubagentSession(event.sessionID, lookup)) return;
+          event.system.push({ type: 'text', text: injected });
+        } catch {
+          // Optional hook failures must not block the session.
+        }
       });
     } catch {
       // Optional hook failures must not block plugin loading.
     }
   },
 
-  async server() {
+  async server({ client } = {}) {
+    const lookup =
+      client && client.session && typeof client.session.get === 'function'
+        ? (sessionID) => client.session.get({ path: { id: sessionID } })
+        : null;
     return {
       config: async (config) => {
         config.skills = config.skills || {};
@@ -120,9 +153,10 @@ export default {
         }
       },
 
-      'experimental.chat.system.transform': async (_input, output) => {
+      'experimental.chat.system.transform': async (input, output) => {
         const injected = alwaysOnInjection();
         if (!injected) return;
+        if (await isSubagentSession(input && input.sessionID, lookup)) return;
 
         if (output.system.length > 0) {
           output.system[output.system.length - 1] += '\n\n' + injected;
