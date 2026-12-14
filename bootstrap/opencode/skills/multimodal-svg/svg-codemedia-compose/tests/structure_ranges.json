@@ -1,0 +1,17 @@
+{
+  "_source": "Structure statistics of the five Qwen-SVG sample files (README links, commit 1ea5ea7), measured on 2026-12-11 with an XML statistics script (phase 1 of this work). Only numbers are recorded here, no sample content. Thresholds add a margin to the observed values: depth 5-11 -> max 12; absolute path-command ratio 0.938-1.0 -> min 0.9; decimal-number ratio 0.0 in all three visual samples -> integer ratio min 0.7 (headroom for gradient fractions and scale factors); data-role values object/part/effect; group ids g-* (plus r-* for reusable groups in defs); resource ids r-*; keyframe names kf_* (9 of 9 and 12 of 14; the other 2 were subtitle_*); one duration per file (5 s; 4.4 s); timing linear or steps(1,end); fill forwards or both.",
+  "observed": {
+    "depth": [5, 11],
+    "absolute_command_ratio": [0.938, 1.0],
+    "decimal_number_ratio_visual": [0.0, 0.0],
+    "keyframes_per_animated_file": [9, 14],
+    "glyph_groups_per_character": 1
+  },
+  "codeimage": {"max_depth": 12, "min_absolute_ratio": 0.9, "min_integer_ratio": 0.7,
+                 "roles": ["object", "part", "effect"], "group_id_prefixes": ["g-", "r-"],
+                 "resource_id_prefixes": ["r-"]},
+  "codevideo": {"keyframe_prefix": "kf_", "timings": ["linear", "steps(1,end)"], "fills": ["both", "forwards"],
+                 "shared_duration": true, "pivot_pattern": true},
+  "codelanguage": {"glyph_groups_equal_non_space_characters": true, "text_elements_equal_lines": true},
+  "other_modality_id_prefixes": ["audio-", "mdct-", "stochastic-", "verse-", "glyph-", "line-", "para-", "sub-", "codeaudio-"]
+}

@@ -1,0 +1,14 @@
+Expected outputs for the regression cases in ../ (raw little-endian float32, one file per case,
+plus results.jsonl with the sample count and sha256).
+
+Source: the reference CodeAudio decoder published inside the Qwen-SVG sample files
+(github.com/QwenLM/Qwen-SVG README links, commit 1ea5ea7, 2026-12-10), run unmodified in
+Node 24 + jsdom 27.0.0 on 2026-12-11. Only its output on these original inputs is stored here;
+no decoder code is included.
+
+Cases (both inputs are original data, not sample content):
+- window-2n.svg: one cosine row at frame 0 (bins "0:1") reduced from an encoder output of an
+  original 440/660 Hz test tone. Minimal failing case of the claim-2 generated-input check
+  (seed 20261211): a decoder that adds each frame over N instead of 2N samples fails it.
+- loud-unlimited.svg: generated document gen-173 (seed 20261211) with peak="0" and |y| up to 64;
+  compare with a relative tolerance above |y| = 1 (one float32 ulp at 64 is 7.6e-6).

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 576" xml:lang="zh">
+  <title>An original five-character quatrain</title>
+  <g id="para-1" data-paragraph="1" font-family="serif" font-size="48" letter-spacing="0" fill="#222">
+    <text id="line-1" x="824" y="100" writing-mode="vertical-rl" xml:space="preserve">灯塔照归帆</text>
+    <text id="line-2" x="752" y="100" writing-mode="vertical-rl" xml:space="preserve">纸船过小塘</text>
+    <text id="line-3" x="680" y="100" writing-mode="vertical-rl" xml:space="preserve">壶鸣春水暖</text>
+    <text id="line-4" x="608" y="100" writing-mode="vertical-rl" xml:space="preserve">夜静月微凉</text>
+  </g>
+</svg>

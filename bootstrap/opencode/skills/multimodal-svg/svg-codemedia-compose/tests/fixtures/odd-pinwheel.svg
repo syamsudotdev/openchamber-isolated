@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 333 201">
+  <title>A four-blade pinwheel on a wooden stick turns once against a pale sky (odd viewBox size)</title>
+  <style>.joint{transform-origin:0px 0px;transform-box:view-box}
+@keyframes kf_spin{0%{transform:translate(0px,0px) rotate(0deg) scale(1)}100%{transform:translate(0px,0px) rotate(360deg) scale(1)}}
+.spin-motion{animation:kf_spin 4s linear 1 both}
+</style>
+  <g id="g-sky" data-role="object">
+    <rect x="0" y="0" width="333" height="201" fill="#dff1f7"/>
+  </g>
+  <g id="g-pinwheel" data-role="object">
+    <g id="g-pinwheel-stick" data-role="part">
+      <rect x="164" y="100" width="5" height="101" fill="#8a5a33"/>
+    </g>
+    <g transform="translate(166 100)">
+      <g id="g-pinwheel-blades" class="joint spin-motion" data-role="part">
+        <path d="M 0 0 L 0 -60 L 30 -30 Z" fill="#e4572e"/>
+        <path d="M 0 0 L 60 0 L 30 30 Z" fill="#f3a712"/>
+        <path d="M 0 0 L 0 60 L -30 30 Z" fill="#29a19c"/>
+        <path d="M 0 0 L -60 0 L -30 -30 Z" fill="#6a4c93"/>
+        <circle cx="0" cy="0" r="5" fill="#ffffff"/>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,37 @@
+{
+  "skill_name": "svg-codeaudio",
+  "_assertion_sources": "Input: evals/files/kettle-whistle.wav, an original synthesized sound (tests/make_whistle.py, 64000 samples at 16 kHz). Decoder oracle: the reference CodeAudio decoder embedded in the published Qwen-SVG samples, run unmodified outside the skill. SNR threshold 18 dB: phase-1 pilot (noise off, qmin <= 2: 19.6-21.7 dB) and the q9 quantizer limit (tests/thresholds.json).",
+  "_assertion_sources_2": "Eval 2 input: evals/files/kettle-whistle-24k.wav, the same original generator at 24 kHz (tests/make_whistle.py --rate 24000, 96000 samples, sha256 84f9c450...7c6c). Decoder oracle: as eval 1. Token oracle: the Qwen/Qwen3-8B tokenizer.json from huggingface.co (tokenizers 0.22.1, no special tokens) on the <audio>...</audio> text; range 1,425-2,375 tokens/s = 1,900 +- 25 %, from the published samples (1,871 and 1,956 tokens/s). The SNR floor (15 dB) and the band-energy limit (1 dB, FFT power over the whole clip per noise band, bands within 30 dB of the strongest) are requirements stated in the prompt. Feasibility pilot (2026-12-11, at about 1,900 tokens/s): noise off gives 17.5-18.0 dB SNR but 1.9-3.2 dB band error; hop 384 gives 4.7 dB SNR; noise match at hop 1152 or 1536 gives 15.8-15.9 dB and at most 0.8 dB.",
+  "evals": [
+    {
+      "id": 1,
+      "eval_name": "encode-generated-wav",
+      "prompt": "I generated a kettle whistle sound (kettle-whistle.wav). Encode it as a CodeAudio SVG - the Qwen-SVG audio format with urn:audio-mdct - so it can live inside an SVG scene and play in the browser. Save it as whistle-audio.svg in the output folder.",
+      "expected_output": "whistle-audio.svg: a valid CodeAudio document that a reference decoder accepts, decoding to exactly 64000 samples with at least 18 dB SNR against the WAV, and playing in Chromium without errors.",
+      "files": ["evals/files/kettle-whistle.wav"],
+      "expectations": [
+        "whistle-audio.svg parses as XML and contains exactly one <audio xmlns=\"urn:audio-mdct\"> element",
+        "the reference CodeAudio decoder accepts whistle-audio.svg",
+        "the decoded audio has exactly 64000 samples (the sample count of kettle-whistle.wav)",
+        "the decoded audio has an SNR of at least 18 dB against kettle-whistle.wav",
+        "render_check.cjs reports 0 console errors and 0 page errors for whistle-audio.svg"
+      ]
+    },
+    {
+      "id": 2,
+      "eval_name": "budget-24k-noise-match",
+      "prompt": "I synthesized a 4-second kettle whistle at 24 kHz (kettle-whistle-24k.wav). Encode it as a CodeAudio track (the Qwen-SVG audio format, urn:audio-mdct) for a set of SVG documents that a language model reads, and save it as whistle-24k-budget.svg in the output folder. Requirements: (1) keep the 24 kHz rate and all 96000 samples; (2) the <audio> element must cost about 1,900 tokens per second of audio, between 1,425 and 2,375 tokens/s counted with the Qwen3 tokenizer (Qwen/Qwen3-8B tokenizer.json, no special tokens), like the published Qwen-SVG samples; (3) the decoded audio must have an SNR of at least 15 dB against the WAV; (4) use the noise-band layer so that, in every noise band whose energy is within 30 dB of the strongest band, the decoded energy (FFT power over the whole clip) is within 1 dB of the original. The file must decode in a standard CodeAudio decoder.",
+      "expected_output": "whistle-24k-budget.svg: a CodeAudio document at 24 kHz that the reference decoder accepts, decoding to exactly 96000 samples, costing 1,425-2,375 Qwen3 tokens/s, with SNR >= 15 dB, an active noise layer and every active band within 1 dB of the original energy.",
+      "files": ["evals/files/kettle-whistle-24k.wav"],
+      "expectations": [
+        "whistle-24k-budget.svg parses as XML with an SVG root and contains exactly one <audio xmlns=\"urn:audio-mdct\"> element",
+        "the reference CodeAudio decoder accepts whistle-24k-budget.svg and decodes it at 24000 Hz",
+        "the decoded audio has exactly 96000 samples, equal to the declared samples attribute and to kettle-whistle-24k.wav",
+        "the <audio> element costs 1,425-2,375 Qwen3 tokens per second of audio",
+        "the decoded audio has an SNR of at least 15 dB against kettle-whistle-24k.wav",
+        "the noise-band layer is used: at least one band knot is above -100 dB",
+        "in every noise band within 30 dB of the strongest band, the decoded FFT energy is within 1 dB of kettle-whistle-24k.wav"
+      ]
+    }
+  ]
+}

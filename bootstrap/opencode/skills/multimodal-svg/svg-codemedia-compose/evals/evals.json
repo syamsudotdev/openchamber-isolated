@@ -1,0 +1,23 @@
+{
+  "skill_name": "svg-codemedia-compose",
+  "_assertion_sources": "Input: evals/files/kettle-whistle.wav, an original synthesized sound (svg-codeaudio/tests/make_whistle.py, 64000 samples = 4.0 s at 16 kHz). Decoder oracle: the reference CodeAudio decoder embedded in the published Qwen-SVG samples, run unmodified outside the skill. Structure thresholds: tests/structure_ranges.json. SNR threshold: svg-codeaudio/tests/thresholds.json.",
+  "evals": [
+    {
+      "id": 1,
+      "eval_name": "kettle-scene-with-sound-and-subtitle",
+      "prompt": "Make an animated SVG scene of a kettle on a stove: the lid rattles and steam rises while it whistles, using the sound in kettle-whistle.wav, with the subtitle \"The kettle sings: tea is ready.\" shown from 1.0 s to 3.5 s. I want one single file that I can open in a browser and that plays picture, sound and subtitle together. Save it as kettle-scene.svg in the output folder.",
+      "expected_output": "kettle-scene.svg: one SVG with grouped artwork, keyframe animations, the subtitle as text, and exactly one urn:audio-mdct track that a reference decoder accepts (64000 samples, >= 18 dB SNR); every animation lasts as long as the audio (4 s); loads in Chromium without errors.",
+      "files": ["evals/files/kettle-whistle.wav"],
+      "expectations": [
+        "kettle-scene.svg parses as XML and its root is an SVG <svg> element with a viewBox",
+        "kettle-scene.svg contains exactly one urn:audio-mdct audio track (native or inside CDATA)",
+        "the reference CodeAudio decoder accepts the track and returns exactly 64000 samples",
+        "the decoded audio has an SNR of at least 18 dB against kettle-whistle.wav",
+        "every CSS animation and SMIL animation in kettle-scene.svg lasts 4 s, the audio duration",
+        "kettle-scene.svg has a <text> element whose textContent is exactly \"The kettle sings: tea is ready.\"",
+        "structure_report.py passes every image and video check on kettle-scene.svg",
+        "render_check.cjs reports 0 console errors and 0 page errors for kettle-scene.svg"
+      ]
+    }
+  ]
+}

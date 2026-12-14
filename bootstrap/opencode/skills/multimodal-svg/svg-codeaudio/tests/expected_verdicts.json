@@ -1,0 +1,473 @@
+{
+ "_source": "Verdicts of the reference CodeAudio decoder embedded in the published Qwen-SVG samples (commit 1ea5ea7), run unmodified in Node 24 + jsdom 27.0.0 on 2026-12-11 on the documents that mutations.py writes. spec_verdict is the reading of references/codeaudio-spec.md before the test; the two cases where they differ (value-minus-zero, gaindb-minus-zero) changed the spec: -0 is accepted.",
+ "cases": [
+  {
+   "case": "ok-base",
+   "rule": "-",
+   "spec_verdict": "accept",
+   "reference_verdict": "accept"
+  },
+  {
+   "case": "ok-run-ends-at-edge",
+   "rule": 7,
+   "spec_verdict": "accept",
+   "reference_verdict": "accept"
+  },
+  {
+   "case": "run-crosses-n4",
+   "rule": 7,
+   "spec_verdict": "reject",
+   "reference_verdict": "reject"
+  },
+  {
+   "case": "run-crosses-n16",
+   "rule": 7,
+   "spec_verdict": "reject",
+   "reference_verdict": "reject"
+  },
+  {
+   "case": "run-crosses-n2",
+   "rule": 7,
+   "spec_verdict": "reject",
+   "reference_verdict": "reject"
+  },
+  {
+   "case": "run-17-values",
+   "rule": 7,
+   "spec_verdict": "reject",
+   "reference_verdict": "reject"
+  },
+  {
+   "case": "ok-run-16-values",
+   "rule": 7,
+   "spec_verdict": "accept",
+   "reference_verdict": "accept"
+  },
+  {
+   "case": "run-past-n",
+   "rule": 7,
+   "spec_verdict": "reject",
+   "reference_verdict": "reject"
+  },
+  {
+   "case": "value-minus-zero",
+   "rule": 2,
+   "spec_verdict": "reject",
+   "reference_verdict": "accept"
+  },
+  {
+   "case": "value-10",
+   "rule": 7,
+   "spec_verdict": "reject",
+   "reference_verdict": "reject"
+  },
+  {
+   "case": "value-plus-sign",
+   "rule": 7,
+   "spec_verdict": "reject",
+   "reference_verdict": "reject"
+  },
+  {
+   "case": "value-leading-zero",
+   "rule": 2,
+   "spec_verdict": "reject",
+   "reference_verdict": "reject"
+  },
+  {
+   "case": "start-leading-zero",
+   "rule": 2,
+   "spec_verdict": "reject",
+   "reference_verdict": "reject"
+  },
+  {
+   "case": "bins-empty",
+   "rule": 7,
+   "spec_verdict": "reject",
+   "reference_verdict": "reject"
+  },
+  {
+   "case": "runs-overlap",
+   "rule": 7,
+   "spec_verdict": "reject",
+   "reference_verdict": "reject"
+  },
+  {
+   "case": "ok-run-starts-at-previous-end",
+   "rule": 7,
+   "spec_verdict": "accept",
+   "reference_verdict": "accept"
+  },
+  {
+   "case": "bins-double-space",
+   "rule": 7,
+   "spec_verdict": "unspecified",
+   "reference_verdict": "reject"
+  },
+  {
+   "case": "gaindb-minus-zero",
+   "rule": 2,
+   "spec_verdict": "reject",
+   "reference_verdict": "accept"
+  },
+  {
+   "case": "gaindb-leading-zero",
+   "rule": 2,
+   "spec_verdict": "reject",
+   "reference_verdict": "reject"
+  },
+  {
+   "case": "gaindb-61",
+   "rule": 5,
+   "spec_verdict": "reject",
+   "reference_verdict": "reject"
+  },
+  {
+   "case": "gain-sum-below-200",
+   "rule": 6,
+   "spec_verdict": "reject",
+   "reference_verdict": "reject"
+  },
+  {
+   "case": "ok-gain-sum-at-limits",
+   "rule": 6,
+   "spec_verdict": "accept",
+   "reference_verdict": "accept"
+  },
+  {
+   "case": "offset-261",
+   "rule": 6,
+   "spec_verdict": "reject",
+   "reference_verdict": "reject"
+  },
+  {
+   "case": "at-off-grid",
+   "rule": 4,
+   "spec_verdict": "reject",
+   "reference_verdict": "reject"
+  },
+  {
+   "case": "at-8-decimals",
+   "rule": 4,
+   "spec_verdict": "reject",
+   "reference_verdict": "reject"
+  },
+  {
+   "case": "ok-at-trailing-zeros",
+   "rule": 4,
+   "spec_verdict": "accept",
+   "reference_verdict": "accept"
+  },
+  {
+   "case": "at-no-unit",
+   "rule": 4,
+   "spec_verdict": "reject",
+   "reference_verdict": "reject"
+  },
+  {
+   "case": "row-outside-segment",
+   "rule": 6,
+   "spec_verdict": "reject",
+   "reference_verdict": "reject"
+  },
+  {
+   "case": "rows-not-increasing",
+   "rule": 6,
+   "spec_verdict": "reject",
+   "reference_verdict": "reject"
+  },
+  {
+   "case": "segment-start-not-16",
+   "rule": 5,
+   "spec_verdict": "reject",
+   "reference_verdict": "reject"
+  },
+  {
+   "case": "segments-not-increasing",
+   "rule": 5,
+   "spec_verdict": "reject",
+   "reference_verdict": "reject"
+  },
+  {
+   "case": "frame-past-end",
+   "rule": 4,
+   "spec_verdict": "reject",
+   "reference_verdict": "reject"
+  },
+  {
+   "case": "ok-no-segments",
+   "rule": 5,
+   "spec_verdict": "unspecified",
+   "reference_verdict": "accept"
+  },
+  {
+   "case": "knots-short-of-end",
+   "rule": 10,
+   "spec_verdict": "reject",
+   "reference_verdict": "reject"
+  },
+  {
+   "case": "knots-not-from-zero",
+   "rule": 10,
+   "spec_verdict": "reject",
+   "reference_verdict": "reject"
+  },
+  {
+   "case": "knots-not-increasing",
+   "rule": 10,
+   "spec_verdict": "reject",
+   "reference_verdict": "reject"
+  },
+  {
+   "case": "knot-db-11",
+   "rule": 10,
+   "spec_verdict": "reject",
+   "reference_verdict": "reject"
+  },
+  {
+   "case": "knot-db-minus-121",
+   "rule": 10,
+   "spec_verdict": "reject",
+   "reference_verdict": "reject"
+  },
+  {
+   "case": "ok-knot-db-limits",
+   "rule": 10,
+   "spec_verdict": "accept",
+   "reference_verdict": "accept"
+  },
+  {
+   "case": "knot-off-grid",
+   "rule": 10,
+   "spec_verdict": "reject",
+   "reference_verdict": "reject"
+  },
+  {
+   "case": "band-wrong-lo",
+   "rule": 9,
+   "spec_verdict": "reject",
+   "reference_verdict": "reject"
+  },
+  {
+   "case": "bands-10",
+   "rule": 9,
+   "spec_verdict": "reject",
+   "reference_verdict": "reject"
+  },
+  {
+   "case": "bands-12",
+   "rule": 9,
+   "spec_verdict": "reject",
+   "reference_verdict": "reject"
+  },
+  {
+   "case": "rate-profile-mismatch",
+   "rule": 2,
+   "spec_verdict": "reject",
+   "reference_verdict": "reject"
+  },
+  {
+   "case": "profile-hop-500",
+   "rule": 2,
+   "spec_verdict": "reject",
+   "reference_verdict": "reject"
+  },
+  {
+   "case": "profile-q8",
+   "rule": 2,
+   "spec_verdict": "reject",
+   "reference_verdict": "reject"
+  },
+  {
+   "case": "rate-22050",
+   "rule": 2,
+   "spec_verdict": "reject",
+   "reference_verdict": "reject"
+  },
+  {
+   "case": "r24k-h512-inexact",
+   "rule": 4,
+   "spec_verdict": "reject",
+   "reference_verdict": "reject"
+  },
+  {
+   "case": "ok-r24k-h384",
+   "rule": 4,
+   "spec_verdict": "accept",
+   "reference_verdict": "accept"
+  },
+  {
+   "case": "r24k-h128",
+   "rule": 4,
+   "spec_verdict": "reject",
+   "reference_verdict": "reject"
+  },
+  {
+   "case": "duration-mismatch",
+   "rule": 2,
+   "spec_verdict": "reject",
+   "reference_verdict": "reject"
+  },
+  {
+   "case": "ok-duration-within-tolerance",
+   "rule": 2,
+   "spec_verdict": "accept",
+   "reference_verdict": "accept"
+  },
+  {
+   "case": "duration-no-unit",
+   "rule": 2,
+   "spec_verdict": "reject",
+   "reference_verdict": "reject"
+  },
+  {
+   "case": "samples-zero",
+   "rule": 2,
+   "spec_verdict": "reject",
+   "reference_verdict": "reject"
+  },
+  {
+   "case": "samples-too-many",
+   "rule": 2,
+   "spec_verdict": "reject",
+   "reference_verdict": "reject"
+  },
+  {
+   "case": "samples-plus",
+   "rule": 2,
+   "spec_verdict": "reject",
+   "reference_verdict": "reject"
+  },
+  {
+   "case": "samples-leading-zero",
+   "rule": 2,
+   "spec_verdict": "reject",
+   "reference_verdict": "reject"
+  },
+  {
+   "case": "noisegain-2.5",
+   "rule": 2,
+   "spec_verdict": "reject",
+   "reference_verdict": "reject"
+  },
+  {
+   "case": "noisegain-missing",
+   "rule": 2,
+   "spec_verdict": "reject",
+   "reference_verdict": "reject"
+  },
+  {
+   "case": "ok-noisegain-0",
+   "rule": 2,
+   "spec_verdict": "accept",
+   "reference_verdict": "accept"
+  },
+  {
+   "case": "peak-0.5",
+   "rule": 2,
+   "spec_verdict": "reject",
+   "reference_verdict": "reject"
+  },
+  {
+   "case": "ok-peak-0",
+   "rule": 2,
+   "spec_verdict": "accept",
+   "reference_verdict": "accept"
+  },
+  {
+   "case": "peak-0.990",
+   "rule": 2,
+   "spec_verdict": "unspecified",
+   "reference_verdict": "accept"
+  },
+  {
+   "case": "doctype",
+   "rule": 1,
+   "spec_verdict": "reject",
+   "reference_verdict": "reject"
+  },
+  {
+   "case": "two-audio",
+   "rule": 1,
+   "spec_verdict": "reject",
+   "reference_verdict": "reject"
+  },
+  {
+   "case": "root-not-svg",
+   "rule": 1,
+   "spec_verdict": "reject",
+   "reference_verdict": "reject"
+  },
+  {
+   "case": "too-long",
+   "rule": 1,
+   "spec_verdict": "reject",
+   "reference_verdict": "reject"
+  },
+  {
+   "case": "layers-swapped",
+   "rule": 3,
+   "spec_verdict": "reject",
+   "reference_verdict": "reject"
+  },
+  {
+   "case": "layer-missing",
+   "rule": 3,
+   "spec_verdict": "reject",
+   "reference_verdict": "reject"
+  },
+  {
+   "case": "extra-attribute-on-cosine",
+   "rule": 6,
+   "spec_verdict": "unspecified",
+   "reference_verdict": "accept"
+  },
+  {
+   "case": "extra-attribute-on-audio",
+   "rule": 2,
+   "spec_verdict": "unspecified",
+   "reference_verdict": "accept"
+  },
+  {
+   "case": "offset-minus-zero",
+   "rule": 6,
+   "spec_verdict": "unspecified",
+   "reference_verdict": "accept"
+  },
+  {
+   "case": "knot-db-minus-zero",
+   "rule": 10,
+   "spec_verdict": "unspecified",
+   "reference_verdict": "accept"
+  },
+  {
+   "case": "samples-minus-zero",
+   "rule": 2,
+   "spec_verdict": "reject",
+   "reference_verdict": "reject"
+  },
+  {
+   "case": "run-start-minus-zero",
+   "rule": 7,
+   "spec_verdict": "reject",
+   "reference_verdict": "reject"
+  },
+  {
+   "case": "pretty-printed",
+   "rule": 3,
+   "spec_verdict": "unspecified",
+   "reference_verdict": "accept"
+  },
+  {
+   "case": "comment-in-main",
+   "rule": 3,
+   "spec_verdict": "unspecified",
+   "reference_verdict": "accept"
+  },
+  {
+   "case": "unknown-element-in-segment",
+   "rule": 6,
+   "spec_verdict": "unspecified",
+   "reference_verdict": "reject"
+  }
+ ]
+}

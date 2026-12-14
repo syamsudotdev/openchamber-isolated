@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 576">
+  <title>A striped lighthouse on a dark rock at dusk, with a glowing lantern, birds and waves</title>
+  <defs>
+    <linearGradient id="r-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b2a5c"/>
+      <stop offset="0.45" stop-color="#7a4a7e"/>
+      <stop offset="0.8" stop-color="#e9866a"/>
+      <stop offset="1" stop-color="#f7c77d"/>
+    </linearGradient>
+    <linearGradient id="r-sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3d4f7a"/>
+      <stop offset="1" stop-color="#14203d"/>
+    </linearGradient>
+    <linearGradient id="r-rock" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5a5160"/>
+      <stop offset="1" stop-color="#1e1a24"/>
+    </linearGradient>
+    <linearGradient id="r-tower" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c9c2bc"/>
+      <stop offset="0.4" stop-color="#fbf4ea"/>
+      <stop offset="1" stop-color="#8f8790"/>
+    </linearGradient>
+    <linearGradient id="r-stripe" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8e2a2f"/>
+      <stop offset="0.4" stop-color="#d0464a"/>
+      <stop offset="1" stop-color="#5e1c22"/>
+    </linearGradient>
+    <linearGradient id="r-roof" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3a2a33"/>
+      <stop offset="0.5" stop-color="#6b3f45"/>
+      <stop offset="1" stop-color="#241a20"/>
+    </linearGradient>
+    <radialGradient id="r-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff4c2" stop-opacity="0.95"/>
+      <stop offset="0.35" stop-color="#ffd36b" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#ffb347" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="r-beam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffe9a8" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="r-glass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffe7a0" stop-opacity="0.7"/>
+      <stop offset="0.5" stop-color="#fffbe6" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#ffcf6b" stop-opacity="0.7"/>
+    </linearGradient>
+    <radialGradient id="r-sun" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffe2a0" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#ffb070" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="r-clip-tower">
+      <path d="M 488 196 L 536 196 L 556 430 L 468 430 Z"/>
+    </clipPath>
+    <path id="r-shape-bird" d="M 0 0 Q 8 -8 16 0 Q 24 -8 32 0 Q 24 -4 16 4 Q 8 -4 0 0 Z" fill="#2a2036"/>
+    <path id="r-shape-wave" d="M 0 0 Q 15 -8 30 0 Q 45 8 60 0" fill="none" stroke="#9fb3d9" stroke-width="3" stroke-linecap="round" stroke-opacity="0.6"/>
+  </defs>
+
+  <g id="g-sky" data-role="object" data-object-id="sky">
+    <rect x="0" y="0" width="1024" height="400" fill="url(#r-sky)"/>
+  </g>
+  <g id="g-sunset-haze" data-role="effect">
+    <ellipse cx="820" cy="400" rx="260" ry="120" fill="url(#r-sun)"/>
+  </g>
+
+  <g id="g-birds" data-role="object" data-object-id="birds">
+    <use href="#r-shape-bird" transform="translate(180 110) rotate(-6) scale(1)"/>
+    <use href="#r-shape-bird" transform="translate(230 140) rotate(4) scale(1)"/>
+    <use href="#r-shape-bird" transform="translate(150 160) rotate(-2) scale(1)"/>
+    <use href="#r-shape-bird" transform="translate(700 90) rotate(8) scale(1)"/>
+    <use href="#r-shape-bird" transform="translate(760 120) rotate(-4) scale(1)"/>
+  </g>
+
+  <g id="g-sea" data-role="object" data-object-id="sea">
+    <g id="g-sea-water" data-role="part" data-object-id="sea">
+      <rect x="0" y="400" width="1024" height="176" fill="url(#r-sea)"/>
+      <path d="M 0 400 L 1024 400 L 1024 404 L 0 404 Z" fill="#f2b57f" fill-opacity="0.6"/>
+    </g>
+    <g id="g-sea-waves" data-role="part" data-object-id="sea">
+      <use href="#r-shape-wave" transform="translate(60 440) rotate(0) scale(1)"/>
+      <use href="#r-shape-wave" transform="translate(220 470) rotate(0) scale(2)"/>
+      <use href="#r-shape-wave" transform="translate(140 520) rotate(0) scale(1)"/>
+      <use href="#r-shape-wave" transform="translate(700 450) rotate(0) scale(1)"/>
+      <use href="#r-shape-wave" transform="translate(800 500) rotate(0) scale(2)"/>
+      <use href="#r-shape-wave" transform="translate(640 540) rotate(0) scale(1)"/>
+      <use href="#r-shape-wave" transform="translate(900 430) rotate(0) scale(1)"/>
+    </g>
+  </g>
+
+  <g id="g-beam" data-role="effect">
+    <path d="M 512 178 L 1024 110 L 1024 236 Z" fill="url(#r-beam)"/>
+  </g>
+
+  <g id="g-rock" data-role="object" data-object-id="rock">
+    <g id="g-rock-body" data-role="part" data-object-id="rock">
+      <path d="M 360 470 Q 380 430 430 420 L 470 408 Q 520 396 570 406 L 620 420 Q 670 436 690 470 Q 640 490 520 492 Q 400 490 360 470 Z" fill="url(#r-rock)"/>
+      <path d="M 430 424 Q 470 416 500 430 Q 470 436 440 446 Z" fill="#7a6e7c" fill-opacity="0.5"/>
+      <path d="M 590 418 Q 630 432 650 456 Q 620 446 596 436 Z" fill="#0f0c14" fill-opacity="0.5"/>
+    </g>
+    <g id="g-rock-foam" data-role="part" data-object-id="rock">
+      <path d="M 350 472 Q 380 480 410 476 Q 440 486 470 482 Q 500 490 540 486 Q 590 490 630 482 Q 670 480 700 470" fill="none" stroke="#dfe8f5" stroke-width="4" stroke-linecap="round" stroke-opacity="0.7"/>
+    </g>
+  </g>
+
+  <g id="g-lighthouse" data-role="object" data-object-id="lighthouse">
+    <g id="g-lighthouse-tower" data-role="part" data-object-id="lighthouse">
+      <path d="M 488 196 L 536 196 L 556 430 L 468 430 Z" fill="url(#r-tower)"/>
+      <g clip-path="url(#r-clip-tower)">
+        <rect x="460" y="230" width="104" height="34" fill="url(#r-stripe)"/>
+        <rect x="460" y="300" width="104" height="34" fill="url(#r-stripe)"/>
+        <rect x="460" y="370" width="104" height="34" fill="url(#r-stripe)"/>
+      </g>
+      <path d="M 504 270 L 520 270 L 520 290 L 504 290 Z" fill="#3a2a33"/>
+      <path d="M 502 342 L 522 342 L 522 362 L 502 362 Z" fill="#ffd77a"/>
+      <path d="M 500 400 Q 512 388 524 400 L 524 430 L 500 430 Z" fill="#3a2a33"/>
+    </g>
+    <g id="g-lighthouse-gallery" data-role="part" data-object-id="lighthouse">
+      <path d="M 476 188 L 548 188 L 548 198 L 476 198 Z" fill="#2c2228"/>
+      <path d="M 480 176 L 544 176 L 544 180 L 480 180 Z" fill="#2c2228"/>
+      <path d="M 482 176 L 484 176 L 484 188 L 482 188 Z M 500 176 L 502 176 L 502 188 L 500 188 Z M 522 176 L 524 176 L 524 188 L 522 188 Z M 540 176 L 542 176 L 542 188 L 540 188 Z" fill="#2c2228"/>
+    </g>
+    <g id="g-lighthouse-lantern" data-role="part" data-object-id="lighthouse">
+      <path d="M 492 156 L 532 156 L 532 188 L 492 188 Z" fill="url(#r-glass)"/>
+      <path d="M 511 156 L 513 156 L 513 188 L 511 188 Z" fill="#3a2a33"/>
+    </g>
+    <g id="g-lighthouse-roof" data-role="part" data-object-id="lighthouse">
+      <path d="M 486 158 L 512 132 L 538 158 Z" fill="url(#r-roof)"/>
+      <path d="M 510 132 L 514 132 L 514 120 L 510 120 Z" fill="#241a20"/>
+      <circle cx="512" cy="118" r="4" fill="#241a20"/>
+    </g>
+  </g>
+
+  <g id="g-lantern-glow" data-role="effect">
+    <circle cx="512" cy="172" r="70" fill="url(#r-glow)"/>
+  </g>
+  <g id="g-reflection" data-role="effect">
+    <path d="M 500 496 L 524 496 L 530 520 L 494 520 Z M 504 528 L 520 528 L 524 548 L 500 548 Z" fill="#ffd36b" fill-opacity="0.25"/>
+  </g>
+</svg>

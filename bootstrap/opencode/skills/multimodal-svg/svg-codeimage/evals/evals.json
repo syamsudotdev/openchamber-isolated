@@ -1,0 +1,19 @@
+{
+  "skill_name": "svg-codeimage",
+  "_assertion_sources": "Structure thresholds: ../svg-codemedia-compose/tests/structure_ranges.json (measured on the published Qwen-SVG samples). Browser check: Chromium console via ../svg-codemedia-compose/scripts/render_check.cjs.",
+  "evals": [
+    {
+      "id": 1,
+      "eval_name": "lighthouse-grouped-scene",
+      "prompt": "Draw a lighthouse on a small rocky island at night as an SVG I can edit object by object later - I want to animate the lantern beam and the waves next week, so keep things cleanly separated. Save it as lighthouse.svg in the output folder.",
+      "expected_output": "lighthouse.svg: a well-formed SVG with a viewBox, objects and parts in named groups (g-<object>, g-<object>-<part>) with data-role and data-object-id, resources with r- ids, integer absolute path data, no scripts, loading in Chromium without errors.",
+      "files": [],
+      "expectations": [
+        "lighthouse.svg parses as XML and its root is an SVG <svg> element with a viewBox",
+        "structure_report.py passes every image check on lighthouse.svg: group ids g-* , resource ids r-*, data-role values within object/part/effect, role groups present, absolute path-command ratio >= 0.9, integer-number ratio >= 0.7, depth <= 12",
+        "lighthouse.svg has at least 3 groups with data-role=\"object\" and at least 1 with data-role=\"part\"",
+        "render_check.cjs reports 0 console errors and 0 page errors for lighthouse.svg"
+      ]
+    }
+  ]
+}

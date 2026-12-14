@@ -1,0 +1,7 @@
+{
+  "_source": "Thresholds for tests/encoder_checks.py. Values come from (a) the phase-1 pilot encoder run of 2026-12-11 on the three original test signals of make_test_signals.py (36 files, all accepted by the reference decoder; noise off and qmin <= 2: SNR 19.63-21.68 dB, LSD 1.03-4.86 dB), a previous known-good version without the skill changes, and (b) the q9 square-law quantizer limit of about 20-22 dB SNR (step between q = 8 and 9 is 21 % of full scale). Token-rate range: +-25 % around 1,900 tokens/s, the rate measured on the two published sample audio tracks (1,871.3 and 1,956.1 tokens/s with the Qwen3-8B tokenizer).",
+  "tdac": {"min_snr_db": 200, "cases": 50, "hops": [512, 1024], "seed": 20261211},
+  "quality_noise_off": {"qmin": [1, 2], "hops": [512, 1024], "min_snr_db": 18.0, "max_lsd_db": 6.0},
+  "quality_noise_match": {"qmin": [1, 2], "hops": [512, 1024], "max_band_error_db": 1.0},
+  "rate_control": {"signal": "vowels", "hop": 1024, "target_tps": 1900, "min_tps": 1425, "max_tps": 2375}
+}

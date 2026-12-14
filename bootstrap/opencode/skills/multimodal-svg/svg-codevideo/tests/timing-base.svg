@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <title>Timing test fixture: three pivot groups</title>
+  <g id="g-mover" data-role="object" data-object-id="mover" transform="translate(100 200)">
+    <g class="mover-motion joint"><rect x="-20" y="-20" width="40" height="40" fill="#2a6"/></g>
+  </g>
+  <g id="g-spinner" data-role="object" data-object-id="spinner" transform="translate(600 120)">
+    <g class="spinner-motion joint"><path d="M 0 0 L 60 0 L 60 10 L 0 10 Z" fill="#a26"/></g>
+  </g>
+  <g id="g-blinker" data-role="object" data-object-id="blinker" transform="translate(400 380)">
+    <g class="blinker-motion joint"><circle cx="0" cy="0" r="20" fill="#fc3"/></g>
+  </g>
+</svg>

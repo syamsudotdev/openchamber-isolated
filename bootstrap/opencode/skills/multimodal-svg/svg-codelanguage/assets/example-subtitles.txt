@@ -1,0 +1,2 @@
+0.2 1.8 The water starts to stir.
+2.0 3.8 The kettle sings: tea is ready.

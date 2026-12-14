@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 576">
+  <title>A round enamel kettle on a gas stove with a blue flame and rising steam</title>
+  <style>.joint{transform-origin:0px 0px;transform-box:view-box}</style>
+  <defs>
+    <linearGradient id="r-wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3e6d3"/>
+      <stop offset="1" stop-color="#e2cfb6"/>
+    </linearGradient>
+    <linearGradient id="r-stove" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a4f57"/>
+      <stop offset="1" stop-color="#25282e"/>
+    </linearGradient>
+    <linearGradient id="r-grate" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1a1b1f"/>
+      <stop offset="0.5" stop-color="#3b3d44"/>
+      <stop offset="1" stop-color="#1a1b1f"/>
+    </linearGradient>
+    <radialGradient id="r-enamel" cx="0.35" cy="0.3" r="0.75">
+      <stop offset="0" stop-color="#7fd0c4"/>
+      <stop offset="0.6" stop-color="#2f9a8c"/>
+      <stop offset="1" stop-color="#17544d"/>
+    </radialGradient>
+    <linearGradient id="r-lid" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2a7f74"/>
+      <stop offset="0.4" stop-color="#6cc5b8"/>
+      <stop offset="1" stop-color="#1c5c54"/>
+    </linearGradient>
+    <linearGradient id="r-wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a06a3c"/>
+      <stop offset="1" stop-color="#5e3a1f"/>
+    </linearGradient>
+    <radialGradient id="r-flame" cx="0.5" cy="0.8" r="0.7">
+      <stop offset="0" stop-color="#e8f6ff" stop-opacity="0.95"/>
+      <stop offset="0.5" stop-color="#4fa8ff" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#2a4fd6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="r-steam" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="r-heat" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffb070" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#ffb070" stop-opacity="0"/>
+    </radialGradient>
+    <path id="r-shape-puff" d="M -30 0 Q -30 -24 -8 -26 Q 0 -44 20 -34 Q 40 -30 34 -8 Q 40 10 16 12 Q 0 22 -14 12 Q -32 14 -30 0 Z" fill="url(#r-steam)"/>
+    <path id="r-shape-flame" d="M 0 0 Q -10 -8 -6 -22 Q -2 -30 0 -40 Q 4 -30 6 -22 Q 10 -8 0 0 Z" fill="url(#r-flame)"/>
+  </defs>
+
+  <g id="g-wall" data-role="object" data-object-id="wall">
+    <rect x="0" y="0" width="1024" height="576" fill="url(#r-wall)"/>
+    <path d="M 0 120 L 1024 120 L 1024 124 L 0 124 Z" fill="#d6c0a2"/>
+  </g>
+
+  <g id="g-stove" data-role="object" data-object-id="stove">
+    <g id="g-stove-top" data-role="part" data-object-id="stove">
+      <path d="M 240 420 L 784 420 L 800 490 L 224 490 Z" fill="url(#r-stove)"/>
+      <path d="M 240 420 L 784 420 L 786 428 L 238 428 Z" fill="#6a707a"/>
+    </g>
+    <g id="g-stove-grate" data-role="part" data-object-id="stove">
+      <path d="M 380 404 L 644 404 L 644 412 L 380 412 Z" fill="url(#r-grate)"/>
+      <path d="M 392 404 L 400 404 L 400 424 L 392 424 Z M 624 404 L 632 404 L 632 424 L 624 424 Z M 508 404 L 516 404 L 516 424 L 508 424 Z" fill="#1a1b1f"/>
+    </g>
+    <g id="g-stove-knobs" data-role="part" data-object-id="stove">
+      <circle cx="300" cy="462" r="12" fill="#1a1b1f"/>
+      <circle cx="724" cy="462" r="12" fill="#1a1b1f"/>
+    </g>
+  </g>
+
+  <g id="g-heat" data-role="effect">
+    <ellipse cx="512" cy="410" rx="150" ry="30" fill="url(#r-heat)"/>
+  </g>
+  <g id="g-flame" data-role="object" data-object-id="flame">
+    <use href="#r-shape-flame" transform="translate(452 424) rotate(-10) scale(1)"/>
+    <use href="#r-shape-flame" transform="translate(482 424) rotate(-4) scale(1)"/>
+    <use href="#r-shape-flame" transform="translate(512 424) rotate(0) scale(1)"/>
+    <use href="#r-shape-flame" transform="translate(542 424) rotate(4) scale(1)"/>
+    <use href="#r-shape-flame" transform="translate(572 424) rotate(10) scale(1)"/>
+  </g>
+
+  <g id="g-kettle" data-role="object" data-object-id="kettle">
+    <g id="g-kettle-handle" data-role="part" data-object-id="kettle">
+      <path d="M 436 250 Q 440 170 512 166 Q 584 170 588 250 L 572 250 Q 568 186 512 184 Q 456 186 452 250 Z" fill="url(#r-wood)"/>
+    </g>
+    <g id="g-kettle-spout" data-role="part" data-object-id="kettle">
+      <path d="M 610 330 Q 650 320 676 266 L 694 262 L 690 278 Q 668 340 616 366 Z" fill="url(#r-enamel)"/>
+    </g>
+    <g id="g-kettle-body" data-role="part" data-object-id="kettle">
+      <path d="M 512 240 Q 620 240 634 330 Q 644 400 600 404 L 424 404 Q 380 400 390 330 Q 404 240 512 240 Z" fill="url(#r-enamel)"/>
+      <path d="M 450 280 Q 470 262 500 260 Q 470 274 456 300 Z" fill="#ffffff" fill-opacity="0.45"/>
+      <path d="M 396 380 L 628 380 L 628 388 L 396 388 Z" fill="#17544d" fill-opacity="0.5"/>
+    </g>
+    <g id="g-kettle-lid" data-role="part" data-object-id="kettle" transform="translate(512 248)">
+      <g class="lid-motion joint">
+        <path d="M -60 0 Q -50 -20 0 -22 Q 50 -20 60 0 Z" fill="url(#r-lid)"/>
+        <path d="M -8 -22 L 8 -22 L 8 -34 L -8 -34 Z" fill="url(#r-wood)"/>
+        <ellipse cx="0" cy="-36" rx="12" ry="5" fill="url(#r-wood)"/>
+      </g>
+    </g>
+  </g>
+
+  <g id="g-steam" data-role="effect" transform="translate(690 250)">
+    <g class="steam-motion joint">
+      <use href="#r-shape-puff" transform="translate(0 0) rotate(0) scale(1)"/>
+      <use href="#r-shape-puff" transform="translate(22 -50) rotate(14) scale(1)"/>
+      <use href="#r-shape-puff" transform="translate(6 -104) rotate(-10) scale(2)"/>
+    </g>
+  </g>
+
+  <!-- bottom band y 490-576 (15 %) left empty for a subtitle -->
+</svg>

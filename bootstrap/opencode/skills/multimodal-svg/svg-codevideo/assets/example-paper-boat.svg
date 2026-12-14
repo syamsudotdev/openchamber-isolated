@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 576">
+  <title>A folded paper boat with a triangular sail floating on a pond between reeds</title>
+  <style>.joint{transform-origin:0px 0px;transform-box:view-box}
+@keyframes kf_boat{0%{transform:translate(0px,0px) rotate(0deg) scale(1)}25%{transform:translate(180px,-6px) rotate(0deg) scale(1)}50%{transform:translate(360px,4px) rotate(0deg) scale(1)}62.5%{transform:translate(450px,-4px) rotate(0deg) scale(1)}80%{transform:translate(580px,2px) rotate(0deg) scale(1)}100%{transform:translate(700px,0px) rotate(0deg) scale(1)}}
+.boat-motion{animation:kf_boat 4s linear 1 both}
+@keyframes kf_sail{0%{transform:translate(0px,0px) rotate(-6deg) scale(1)}25%,40%{transform:translate(0px,0px) rotate(6deg) scale(1)}70%{transform:translate(0px,0px) rotate(-6deg) scale(1)}100%{transform:translate(0px,0px) rotate(0deg) scale(1)}}
+.sail-motion{animation:kf_sail 4s linear 1 both}
+</style>
+  <defs>
+    <linearGradient id="r-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bfe3f2"/>
+      <stop offset="1" stop-color="#eef7e8"/>
+    </linearGradient>
+    <linearGradient id="r-pond" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6fb3b8"/>
+      <stop offset="1" stop-color="#2f6f78"/>
+    </linearGradient>
+    <linearGradient id="r-bank" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8fbf6a"/>
+      <stop offset="1" stop-color="#4f8a45"/>
+    </linearGradient>
+    <linearGradient id="r-paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fffdf6"/>
+      <stop offset="1" stop-color="#d9d2c2"/>
+    </linearGradient>
+    <linearGradient id="r-paper-shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cfc6b2"/>
+      <stop offset="1" stop-color="#a99f8a"/>
+    </linearGradient>
+    <linearGradient id="r-sail" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f6d27a"/>
+      <stop offset="1" stop-color="#e8a948"/>
+    </linearGradient>
+    <radialGradient id="r-ripple" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.8" stop-color="#ffffff" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <path id="r-shape-reed" d="M 0 0 Q -4 -60 6 -130 L 10 -130 Q 4 -60 6 0 Z" fill="#3f7a3a"/>
+    <path id="r-shape-cattail" d="M 0 0 Q -6 -10 -5 -30 Q 0 -38 5 -30 Q 6 -10 0 0 Z" fill="#7a4e2c"/>
+    <path id="r-shape-lily" d="M 0 0 Q -30 -12 -40 0 Q -30 14 0 10 Q 30 14 40 0 Q 30 -12 6 -2 L 0 6 Z" fill="#5c9e52"/>
+  </defs>
+
+  <g id="g-sky" data-role="object" data-object-id="sky">
+    <rect x="0" y="0" width="1024" height="280" fill="url(#r-sky)"/>
+  </g>
+  <g id="g-bank" data-role="object" data-object-id="bank">
+    <path d="M 0 230 Q 200 200 420 236 Q 640 210 820 230 Q 940 220 1024 236 L 1024 300 L 0 300 Z" fill="url(#r-bank)"/>
+  </g>
+  <g id="g-pond" data-role="object" data-object-id="pond">
+    <g id="g-pond-water" data-role="part" data-object-id="pond">
+      <path d="M 0 280 Q 512 260 1024 280 L 1024 576 L 0 576 Z" fill="url(#r-pond)"/>
+    </g>
+    <g id="g-pond-lilies" data-role="part" data-object-id="pond">
+      <use href="#r-shape-lily" transform="translate(300 500) rotate(0) scale(1)"/>
+      <use href="#r-shape-lily" transform="translate(720 520) rotate(12) scale(1)"/>
+      <use href="#r-shape-lily" transform="translate(860 330) rotate(-8) scale(1)"/>
+    </g>
+  </g>
+  <g id="g-ripples" data-role="effect">
+    <ellipse cx="200" cy="440" rx="80" ry="12" fill="url(#r-ripple)"/>
+    <ellipse cx="560" cy="470" rx="110" ry="14" fill="url(#r-ripple)"/>
+    <ellipse cx="880" cy="430" rx="70" ry="10" fill="url(#r-ripple)"/>
+  </g>
+
+  <g id="g-reeds" data-role="object" data-object-id="reeds">
+    <g id="g-reeds-left" data-role="part" data-object-id="reeds">
+      <use href="#r-shape-reed" transform="translate(30 330) rotate(-4) scale(1)"/>
+      <use href="#r-shape-reed" transform="translate(52 336) rotate(3) scale(1)"/>
+      <use href="#r-shape-reed" transform="translate(76 328) rotate(-8) scale(1)"/>
+      <use href="#r-shape-cattail" transform="translate(40 205) rotate(-4) scale(1)"/>
+      <use href="#r-shape-cattail" transform="translate(64 210) rotate(3) scale(1)"/>
+    </g>
+    <g id="g-reeds-right" data-role="part" data-object-id="reeds">
+      <use href="#r-shape-reed" transform="translate(950 332) rotate(5) scale(1)"/>
+      <use href="#r-shape-reed" transform="translate(974 326) rotate(-3) scale(1)"/>
+      <use href="#r-shape-reed" transform="translate(996 334) rotate(7) scale(1)"/>
+      <use href="#r-shape-cattail" transform="translate(976 200) rotate(-3) scale(1)"/>
+    </g>
+  </g>
+
+  <g id="g-boat" data-role="object" data-object-id="boat" transform="translate(150 400)">
+    <g class="boat-motion joint">
+      <g id="g-boat-shadow" data-role="effect">
+        <ellipse cx="0" cy="12" rx="96" ry="10" fill="#1d4a50" fill-opacity="0.35"/>
+      </g>
+      <g id="g-boat-sail" data-role="part" data-object-id="boat" transform="translate(0 -30)">
+        <g class="sail-motion joint">
+          <path d="M -2 0 L 2 0 L 2 -96 L -2 -96 Z" fill="#8a6a44"/>
+          <path d="M 2 -92 L 56 -8 L 2 -8 Z" fill="url(#r-sail)"/>
+          <path d="M 2 -92 L 14 -8 L 2 -8 Z" fill="#c98a33" fill-opacity="0.4"/>
+        </g>
+      </g>
+      <g id="g-boat-hull" data-role="part" data-object-id="boat">
+        <path d="M -96 -30 L 96 -30 L 64 10 L -64 10 Z" fill="url(#r-paper)"/>
+        <path d="M -96 -30 L -40 -30 L 0 -60 L 40 -30 L 96 -30 L 64 10 L -64 10 Z" fill="url(#r-paper)" fill-opacity="0.6"/>
+        <path d="M -40 -30 L 0 -60 L 40 -30 Z" fill="url(#r-paper-shade)"/>
+        <path d="M -64 10 L -96 -30 L -60 -30 Z M 64 10 L 96 -30 L 60 -30 Z" fill="url(#r-paper-shade)"/>
+        <path d="M -60 -30 L 0 10 L 60 -30" fill="none" stroke="#b8ae98" stroke-width="2"/>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,586 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 576">
+<metadata id="av-export-audio"><![CDATA[<svg xmlns="http://www.w3.org/2000/svg"><g id="audio-sound" data-language="und"><metadata><audio xmlns="urn:audio-mdct" profile="mdct-r16000-h512-q9-legacybg" rate="16000" samples="64000" duration="4s" noiseGain="0.5" peak="0.99"><g id="mdct-main"><g at="0s" gainDb="-28"><cosine at="0s" gainOffsetDb="-7" bins="0:-2 5:2,3,3,3,0,2,0,-4,-6,-7,-6,-3,5,7,7,6 21:4,-4,-5,-4,3,5,4,-2,-4,-3,3 32:5,5,0,-6,-8,-9,-7,-4,4,5,3,-3,-4,-4,-4,-5 48:-6,-6,-4,3,5,5,4,3,2,-2,-3,-3,-2,0,2,2 64:2,0,0,-2"/><cosine at="0.032s" gainOffsetDb="0" bins="6:-3,4,7,3,-4,6,7,-5,-4,-3,-5,7,-2,5,-2 22:7,-9,-7,4,7,-4,-2,-4,-2,6 32:-5,-8,-2,-5,7,2,-7,8,5,0,4,-6,0,0,2,-8 49:-3,-9,4,2,3,-2,4,4,0,-4"/><cosine at="0.064s" gainOffsetDb="1" bins="0:-2,2,2,-2,-2,2,2,-2,-4,4,2,-5,4,-4,5,-6 16:2,6,-6,4,2,3,-5,6,-5,3,0,-3,2,-3,6,-7 32:6,-4,3,-6,8,-8,7,0,-5,5,-4,3,-2,-5,6,-4 48:-5,7,-7,8,-9,8,-2,-5,0,5,-4,-2,2,2,0,-2 65:2,0,-2,0,2,0,-2,0,2,0,-2,0,2 84:-2,0,2,0,-2,0,2,0,-2"/><cosine at="0.128s" gainOffsetDb="-15" bins="0:-3,-3,-2,3,4,2,-2,2,4,2,-5,-6,-4,3,5,4 16:4,3,-3,-5,-5,0,4,3,-2,-3,-2,-2,2,6,7,3 32:-7,-9,-6,5,7,7,5,4,-4,-8,-9,-6,5,8,8,5 48:-2,-6,-7,-6,0,6,7,3,-4,-5,-2,3,3,-2,-3,-2 66:2,2,2,2,0,-2,-2,-2,-2,0,0,2,2,2 83:-2,-2,-2,0,0,2,2,2 94:-2,-2 100:2"/><cosine at="0.16s" gainOffsetDb="3" bins="1:2,-2,2,-2,0,3,-4,-6,-4,7,4,-6,-3,2,3,5 17:8,8,3,-5,-4,-5,-3,4,3,-5,-5,2,5,-6,-9 32:4,6,0,6,-3,-7,-6,-2,5,-4,4,7,-6,-5,5,5 48:5,-5,-3,4,4,8,8,4,6,6,0,-2,2"/><cosine at="0.192s" gainOffsetDb="4" bins="7:3,3,-5,-6,-4,6,-5,3,2,-6,3,-4,5,6,-2,8 23:-4,3,-2,3,-5,-2,3,6 32:5,-5,-5,0,-2,-2,0,-3,3,-7,8,-2,-7,6,7,-2 48:5,-7,-9,6,-2,-4,2,-7,5,-3,3,2,2,2,2,2"/><cosine at="0.224s" gainOffsetDb="-8" bins="6:-3,5,-6,5,2,-5,6,-5,4,-5,6,-7,8,-8,6,-4 22:-4,6,-6,6,-5,2,3,-3,-3,6 32:-7,7,-5,2,2,0,-2,-2,4,-4,3,-3,4,-3,-5,8 48:-9,7,-2,-4,4,-2,3,-5,6,-6,5,-4,4,-3,3,-2 64:2,-2,2"/><cosine at="0.288s" gainOffsetDb="-4" bins="0:3,0,-3,-3,2,4,3,-2,-4,-3,-3,-5,-7,-8,-6,5 16:9,9,6,-3,-7,-7,-7,-6,-6,-6,-7,-8,-8,-6,-3,4 32:5,6,5,3,-4,-7,-7,-7,-7,-7,-8,-8,-6,0,3,-2 48:-4,-3,4,6,5,-4,-7,-5,4,7,7,4,-4,-4,-2,3 64:3,0,-3,-3,0,3,3,-2,-3,-2,2,3,2,-2,-3 80:2,2,0,-2,-2,0,2,2,-2,-2,0,2,2,0,-2,-2 97:2,2,0,-2,-2,0,2,0,0,-2,0,2,2,0,-2,-2 114:2,2,0,-2,0,0,2,0,0,-2,0,2,2 128:-2,-2,0,2,0,0,-2,0,0,2,0,0,-2,0,0,2 148:2,0,0,-2,0,0,2"/><cosine at="0.32s" gainOffsetDb="3" bins="7:4,5,-2,-4,-4,-4,-5,-5,-2,9,-4,-4,3,-6,2,5 23:6,-2,7,-5,-5,-6,-4,-8,-5 32:6,5,-7,4,-4,3,6,3,-6,6,5,6,-6,3,0,-2 48:-2,5,2,3,5,-6,7,4,-5,-6,2,0,-2"/><cosine at="0.352s" gainOffsetDb="-3" bins="6:-3,4,-5,4,2,-4,0,5,-6,5,-4,4,-5,5,-5,5 22:-5,4,-2,3,-6,9,-9,7,-4,-2 32:3,-3,2,4,-5,4,5,-8,7,-3,-5,5,-5,6,-5,-2 48:7,-9,6,4,-7,7,-5,0,4,-4,3,3,-3,0,3,-2 64:-2,2,2,-2,0,2,0,-2,2,2,-2,-2,2,0,-2 80:2,0,-2,2,0,-2,0,2,0,-2,0,2,-2,0,2 96:-2,0,2 103:-2,0,2,0,-2 112:2,0,-2"/><cosine at="0.416s" gainOffsetDb="-8" bins="0:4,4,4,3,2,0,-4,-5,-6,-6,-4,0,4,5,3 17:4,6,5,0,-5,-5,0,5,4,-3,-6,-6,-5,-3,-3 32:-3,0,4,6,8,9,7,-2,-7,-8,-8,-6,-4,2,3,3 48:2,4,6,7,6,4,-2,-4,-5,-5,-5,-5,-4,-2,2,3 64:3,4,4,4,3,3,2,0,-2,-2,-3,-3,-3,-3,-3,-2 82:2,2,3,3,3,2,2,0,0,-2,-2,-2,-3,-3,-2,-2 98:-2,0,0,2,2,2,2,2,2,2,0,0,-2,-2,-2,-2 114:-2,-2,-2 120:2,2,2,2,2,2 129:-2,-2,-2,-2,-2,-2 138:2,2,2,2,2,2 148:-2,-2,-2,-2,-2 157:2,2,2,2,2 166:-2,-2,-2,-2,-2 176:2,2,2,2 185:-2,-2,-2,-2 194:2,2,2,2 204:-2,-2,-2 213:2,2,2 222:-2,-2,-2 232:2,2 241:-2,-2"/><cosine at="0.448s" gainOffsetDb="3" bins="1:-2,2,-2,3,-3,3,-5,-3,3,2,7,-4,-7,-7,-5,3 17:6,-5,-7,3,-5,-2,6,0,-3,6,-4,-5,6,5,-5 32:-8,-2,6,9,-3,-3,8,-5,6,-4,-3,6,-3,5,-3,-5 48:-6,-4,-5,4,5,-6,6,6,6,-4,-3,3,-3,3,-3,2 64:-2 68:2,-2,2,-2,2,-2,2 78:-2,2,-2,2,-2 88:2,-2,2,-2 98:-2,2,-2"/><cosine at="0.48s" gainOffsetDb="1" bins="6:2,-3,5,-5,-4,9,-6,-6,0,3,6,-5,-8,4,0,5 22:8,-5,-6,4,6,-7,-5,5,3,-6 32:6,-7,7,-6,0,0,7,-4,4,3,3,-3,-3,-4,-5,-2 48:-7,3,7,4,5,3,5,-4,-7,5,-2"/></g><g at="0.512s" gainDb="-32"><cosine at="0.512s" gainOffsetDb="-8" bins="4:2,-3,0,0,2,-2,-2,5,-5,2,4,-3,-4,4,4,-7 20:8,-4,-5,7,-6,5,-5,3,2,-4,4,-3 32:3,-3,4,-4,5,-5,3,3,-5,5,-6,7,-6,5,0,-6 48:8,-9,8,-5,-4,7,-7,6,-4,-3,4,-2,0,0,2,-2 64:2,-2,2,-2,2,-2,2 76:-2,2,-2,2,-2"/><cosine at="0.576s" gainOffsetDb="6" bins="2:-2,0,2,0,0,2,4,5,5,0,-5,-6,-5,-5,-4,-4 18:-4,-3,-3,-2,0,-2,-4,-5,-6,-6,-5,0,5,5 32:4,0,-4,-6,-6,-6,-5,-3,2,4,3,0,-3,-4,-3,4 48:7,9,8,5,-3,-6,-5,-4,0,3,2"/><cosine at="0.608s" gainOffsetDb="5" bins="7:4,7,-4,9,-5,5,7,2,-8,-8,0,3,-6,6,6,-7 23:-4,5,8,-2,-7,-3,2,-3,7 32:-8,-6,-6,6,-4,5,7,-3,-4,-5,-6,0,-7,-4,3,-4 48:5,-6,-4,4,0,2,3,6,-6,3,3"/><cosine at="0.64s" gainOffsetDb="1" bins="0:-2,3,0,-3,2,3,-4,-2,6,-7,5,4,-8,9,-7,4 17:-2,0,-2,3,-2,-3,4,-3,-3,6,-7,7,-6,5,-5 32:6,-7,7,-6,5,-5,3,3,-5,5,-4,0,3,-5,5,-5 48:4,-3,2,0,0,2,-3,2,0,-3,4,-3,2,2,-2 64:2,-2,0,2,0,0,2"/><cosine at="0.704s" gainOffsetDb="-10" bins="0:2,2,2 7:-2,-3,-2,2,0,-5,-8,-9,-7,0,5,5,5,6,7,7 23:6,4,3,0,0,-2,-3,-3,-2 32:2,3,4,7,8,7,-2,-8,-9,-5,5,6,2,-5,-7,-8 48:-8,-7,-5,2,4,2,-3,-4,0,4,5,5,5,4,4,4 64:4,4,4,3,3,3,3,3,2,2 78:-2,-2,-2,-2,-2,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-2 94:-2,-2,-2,-2,-2 105:2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2 121:2,2,2 132:-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2 159:2,2,2,2,2,2,2,2,2,2,2,2,2,2 185:-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2 212:2,2,2,2,2,2,2,2,2,2 239:-2,-2,-2,-2,-2,-2,-2 267:2,2,2"/><cosine at="0.736s" gainOffsetDb="5" bins="7:2,4,0,-3,0,5,-5,-4,5,-5,2,-3,-3,-3,5,5 23:-2,3,3,5,0,-2,0,3 32:-4,4,5,-2,-9,-9,6,-6,-6,6,-4,-5,5,-2,3,-4 48:-4,0,-5,4,0,-3,0,3,-3,5,2"/><cosine at="0.768s" gainOffsetDb="-1" bins="5:-2,-2,3,-5,7,-6,-6,9,-5,5,-9,5,5,-6,6,-2 21:-2,9,-9,3,5,-8,-4,6,2,6,4 32:-2,-8,7,-7,4,-6,5,2,9,-7,-3,-8,9,-6,8,-7 48:3,-5,-5,4,9,3,-8,6,0,-6,3,2,2,2,2 67:-2"/><cosine at="0.8s" gainOffsetDb="-17" bins="1:2,-2,2,-2,-2,3,-2,-2,2,4,-4,-2,6,-6,4,5 17:-6,6,-5,2,4,-6,7,-6,3,5,-8,9,-6,-5,8 32:-8,5,-3,-2,5,-7,8,-4,-6,8,-5,-5,6,-2,-6,7 48:-4,-7,9,-7,-2,7,-8,5,0,-4,5,-5,4,-2,-2,3 64:-3,3,-3,2,0,-2,2,-2,2,-2,0,2,-2,2,-2,2 82:2,-2,2,-2 89:2,-2,2 96:2"/><cosine at="0.864s" gainOffsetDb="0" bins="0:-2,2,3,-2,-3,0,3,-2,-6,-8,-7,-4,3,3,3,2 16:2,2,-3,-6,-7,-6,2,5,2,-4,-2,6,8,7,5,6 32:7,5,-4,-4,6,9,8,5,3,6,7,5,-4,-5,-2,3 48:2,-3,-5,-5,-5,3,7,8,6,-3,-4,0,3,0,-3 64:2,0,-2,0,2,0,-2,0,2,0,-2"/><cosine at="0.896s" gainOffsetDb="1" bins="6:-2,-4,-7,2,5,5,-7,-6,-4,7,5,-5,-3,5,-3,-4 22:-4,-6,-5,-3,-2,5,-6,8,6,-5 32:2,5,0,0,-6,3,-4,3,5,0,-2,3,-2,3,-8,-6 48:6,-6,-5,6,0,8,-7,-9,6,2,-3"/><cosine at="0.928s" gainOffsetDb="-5" bins="0:-2,3,-3,0,3,-3,3,-3,3,-2,-4,5,-4,-3,5,-5 16:4,-4,4,-5,4,-3,2,-2,0,3,-3,3,0,-3,2,2 32:-4,5,-6,6,-5,3,-4,6,-7,7,-4,-4,6,-7,6,-4 50:4,-4,-2,6,-8,9,-8,6,-4,0,3,-3,0,3,-2 66:2,-2,0,2,-2,0,2,-2,0,2,-2,0,0,-2 82:-2,2,0,0,2,0,0,2,0,0,2"/><cosine at="0.992s" gainOffsetDb="-12" bins="4:-2,-3,-3,-2,2,2,0,-2,3,5,6,6,2,-3,-2,4 20:6,5,3,2,3,5,5,4,3 33:-4,-7,-8,-6,3,8,9,8,7,6,6,6,5,4,3,-3 49:-4,0,4,5,6,6,5,4,-2,-3,-2,2,2,2,2,2 65:2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2 81:2,2 99:-2,-2,-2,-2,-2,-2,-2,-2"/></g><g at="1.024s" gainDb="-20"><cosine at="1.024s" gainOffsetDb="-13" bins="6:2,4,-4,-3,-3,-5,-7,3,-3,-5,3,-4,-4,4,-4,-4 22:7,6,4,6,5,-3,3,-2,-3,-6 32:-3,3,8,-2,-6,9,-5,-2,6,5,2,-5,4,3,5,-4 48:5,2,-3,7,7,-4,-7,-5,8,4,2,-2,2,-2,2"/><cosine at="1.056s" gainOffsetDb="-17" bins="0:3,2,0,-3,-3,-3,-3,6,6,-7,-5,3,6,-6,5,6 16:-5,0,-7,6,-4,7,-5,-5,5,0,5,-6,3,-6,7,4 32:-5,-2,-4,-5,6,7,-5,-7,-3,7,-4,6,-4,-7,5,-3 48:5,-6,9,-5,-7,-6,4,9,3,-7,-3,-2,0,2,3,3 65:-2,-2,-2,-2,0,2,2,2,0,-2,-2,-2,0,0,2,2 83:-2,-2,0,0,2,2 92:-2,-2,0,0,2,2 101:-2"/><cosine at="1.088s" gainOffsetDb="-34" bins="0:-2,4,-5,4,4,-7,6,3,-7,6,-2,-5,6,-5,-2,6 16:-6,4,5,-6,4,4,-5,0,4,2,-5,4,5,-7,4,6 32:-7,5,6,-8,5,6,-7,4,6,-7,0,6,-6,2,5,-7 48:5,4,-8,8,0,-9,9,-3,-8,8,-4,-6,6,-5,0,3 64:-4,4,-3,-2,4,-4,3,0,-3,4,-3,0,3,-3,3,-2 80:-2,3,-3,2,0,-3,3,-3,0,2,-3,3,0,-2,3,-3 96:2,2,-3,3,-2,0,2,-3,2,0,-2,3,-2,0,2,-2 112:2,-2,0,2,-2,2,0,-2,2,-2,0,2,-2,2,-2 128:2,-2,2,0,-2,2,-2,0,2,-2,2,0,0,2,-2,2 145:-2,2,-2,0,2,-2,2,0,0,2,-2,0,0,-2,2,-2 162:2,-2,2,0,0,2,-2,0,0,-2,2,-2,0,2,-2,2 180:2,-2,0,0,-2,2,0,0,2,-2,2,0,0,2,-2 197:-2,2,0,0,2,-2 206:2,-2,0,0,-2,2,0,0,2,-2 219:2,-2,0,0,-2,2,0,0,2,-2 232:2 236:-2,2,0,0,2,-2 245:2 249:-2 253:2,-2 258:2 262:-2 266:2 271:2 275:-2 279:2 284:2 288:-2 292:2 301:-2 305:2"/><cosine at="1.152s" gainOffsetDb="-21" bins="0:2,-2,0,2,0,-2,2,-3,-7,-7,3,6,4,-3,4,5 16:-5,-9,-8,-4,4,5,-2,-7,-7,-2,8,8,3,-7,-8,-4 32:7,7,-3,-7,-6,4,7,8,8,6,-2,-6,-8,-7,4,8 48:5,-7,-8,-3,3,-4,-2,6,5,-4,-4,2,3,-2,0,2 65:-2 70:2"/><cosine at="1.184s" gainOffsetDb="-17" bins="0:2,0,0,-2,-2,0,2,0,5,0,-3,0,5,4,-3,2 16:-6,4,2,3,-4,3,3,-2,-3,-4,-5,3,3,-5,7,-5 32:3,-6,0,-4,9,0,-3,4,-6,6,6,-6 47:-5,6,5,4,2,4,3,0,3,5,6 101:2,3,2,-2,-3,-2"/><cosine at="1.216s" gainOffsetDb="-16" bins="1:-2,2,-2,0,2,-3,3,-3,2,2,-3,3,0,-2,3,-2 17:2,0,-2,3,-3,3,-2,-2,3,-3,4,-4,4,-4,4 32:-3,-2,4,-4,2,3,-4,4,-4,5,-5,4,-3,0,3,-4 48:4,-3,2,0,0,-2,3,-4,4,-3,2,-2 90:-2 94:-2 98:-3,0,2,5,-2,0,9,7,-2,0,2 143:-2 149:-2,-2 154:-2 165:2,2"/><cosine at="1.248s" gainOffsetDb="-1" bins="100:-3,-4,-6,-9,4"/><cosine at="1.28s" gainOffsetDb="0" bins="100:-2,-8,-9,4,-3,-2,2 120:2 124:2 138:-2,0,0,2"/><cosine at="1.312s" gainOffsetDb="3" bins="40:-2,2 51:2,-2,2 100:2,-5,9,5,-2,2,3,0,0,-2 134:-2 152:2"/><cosine at="1.344s" gainOffsetDb="4" bins="93:2,0,0,-2 100:2,0,-4,6,-9,6,8,4,2 121:-2 130:2 165:2"/><cosine at="1.376s" gainOffsetDb="9" bins="103:-2,3,2,9,-5,-2,2 113:2"/><cosine at="1.408s" gainOffsetDb="8" bins="102:-2,-2,3,7,-9,2,-2,2,0,-2 139:-2"/><cosine at="1.44s" gainOffsetDb="12" bins="103:-2,-5,9,-3,2"/><cosine at="1.472s" gainOffsetDb="15" bins="103:-2,3,-9,-4,-3,-2"/><cosine at="1.504s" gainOffsetDb="8" bins="102:-2,2,3,-6,9,4,-9,-6,-2,2,2,0,0,2 131:-2 135:2,0,2,0,0,2,0,-2,0,0,-2 149:-2,0,0,-2 159:2,2,0,2,0,0,-2"/></g><g at="1.536s" gainDb="-5"><cosine at="1.536s" gainOffsetDb="1" bins="106:-2,4,-5,9,5,2"/><cosine at="1.568s" gainOffsetDb="0" bins="101:-2 106:-2,-4,-7,-9,5,-2"/><cosine at="1.6s" gainOffsetDb="-1" bins="90:2 106:-2,-8,-9,4 141:-2 149:2"/><cosine at="1.632s" gainOffsetDb="1" bins="91:-2 106:3,4,-9,-4 114:-2"/><cosine at="1.664s" gainOffsetDb="0" bins="106:-2,3,-4,9,-2,-3,0,2,2 137:2"/><cosine at="1.696s" gainOffsetDb="3" bins="106:2,0,-2,4,-5,9,5,3"/><cosine at="1.728s" gainOffsetDb="1" bins="109:2,3,9,6,-3 159:-2"/><cosine at="1.76s" gainOffsetDb="-1" bins="107:-2,-2,-2,-9,-8,4"/><cosine at="1.792s" gainOffsetDb="1" bins="102:-2 109:-5,-9,3,-3,-2"/><cosine at="1.824s" gainOffsetDb="-2" bins="99:-2 108:2,-4,8,-9,-9,-6,-4,-3 120:-2 152:2 161:-2"/><cosine at="1.856s" gainOffsetDb="0" bins="105:2 110:-2,-2,5,-7,-9,-4,-3,-2"/><cosine at="1.888s" gainOffsetDb="-1" bins="103:2 111:2,2,-3,9,7,-2,-2 131:-2 136:2"/><cosine at="1.92s" gainOffsetDb="-1" bins="109:2,2,-2,-5,-3,9,-5 147:-2 163:2"/><cosine at="1.952s" gainOffsetDb="0" bins="111:2,8,-9"/><cosine at="1.984s" gainOffsetDb="0" bins="109:-2,-2,3,-5,9,-7,-6,-3,0,2"/><cosine at="2.016s" gainOffsetDb="2" bins="113:3,-4,6,-9,-6,-4,-2"/></g><g at="2.048s" gainDb="-5"><cosine at="2.048s" gainOffsetDb="-4" bins="97:-2 114:-2,3,9,8,-7,0,2 139:2,0,2 150:2 165:-2"/><cosine at="2.08s" gainOffsetDb="3" bins="114:-3,-4,-9,3,-2,2"/><cosine at="2.112s" gainOffsetDb="-2" bins="103:-2 114:5,-7,-9,0,2 128:2 153:2 164:2"/><cosine at="2.144s" gainOffsetDb="3" bins="113:2,-2,4,-9,-4,-3,-3"/><cosine at="2.176s" gainOffsetDb="-4" bins="93:2 101:2 105:2 113:2,-2,-2,6,-8,-4,8,6,2,-2,0,2 134:-2,-2 142:-2,0,-2 158:2"/><cosine at="2.208s" gainOffsetDb="0" bins="116:2,-2,4,-7,9,4,0,0,2 133:-2"/><cosine at="2.24s" gainOffsetDb="1" bins="98:-2 116:-2,-4,-6,-9,7,-4,0,2 130:2"/><cosine at="2.272s" gainOffsetDb="-1" bins="94:2 115:2,-2,-5,9,5,0,-2 149:2 160:2"/><cosine at="2.304s" gainOffsetDb="1" bins="116:2,-3,9,-5,-2,2,2 155:2"/><cosine at="2.336s" gainOffsetDb="1" bins="117:2,-4,7,-9,-7,-4,-3,-2 151:-2"/><cosine at="2.368s" gainOffsetDb="-4" bins="100:-2 105:-2 112:2 118:-2,2,5,-8,7,9,4 142:2 148:2 154:2"/><cosine at="2.4s" gainOffsetDb="2" bins="95:-2 111:2 120:4,5,9,-6,3"/><cosine at="2.432s" gainOffsetDb="-2" bins="91:-2 114:2,0,0,2,0,-4,-9,5,5,-2,-2 128:-2 144:2 164:-2"/><cosine at="2.464s" gainOffsetDb="-1" bins="92:-2 119:-4,9,-8,-4,-2 127:2 151:-2"/><cosine at="2.496s" gainOffsetDb="0" bins="119:2,-3,6,-9,5,5,2,-2,-2 132:2"/><cosine at="2.528s" gainOffsetDb="1" bins="121:-2,3,-5,9,-4,-4"/></g><g at="2.56s" gainDb="-4"><cosine at="2.56s" gainOffsetDb="2" bins="122:2,3,-4,9,-2"/><cosine at="2.592s" gainOffsetDb="1" bins="121:2,3,6,9,-5,3"/><cosine at="2.624s" gainOffsetDb="-2" bins="122:-5,2,9,3,-2 133:2,0,0,2 156:2 164:-2"/><cosine at="2.656s" gainOffsetDb="-2" bins="106:2 121:-2,3,-4,8,-9,-7,-4 128:-2,2"/><cosine at="2.688s" gainOffsetDb="1" bins="121:-2,0,2,-3,2,-3,9 128:5,3,2"/><cosine at="2.72s" gainOffsetDb="-1" bins="98:-2 116:2 125:2,3,9 128:7,-3 148:2 165:-2"/><cosine at="2.752s" gainOffsetDb="-1" bins="112:-2 124:-2,-5,-9,-3 128:4"/><cosine at="2.784s" gainOffsetDb="-4" bins="109:2 123:2,0,-9,8,5 128:3,-2,0,2 135:2 147:-2,-2,0,0,2"/><cosine at="2.816s" gainOffsetDb="0" bins="124:3,-4,7,-9 128:-7,-4,-2,0,2"/><cosine at="2.848s" gainOffsetDb="-4" bins="94:-2 99:-2 111:2 120:2,0,2,-2,0,2,-3,-3 128:4,9,-5,-4,0,2 147:2 155:2 160:-2"/><cosine at="2.88s" gainOffsetDb="2" bins="128:-3,0,-9,2"/><cosine at="2.912s" gainOffsetDb="0" bins="127:-2 128:-5,-9,3,2"/><cosine at="2.944s" gainOffsetDb="0" bins="127:3 128:9,-2,2,0,2"/><cosine at="2.976s" gainOffsetDb="-2" bins="92:2 118:-2 122:-2 126:-2,4 128:-7,9,8,5,3"/><cosine at="3.008s" gainOffsetDb="-3" bins="90:-2 95:2 99:-2,2 124:-2,2,0,-2 128:2,2,-4,-6,9,6,3,-2,-2 152:2,-2,-2"/><cosine at="3.04s" gainOffsetDb="2" bins="130:2,-3,0,-9,-3"/></g><g at="3.072s" gainDb="-6"><cosine at="3.072s" gainOffsetDb="1" bins="129:2,3,4,9,7,-4"/><cosine at="3.104s" gainOffsetDb="-1" bins="103:-2 130:-2,8,9,-3,-2,2,0,0,-2 155:2 164:2"/><cosine at="3.136s" gainOffsetDb="2" bins="129:-2,-2,-4,9,5,3,0,-2"/><cosine at="3.168s" gainOffsetDb="0" bins="100:-2 130:3,-2,0,-6,9,7,4 158:-2"/><cosine at="3.2s" gainOffsetDb="-1" bins="103:-2 112:2 116:-2,0,2,-2 132:2,-2,0,-7,9,4,-2 149:2"/><cosine at="3.232s" gainOffsetDb="0" bins="104:2 127:2 131:2,0,-3,-5,-9,9,-4,0,0,2 153:-2"/><cosine at="3.264s" gainOffsetDb="4" bins="132:2,4,9,-4,3,-2"/><cosine at="3.296s" gainOffsetDb="-3" bins="94:-2 102:-2,-2 116:2,0,2 122:-2 132:-3,9,-5,-8,-4,2,0,-2,-2 164:-2,-2"/><cosine at="3.328s" gainOffsetDb="-1" bins="110:-2 131:-2,-2,4,-6,9,-9,-8,-5,-2,0,2 153:-2 161:2"/><cosine at="3.36s" gainOffsetDb="4" bins="135:2,-3,3,-9,-5,-2"/><cosine at="3.392s" gainOffsetDb="-1" bins="98:-2 106:2 111:-2 117:-2 122:-2 127:2 135:3,-2,-5,4,9,-3,-2,0,2 151:-2 159:2"/><cosine at="3.424s" gainOffsetDb="3" bins="133:2,0,-3,-6,-9,6,-4,2,2"/><cosine at="3.456s" gainOffsetDb="2" bins="95:2 135:-3,9,5,2,0,2"/><cosine at="3.488s" gainOffsetDb="-1" bins="96:-2 103:-2 114:-2 125:-2 131:2,0,-2,0,3,-6,9,0,-7,-4,0,2 166:2"/><cosine at="3.52s" gainOffsetDb="3" bins="137:3,-4,5,-9,-6,-3,-2"/><cosine at="3.552s" gainOffsetDb="-3" bins="94:-2 101:-2,-2 106:2 116:-2,-2,-2,-2 136:2,2,-3,0,9,-5,-7,2,0,2,-2 151:-2,0,0,2 161:2"/></g><g at="3.584s" gainDb="-5"><cosine at="3.584s" gainOffsetDb="3" bins="137:-2,-3,-5,-9,5,-3,2"/><cosine at="3.616s" gainOffsetDb="-2" bins="100:-2 138:6,-6,-9,-2,3,0,-2 148:-2 158:-2 164:-2"/><cosine at="3.648s" gainOffsetDb="2" bins="137:2,-3,4,-9,-3,-2,-3"/><cosine at="3.68s" gainOffsetDb="-1" bins="94:2 98:2 102:2 132:-2,0,2,0,0,2,0,-2,5,-7,9,8,5,3,0,-2 161:2"/><cosine at="3.712s" gainOffsetDb="0" bins="91:-2 143:9,7,-2"/><cosine at="3.744s" gainOffsetDb="-4" bins="95:2 103:-2,0,-2 111:-2 116:2,2 126:2,-2 138:-2,2,2,-4,-8,9,6,-3,-2,0,2 161:2"/><cosine at="3.776s" gainOffsetDb="4" bins="140:2,3,9,-3,3"/><cosine at="3.808s" gainOffsetDb="1" bins="135:-2 141:4,-3,-8,-5,-3"/><cosine at="3.84s" gainOffsetDb="0" bins="113:2 140:-2,3,-2,-3,-4,9,7,4,0,0,-2"/><cosine at="3.872s" gainOffsetDb="-4" bins="95:2,2,0,0,2,2 106:2,0,0,-2 128:-2,0,-2 141:2,0,-3,2,6,8,-9,-3 155:2,0,2 161:-2 165:2"/><cosine at="3.904s" gainOffsetDb="3" bins="143:-2,-3,-3,-9,4,-2"/><cosine at="3.936s" gainOffsetDb="1" bins="143:3,7,9,-4,2,0,-2"/><cosine at="3.968s" gainOffsetDb="-5" bins="92:2,2,0,-2 101:-2,0,0,2 109:2,-2 114:2 132:-2,0,2 138:2,0,0,-2,2,5,-9,-8,6,3,0,-2"/><cosine at="4s" gainOffsetDb="-12" bins="125:2,-2 139:-2,2,0,-3,0,6,-9,9,-7,3,3,-2,-2,0,0,-2"/></g></g><g id="stochastic-background"><band lo="0" hi="10" knots="0s:-100 0.032s:-100 0.064s:-100 0.096s:-100 0.128s:-100 0.16s:-100 0.192s:-100 0.224s:-100 0.256s:-100 0.288s:-100 0.32s:-100 0.352s:-100 0.384s:-100 0.416s:-100 0.448s:-100 0.48s:-100 0.512s:-100 0.544s:-100 0.576s:-100 0.608s:-100 0.64s:-100 0.672s:-100 0.704s:-100 4s:-100"/><band lo="10" hi="19" knots="0s:-100 0.032s:-100 0.064s:-100 0.096s:-100 0.128s:-100 0.16s:-100 0.192s:-100 0.224s:-100 0.256s:-100 0.288s:-100 0.32s:-100 0.352s:-100 0.384s:-100 0.416s:-100 0.448s:-100 0.48s:-100 0.512s:-100 0.544s:-100 0.576s:-100 0.608s:-100 0.64s:-100 0.672s:-100 0.704s:-100 4s:-100"/><band lo="19" hi="32" knots="0s:-100 0.032s:-100 0.064s:-100 0.096s:-100 0.128s:-100 0.16s:-100 0.192s:-100 0.224s:-100 0.256s:-100 0.288s:-100 0.32s:-100 0.352s:-100 0.384s:-100 0.416s:-100 0.448s:-100 0.48s:-100 0.512s:-100 0.544s:-100 0.576s:-100 0.608s:-100 0.64s:-100 0.672s:-100 0.704s:-100 4s:-100"/><band lo="32" hi="51" knots="0s:-100 0.032s:-100 0.064s:-100 0.096s:-100 0.128s:-100 0.16s:-100 0.192s:-100 0.224s:-100 0.256s:-100 0.288s:-100 0.32s:-100 0.352s:-100 0.384s:-100 0.416s:-100 0.448s:-100 0.48s:-100 0.512s:-100 0.544s:-100 0.576s:-100 0.608s:-100 0.64s:-100 0.672s:-100 0.704s:-100 4s:-100"/><band lo="51" hi="77" knots="0s:-100 0.032s:-100 0.064s:-100 0.096s:-100 0.128s:-100 0.16s:-100 0.192s:-100 0.224s:-100 0.256s:-100 0.288s:-100 0.32s:-100 0.352s:-100 0.384s:-100 0.416s:-100 0.448s:-100 0.48s:-100 0.512s:-100 0.544s:-100 0.576s:-100 0.608s:-100 0.64s:-100 0.672s:-100 0.704s:-100 4s:-100"/><band lo="77" hi="115" knots="0s:-100 0.032s:-100 0.064s:-100 0.096s:-100 0.128s:-100 0.16s:-100 0.192s:-100 0.224s:-100 0.256s:-100 0.288s:-100 0.32s:-100 0.352s:-100 0.384s:-100 0.416s:-100 0.448s:-100 0.48s:-100 0.512s:-100 0.544s:-100 0.576s:-100 0.608s:-100 0.64s:-100 0.672s:-100 0.704s:-100 4s:-100"/><band lo="115" hi="160" knots="0s:-100 0.032s:-100 0.064s:-100 0.096s:-100 0.128s:-100 0.16s:-100 0.192s:-100 0.224s:-100 0.256s:-100 0.288s:-100 0.32s:-100 0.352s:-100 0.384s:-100 0.416s:-100 0.448s:-100 0.48s:-100 0.512s:-100 0.544s:-100 0.576s:-100 0.608s:-100 0.64s:-100 0.672s:-100 0.704s:-100 4s:-100"/><band lo="160" hi="224" knots="0s:-100 0.032s:-100 0.064s:-100 0.096s:-100 0.128s:-100 0.16s:-100 0.192s:-100 0.224s:-100 0.256s:-100 0.288s:-100 0.32s:-100 0.352s:-100 0.384s:-100 0.416s:-100 0.448s:-100 0.48s:-100 0.512s:-100 0.544s:-100 0.576s:-100 0.608s:-100 0.64s:-100 0.672s:-100 0.704s:-100 4s:-100"/><band lo="224" hi="301" knots="0s:-100 0.032s:-100 0.064s:-100 0.096s:-100 0.128s:-100 0.16s:-100 0.192s:-100 0.224s:-100 0.256s:-100 0.288s:-100 0.32s:-100 0.352s:-100 0.384s:-100 0.416s:-100 0.448s:-100 0.48s:-100 0.512s:-100 0.544s:-100 0.576s:-100 0.608s:-100 0.64s:-100 0.672s:-100 0.704s:-100 4s:-100"/><band lo="301" hi="397" knots="0s:-100 0.032s:-100 0.064s:-100 0.096s:-100 0.128s:-100 0.16s:-100 0.192s:-100 0.224s:-100 0.256s:-100 0.288s:-100 0.32s:-100 0.352s:-100 0.384s:-100 0.416s:-100 0.448s:-100 0.48s:-100 0.512s:-100 0.544s:-100 0.576s:-100 0.608s:-100 0.64s:-100 0.672s:-100 0.704s:-100 4s:-100"/><band lo="397" hi="512" knots="0s:-100 0.032s:-100 0.064s:-100 0.096s:-100 0.128s:-100 0.16s:-100 0.192s:-100 0.224s:-100 0.256s:-100 0.288s:-100 0.32s:-100 0.352s:-100 0.384s:-100 0.416s:-100 0.448s:-100 0.48s:-100 0.512s:-100 0.544s:-100 0.576s:-100 0.608s:-100 0.64s:-100 0.672s:-100 0.704s:-100 4s:-100"/></g></audio></metadata></g></svg>]]></metadata>
+  <title>A round enamel kettle on a gas stove with a blue flame and rising steam</title>
+  <style>.joint{transform-origin:0px 0px;transform-box:view-box}
+@keyframes kf_lid{0%,30%{transform:translate(0px,0px) rotate(0deg) scale(1)}35%{transform:translate(0px,-3px) rotate(-4deg) scale(1)}40%{transform:translate(0px,0px) rotate(3deg) scale(1)}45%{transform:translate(0px,-3px) rotate(-4deg) scale(1)}50%{transform:translate(0px,0px) rotate(3deg) scale(1)}55%{transform:translate(0px,-3px) rotate(-4deg) scale(1)}60%,100%{transform:translate(0px,0px) rotate(0deg) scale(1)}}
+.lid-motion{animation:kf_lid 4s linear 1 both}
+@keyframes kf_steam{0%{transform:translate(0px,20px) rotate(0deg) scale(0.2)}30%{transform:translate(0px,10px) rotate(0deg) scale(0.5)}65%{transform:translate(12px,-40px) rotate(0deg) scale(1.1)}100%{transform:translate(24px,-70px) rotate(0deg) scale(1.3)}}
+.steam-motion{animation:kf_steam 4s linear 1 both}
+</style>
+  <defs>
+    <linearGradient id="r-wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3e6d3"/>
+      <stop offset="1" stop-color="#e2cfb6"/>
+    </linearGradient>
+    <linearGradient id="r-stove" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a4f57"/>
+      <stop offset="1" stop-color="#25282e"/>
+    </linearGradient>
+    <linearGradient id="r-grate" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1a1b1f"/>
+      <stop offset="0.5" stop-color="#3b3d44"/>
+      <stop offset="1" stop-color="#1a1b1f"/>
+    </linearGradient>
+    <radialGradient id="r-enamel" cx="0.35" cy="0.3" r="0.75">
+      <stop offset="0" stop-color="#7fd0c4"/>
+      <stop offset="0.6" stop-color="#2f9a8c"/>
+      <stop offset="1" stop-color="#17544d"/>
+    </radialGradient>
+    <linearGradient id="r-lid" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2a7f74"/>
+      <stop offset="0.4" stop-color="#6cc5b8"/>
+      <stop offset="1" stop-color="#1c5c54"/>
+    </linearGradient>
+    <linearGradient id="r-wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a06a3c"/>
+      <stop offset="1" stop-color="#5e3a1f"/>
+    </linearGradient>
+    <radialGradient id="r-flame" cx="0.5" cy="0.8" r="0.7">
+      <stop offset="0" stop-color="#e8f6ff" stop-opacity="0.95"/>
+      <stop offset="0.5" stop-color="#4fa8ff" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#2a4fd6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="r-steam" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="r-heat" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffb070" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#ffb070" stop-opacity="0"/>
+    </radialGradient>
+    <path id="r-shape-puff" d="M -30 0 Q -30 -24 -8 -26 Q 0 -44 20 -34 Q 40 -30 34 -8 Q 40 10 16 12 Q 0 22 -14 12 Q -32 14 -30 0 Z" fill="url(#r-steam)"/>
+    <path id="r-shape-flame" d="M 0 0 Q -10 -8 -6 -22 Q -2 -30 0 -40 Q 4 -30 6 -22 Q 10 -8 0 0 Z" fill="url(#r-flame)"/>
+  </defs>
+
+  <g id="g-wall" data-role="object" data-object-id="wall">
+    <rect x="0" y="0" width="1024" height="576" fill="url(#r-wall)"/>
+    <path d="M 0 120 L 1024 120 L 1024 124 L 0 124 Z" fill="#d6c0a2"/>
+  </g>
+
+  <g id="g-stove" data-role="object" data-object-id="stove">
+    <g id="g-stove-top" data-role="part" data-object-id="stove">
+      <path d="M 240 420 L 784 420 L 800 490 L 224 490 Z" fill="url(#r-stove)"/>
+      <path d="M 240 420 L 784 420 L 786 428 L 238 428 Z" fill="#6a707a"/>
+    </g>
+    <g id="g-stove-grate" data-role="part" data-object-id="stove">
+      <path d="M 380 404 L 644 404 L 644 412 L 380 412 Z" fill="url(#r-grate)"/>
+      <path d="M 392 404 L 400 404 L 400 424 L 392 424 Z M 624 404 L 632 404 L 632 424 L 624 424 Z M 508 404 L 516 404 L 516 424 L 508 424 Z" fill="#1a1b1f"/>
+    </g>
+    <g id="g-stove-knobs" data-role="part" data-object-id="stove">
+      <circle cx="300" cy="462" r="12" fill="#1a1b1f"/>
+      <circle cx="724" cy="462" r="12" fill="#1a1b1f"/>
+    </g>
+  </g>
+
+  <g id="g-heat" data-role="effect">
+    <ellipse cx="512" cy="410" rx="150" ry="30" fill="url(#r-heat)"/>
+  </g>
+  <g id="g-flame" data-role="object" data-object-id="flame">
+    <use href="#r-shape-flame" transform="translate(452 424) rotate(-10) scale(1)"/>
+    <use href="#r-shape-flame" transform="translate(482 424) rotate(-4) scale(1)"/>
+    <use href="#r-shape-flame" transform="translate(512 424) rotate(0) scale(1)"/>
+    <use href="#r-shape-flame" transform="translate(542 424) rotate(4) scale(1)"/>
+    <use href="#r-shape-flame" transform="translate(572 424) rotate(10) scale(1)"/>
+  </g>
+
+  <g id="g-kettle" data-role="object" data-object-id="kettle">
+    <g id="g-kettle-handle" data-role="part" data-object-id="kettle">
+      <path d="M 436 250 Q 440 170 512 166 Q 584 170 588 250 L 572 250 Q 568 186 512 184 Q 456 186 452 250 Z" fill="url(#r-wood)"/>
+    </g>
+    <g id="g-kettle-spout" data-role="part" data-object-id="kettle">
+      <path d="M 610 330 Q 650 320 676 266 L 694 262 L 690 278 Q 668 340 616 366 Z" fill="url(#r-enamel)"/>
+    </g>
+    <g id="g-kettle-body" data-role="part" data-object-id="kettle">
+      <path d="M 512 240 Q 620 240 634 330 Q 644 400 600 404 L 424 404 Q 380 400 390 330 Q 404 240 512 240 Z" fill="url(#r-enamel)"/>
+      <path d="M 450 280 Q 470 262 500 260 Q 470 274 456 300 Z" fill="#ffffff" fill-opacity="0.45"/>
+      <path d="M 396 380 L 628 380 L 628 388 L 396 388 Z" fill="#17544d" fill-opacity="0.5"/>
+    </g>
+    <g id="g-kettle-lid" data-role="part" data-object-id="kettle" transform="translate(512 248)">
+      <g class="lid-motion joint">
+        <path d="M -60 0 Q -50 -20 0 -22 Q 50 -20 60 0 Z" fill="url(#r-lid)"/>
+        <path d="M -8 -22 L 8 -22 L 8 -34 L -8 -34 Z" fill="url(#r-wood)"/>
+        <ellipse cx="0" cy="-36" rx="12" ry="5" fill="url(#r-wood)"/>
+      </g>
+    </g>
+  </g>
+
+  <g id="g-steam" data-role="effect" transform="translate(690 250)">
+    <g class="steam-motion joint">
+      <use href="#r-shape-puff" transform="translate(0 0) rotate(0) scale(1)"/>
+      <use href="#r-shape-puff" transform="translate(22 -50) rotate(14) scale(1)"/>
+      <use href="#r-shape-puff" transform="translate(6 -104) rotate(-10) scale(2)"/>
+    </g>
+  </g>
+
+  <!-- bottom band y 490-576 (15 %) left empty for a subtitle -->
+
+<style>
+/* sub-1: 0.2s-1.8s */
+    @keyframes kf_sub_1{0%{opacity:0}5%{opacity:1}45%,100%{opacity:0}}
+    .sub-1{opacity:0;animation:kf_sub_1 4s steps(1,end) 1 both}
+    /* sub-2: 2s-3.8s */
+    @keyframes kf_sub_2{0%{opacity:0}50%{opacity:1}95%,100%{opacity:0}}
+    .sub-2{opacity:0;animation:kf_sub_2 4s steps(1,end) 1 both}
+</style>
+<g id="sub-1" class="sub-1">
+    <text x="512" y="540" text-anchor="middle" paint-order="stroke" stroke="#000" stroke-width="6" font-family="sans-serif" font-size="30" fill="#fff" xml:space="preserve">The water starts to stir.</text>
+  </g>
+  <g id="sub-2" class="sub-2">
+    <text x="512" y="540" text-anchor="middle" paint-order="stroke" stroke="#000" stroke-width="6" font-family="sans-serif" font-size="30" fill="#fff" xml:space="preserve">The kettle sings: tea is ready.</text>
+  </g>
+<script><![CDATA[
+/*
+ * CodeAudio decoder and player.
+ *
+ * Clean-room implementation of the CodeAudio format described in
+ * references/codeaudio-spec.md (MDCT main layer + stochastic background).
+ * It is not derived from any Qwen-SVG sample code.
+ *
+ * Browser: inline it in an SVG <script> inside a CDATA section. On load it
+ * finds the audio document (the text of the metadata element with id
+ * av-export-audio, or the first g element whose id starts with "audio-"),
+ * decodes it, plays it with Web Audio and
+ * drives every animation in the document from the audio clock.
+ * Root attributes it sets:
+ *   data-audio-state    starting | playing | ended | autoplay-blocked | unavailable
+ *   data-visual-state   waiting | running | ended
+ *   data-playback-time  audio position in seconds, 3 decimals
+ *
+ * Node: require() it and call decode(text, { DOMParser }) with a DOMParser
+ * (for example from jsdom). It returns { rate, samples: Float32Array, duration }.
+ */
+(function (global) {
+  "use strict";
+
+  var AUDIO_NS = "urn:audio-mdct";
+  var SVG_NS = "http://www.w3.org/2000/svg";
+  var HOPS = [128, 192, 256, 384, 512, 576, 768, 1024, 1152, 1536];
+  var BAND_HZ = [0, 150, 300, 500, 800, 1200, 1800, 2500, 3500, 4700, 6200];
+  var MAX_CHARS = 2000000;
+  var MAX_SAMPLES = 1440000;
+  var GROUP_FRAMES = 16;
+  var PRNG_SEED = 73421;
+  var TEN7 = BigInt(10000000);
+
+  function fail(message) {
+    throw new Error("CodeAudio: " + message);
+  }
+
+  // Integers: optional minus, no plus, no leading zeros ("-0" reads as 0).
+  function strictInt(text, name, lo, hi) {
+    if (text === null || !/^-?(0|[1-9][0-9]*)$/.test(text)) fail(name + " is not an integer: " + text);
+    var v = Number(text) || 0;
+    if (v < lo || v > hi) fail(name + " out of range " + lo + ".." + hi + ": " + text);
+    return v;
+  }
+
+  function decimal(text, name) {
+    if (text === null || !/^[0-9]+(\.[0-9]+)?$/.test(text)) fail(name + " is not a decimal: " + text);
+    return Number(text);
+  }
+
+  // "12.25s" -> frame index, exact: at * rate / hop must be an integer.
+  function frameOf(text, rate, hop, frameCount, name) {
+    var m = /^([0-9]+)(?:\.([0-9]{1,7}))?s$/.exec(text || "");
+    if (!m) fail(name + " is not a time: " + text);
+    var scaled = BigInt(m[1]) * TEN7 + BigInt((m[2] || "").padEnd(7, "0") || "0");
+    var num = scaled * BigInt(rate);
+    var den = BigInt(hop) * TEN7;
+    if (num % den !== BigInt(0)) fail(name + " is not on the frame grid: " + text);
+    var t = Number(num / den);
+    if (t >= frameCount) fail(name + " is past the last frame: " + text);
+    return t;
+  }
+
+  function children(el) {
+    var out = [];
+    for (var n = el.firstChild; n; n = n.nextSibling) {
+      if (n.nodeType === 1) out.push(n);
+      else if (n.nodeType === 3 && /\S/.test(n.nodeValue)) fail("unexpected text in <" + el.localName + ">");
+    }
+    return out;
+  }
+
+  function expect(el, localName, name) {
+    if (el.namespaceURI !== AUDIO_NS || el.localName !== localName) fail(name + " must be <" + localName + "> in " + AUDIO_NS);
+  }
+
+  function bandEdges(rate, hop) {
+    var hz = BAND_HZ.concat([rate / 2]);
+    return hz.map(function (f) {
+      return Math.min(hop, Math.max(0, Math.ceil((f * 2 * hop) / rate - 0.5)));
+    });
+  }
+
+  // Parse and validate the audio document. Returns the track description.
+  function parseTrack(text, options) {
+    if (typeof text !== "string") fail("input must be a string");
+    if (text.length > MAX_CHARS) fail("input longer than " + MAX_CHARS + " characters");
+    // Written without the literal markup so this script can sit inside a document that is validated.
+    if (/<!(DOCTYPE|ENTITY)/i.test(text)) fail("DOCTYPE and ENTITY declarations are not allowed");
+    var Parser = (options && options.DOMParser) || global.DOMParser;
+    if (!Parser) fail("no DOMParser available");
+    var doc = new Parser().parseFromString(text, "image/svg+xml");
+    if (doc.getElementsByTagName("parsererror").length) fail("XML parse error");
+    var root = doc.documentElement;
+    if (!root || root.namespaceURI !== SVG_NS || root.localName !== "svg") fail("root must be an SVG <svg> element");
+    var audios = doc.getElementsByTagNameNS(AUDIO_NS, "audio");
+    if (audios.length !== 1) fail("expected exactly one <audio> element, found " + audios.length);
+    var audio = audios[0];
+
+    var rate = strictInt(audio.getAttribute("rate"), "rate", 16000, 24000);
+    if (rate !== 16000 && rate !== 24000) fail("rate must be 16000 or 24000");
+    var samples = strictInt(audio.getAttribute("samples"), "samples", 1, MAX_SAMPLES);
+    var dm = /^([0-9]+)(?:\.([0-9]+))?s$/.exec(audio.getAttribute("duration") || "");
+    if (!dm) fail("duration is not a time: " + audio.getAttribute("duration"));
+    var frac = dm[2] || "";
+    var scale = BigInt(10) ** BigInt(frac.length);
+    var diff = (BigInt(dm[1]) * scale + BigInt(frac || "0")) * BigInt(rate) - BigInt(samples) * scale;
+    if (diff < 0) diff = -diff;
+    if (diff * BigInt(1000) > BigInt(2) * scale) fail("duration does not match samples / rate");
+    var pm = /^mdct-r(16000|24000)-h([0-9]+)-q9-legacybg$/.exec(audio.getAttribute("profile") || "");
+    if (!pm) fail("unknown profile: " + audio.getAttribute("profile"));
+    if (Number(pm[1]) !== rate) fail("profile rate does not match rate");
+    var hop = Number(pm[2]);
+    if (HOPS.indexOf(hop) < 0 || String(hop) !== pm[2]) fail("unsupported hop " + pm[2]);
+    var noiseGain = decimal(audio.getAttribute("noiseGain"), "noiseGain");
+    if (noiseGain > 2) fail("noiseGain above 2");
+    var peak = decimal(audio.getAttribute("peak"), "peak");
+    if (peak !== 0 && peak !== 0.99) fail("peak must be 0 or 0.99");
+    var frameCount = Math.ceil(samples / hop) + 1;
+
+    var layers = children(audio);
+    if (layers.length !== 2) fail("<audio> must have exactly two children");
+    expect(layers[0], "g", "first layer");
+    expect(layers[1], "g", "second layer");
+    if (layers[0].getAttribute("id") !== "mdct-main") fail("first layer must be g#mdct-main");
+    if (layers[1].getAttribute("id") !== "stochastic-background") fail("second layer must be g#stochastic-background");
+
+    // Main layer: rows[t] = { gain, q: Int8Array(hop) } for coded frames.
+    var edges = [hop / 16, hop / 4, hop / 2, hop];
+    var rows = new Map();
+    var lastSegment = -1;
+    var lastRow = -1;
+    children(layers[0]).forEach(function (seg) {
+      expect(seg, "g", "segment");
+      var s = frameOf(seg.getAttribute("at"), rate, hop, frameCount, "segment at");
+      if (s % GROUP_FRAMES !== 0) fail("segment start frame " + s + " is not a multiple of 16");
+      if (s <= lastSegment) fail("segment start frames must increase");
+      lastSegment = s;
+      var gainDb = strictInt(seg.getAttribute("gainDb"), "gainDb", -200, 60);
+      children(seg).forEach(function (row) {
+        expect(row, "cosine", "row");
+        var t = frameOf(row.getAttribute("at"), rate, hop, frameCount, "cosine at");
+        if (t < s || t >= s + GROUP_FRAMES) fail("row frame " + t + " is outside its segment");
+        if (t <= lastRow) fail("row frames must increase");
+        lastRow = t;
+        var g = gainDb + strictInt(row.getAttribute("gainOffsetDb"), "gainOffsetDb", -260, 260);
+        if (g < -200 || g > 60) fail("row gain " + g + " dB out of range");
+        var binsText = row.getAttribute("bins");
+        if (!binsText) fail("empty bins");
+        var q = new Int8Array(hop);
+        var end = 0;
+        binsText.split(" ").forEach(function (run) {
+          if (!/^[0-9]+:-?[0-9]+(,-?[0-9]+)*$/.test(run)) fail("bad run: " + run);
+          var parts = run.split(":");
+          var start = strictInt(parts[0], "run start", 0, hop - 1);
+          if (start < end) fail("runs overlap or are out of order at " + run);
+          var values = parts[1].split(",");
+          if (values.length > 16) fail("run longer than 16 values: " + run);
+          var limit = hop;
+          for (var i = 0; i < edges.length; i++) if (edges[i] > start) { limit = edges[i]; break; }
+          if (start + values.length > limit) fail("run crosses the bin edge " + limit + ": " + run);
+          values.forEach(function (v, i) {
+            q[start + i] = strictInt(v, "coefficient", -9, 9);
+          });
+          end = start + values.length;
+        });
+        rows.set(t, { gain: g, q: q });
+      });
+    });
+
+    // Background layer: 11 bands with dB knots on the frame grid.
+    var bandEls = children(layers[1]);
+    if (bandEls.length !== 11) fail("expected 11 bands, found " + bandEls.length);
+    var lohi = bandEdges(rate, hop);
+    var bands = bandEls.map(function (band, b) {
+      expect(band, "band", "band");
+      var lo = strictInt(band.getAttribute("lo"), "lo", 0, hop);
+      var hi = strictInt(band.getAttribute("hi"), "hi", 0, hop);
+      if (lo !== lohi[b] || hi !== lohi[b + 1]) fail("band " + b + " must span bins " + lohi[b] + ".." + lohi[b + 1]);
+      var knotText = band.getAttribute("knots");
+      if (!knotText) fail("band " + b + " has no knots");
+      var last = -1;
+      var knots = knotText.split(" ").map(function (k) {
+        var i = k.lastIndexOf(":");
+        if (i < 0) fail("bad knot: " + k);
+        var f = frameOf(k.slice(0, i), rate, hop, frameCount, "knot time");
+        if (f <= last) fail("knot frames must increase");
+        last = f;
+        return [f, strictInt(k.slice(i + 1), "knot dB", -120, 10)];
+      });
+      if (knots[0][0] !== 0) fail("first knot must be at frame 0");
+      if (knots[knots.length - 1][0] !== frameCount - 1) fail("last knot must be at frame " + (frameCount - 1));
+      return { lo: lo, hi: hi, knots: knots };
+    });
+
+    return { rate: rate, samples: samples, hop: hop, frameCount: frameCount, noiseGain: noiseGain,
+      peak: peak, rows: rows, bands: bands };
+  }
+
+  // dB value of a knot list at frame t (linear in dB between knots).
+  function envelope(knots, t) {
+    for (var i = 1; i < knots.length; i++) {
+      if (t <= knots[i][0]) {
+        var f0 = knots[i - 1][0], d0 = knots[i - 1][1];
+        return d0 + ((knots[i][1] - d0) * (t - f0)) / (knots[i][0] - f0);
+      }
+    }
+    return knots[knots.length - 1][1];
+  }
+
+  // basis_k[j] = w[j] * cos(pi/N * (j + 0.5 + N/2) * (k + 0.5)), cosine by Chebyshev recurrence.
+  function makeBasis(hop) {
+    var len = 2 * hop;
+    var w = new Float64Array(len);
+    for (var j = 0; j < len; j++) w[j] = Math.sin((Math.PI * (j + 0.5)) / len);
+    var cache = new Map();
+    return function (k) {
+      var row = cache.get(k);
+      if (row) return row;
+      row = new Float64Array(len);
+      var theta = (Math.PI / hop) * (k + 0.5);
+      var phase = theta * (0.5 + hop / 2);
+      var twoCos = 2 * Math.cos(theta);
+      var prev = Math.cos(phase - theta);
+      var cur = Math.cos(phase);
+      for (var j = 0; j < len; j++) {
+        row[j] = w[j] * cur;
+        var next = twoCos * cur - prev;
+        prev = cur;
+        cur = next;
+      }
+      cache.set(k, row);
+      return row;
+    };
+  }
+
+  function synthesize(track) {
+    var N = track.hop;
+    var basis = makeBasis(N);
+    var mix = new Float32Array(track.samples + 3 * N);
+    var coef = new Float64Array(N);
+    var s = PRNG_SEED | 0;
+    var sqrt3 = Math.sqrt(3);
+    for (var t = 0; t < track.frameCount; t++) {
+      coef.fill(0);
+      var row = track.rows.get(t);
+      if (row) {
+        var gain = Math.pow(10, row.gain / 20);
+        for (var k = 0; k < N; k++) {
+          var q = row.q[k];
+          if (q !== 0) {
+            var m = Math.abs(q) / 9;
+            coef[k] = (q < 0 ? -1 : 1) * gain * m * m;
+          }
+        }
+      }
+      for (var b = 0; b < track.bands.length; b++) {
+        var band = track.bands[b];
+        var db = envelope(band.knots, t);
+        var amp = db <= -100 ? 0 : track.noiseGain * Math.pow(10, db / 20) * sqrt3;
+        for (var kb = band.lo; kb < band.hi; kb++) {
+          if (row && row.q[kb] !== 0) continue;
+          s ^= s << 13;
+          s ^= s >>> 17;
+          s ^= s << 5;
+          coef[kb] = amp * ((s >>> 0) / 2147483648 - 1);
+        }
+      }
+      var base = t * N;
+      for (var kk = 0; kk < N; kk++) {
+        var a = coef[kk];
+        if (a === 0) continue;
+        var bk = basis(kk);
+        for (var j = 0; j < 2 * N; j++) mix[base + j] += a * bk[j];
+      }
+    }
+    var out = mix.slice(N, N + track.samples);
+    if (track.peak === 0.99) {
+      var max = 0;
+      for (var i = 0; i < out.length; i++) max = Math.max(max, Math.abs(out[i]));
+      if (max > 0.99) {
+        var g = 0.99 / max;
+        for (var i2 = 0; i2 < out.length; i2++) out[i2] = out[i2] * g;
+      }
+    }
+    return out;
+  }
+
+  function decode(text, options) {
+    var track = parseTrack(text, options);
+    var samples = synthesize(track);
+    return { rate: track.rate, samples: samples, duration: track.samples / track.rate, hop: track.hop };
+  }
+
+  // ---------------------------------------------------------------- player
+
+  function audioSource(doc) {
+    var meta = doc.getElementById("av-export-audio");
+    if (meta) return meta.textContent;
+    var groups = doc.getElementsByTagNameNS(SVG_NS, "g");
+    for (var i = 0; i < groups.length; i++) {
+      var id = groups[i].getAttribute("id") || "";
+      if (id.indexOf("audio-") === 0) {
+        return '<svg xmlns="' + SVG_NS + '">' + new XMLSerializer().serializeToString(groups[i]) + "</svg>";
+      }
+    }
+    return null;
+  }
+
+  function createPlayer(doc) {
+    var svg = doc.documentElement;
+    var state = { audio: "starting", duration: 0, ctx: null, startAt: 0, running: false };
+    var hint = null;
+
+    function setAudio(value) {
+      state.audio = value;
+      svg.setAttribute("data-audio-state", value);
+    }
+    function setVisual(value) {
+      svg.setAttribute("data-visual-state", value);
+    }
+
+    // Put every CSS/Web animation and SMIL timeline at position p seconds.
+    function seek(p) {
+      var ms = Math.round(p * 1000);
+      svg.setAttribute("data-playback-time", (ms / 1000).toFixed(3));
+      if (doc.getAnimations) {
+        doc.getAnimations().forEach(function (anim) {
+          if (anim.playState !== "paused") anim.pause();
+          anim.currentTime = ms;
+        });
+      }
+      if (typeof svg.pauseAnimations === "function") {
+        svg.pauseAnimations();
+        svg.setCurrentTime(ms / 1000);
+      }
+    }
+
+    function showHint() {
+      var vb = svg.viewBox && svg.viewBox.baseVal;
+      var w = vb && vb.width ? vb.width : 300;
+      var h = vb && vb.height ? vb.height : 150;
+      var x0 = vb ? vb.x : 0;
+      var y0 = vb ? vb.y : 0;
+      var r = Math.max(12, Math.round(Math.min(w, h) * 0.05));
+      hint = doc.createElementNS(SVG_NS, "g");
+      hint.setAttribute("id", "codeaudio-play-hint");
+      hint.setAttribute("transform", "translate(" + Math.round(x0 + w - 2 * r) + " " + Math.round(y0 + h - 2 * r) + ")");
+      hint.setAttribute("style", "cursor:pointer");
+      var c = doc.createElementNS(SVG_NS, "circle");
+      c.setAttribute("r", String(r));
+      c.setAttribute("fill", "rgba(0,0,0,0.55)");
+      var p = doc.createElementNS(SVG_NS, "path");
+      var a = Math.round(r * 0.45);
+      p.setAttribute("d", "M" + -Math.round(a * 0.7) + " " + -a + " L" + a + " 0 L" + -Math.round(a * 0.7) + " " + a + " Z");
+      p.setAttribute("fill", "#fff");
+      hint.appendChild(c);
+      hint.appendChild(p);
+      svg.appendChild(hint);
+    }
+
+    function finish() {
+      if (state.audio === "ended") return;
+      state.running = false;
+      seek(state.duration);
+      setAudio("ended");
+      setVisual("ended");
+    }
+
+    function tick() {
+      if (!state.running) return;
+      var p = Math.min(Math.max(state.ctx.currentTime - state.startAt, 0), state.duration);
+      seek(p);
+      if (p >= state.duration && state.ctx.currentTime - state.startAt > state.duration + 0.25) finish();
+      else global.requestAnimationFrame(tick);
+    }
+
+    function play(buffer) {
+      if (hint && hint.parentNode) hint.parentNode.removeChild(hint);
+      var src = state.ctx.createBufferSource();
+      src.buffer = buffer;
+      src.connect(state.ctx.destination);
+      src.onended = finish;
+      state.startAt = state.ctx.currentTime;
+      src.start(state.startAt);
+      state.running = true;
+      setAudio("playing");
+      setVisual("running");
+      global.requestAnimationFrame(tick);
+    }
+
+    function runWithoutAudio(reason) {
+      // No sound: let the visuals play on their own clock.
+      setAudio("unavailable");
+      svg.setAttribute("data-audio-error", reason);
+      if (doc.getAnimations) doc.getAnimations().forEach(function (anim) { anim.play(); });
+      if (typeof svg.unpauseAnimations === "function") svg.unpauseAnimations();
+      setVisual("running");
+    }
+
+    function start() {
+      setAudio("starting");
+      setVisual("waiting");
+      seek(0);
+      var text = audioSource(doc);
+      if (!text) return runWithoutAudio("no audio track");
+      var decoded;
+      try {
+        decoded = decode(text);
+      } catch (err) {
+        console.error(err.message);
+        return runWithoutAudio("decode failed");
+      }
+      state.duration = decoded.duration;
+      var Ctx = global.AudioContext || global.webkitAudioContext;
+      if (!Ctx) return runWithoutAudio("no Web Audio");
+      state.ctx = new Ctx();
+      var buffer = state.ctx.createBuffer(1, decoded.samples.length, decoded.rate);
+      buffer.getChannelData(0).set(decoded.samples);
+      var timeout = new Promise(function (resolve) { global.setTimeout(resolve, 700); });
+      var resumed = state.ctx.state === "running" ? Promise.resolve() : Promise.race([state.ctx.resume(), timeout]);
+      resumed.then(function () {
+        if (state.ctx.state === "running") return play(buffer);
+        setAudio("autoplay-blocked");
+        showHint();
+        svg.addEventListener("click", function onClick() {
+          svg.removeEventListener("click", onClick);
+          state.ctx.resume().then(function () { play(buffer); });
+        });
+      });
+    }
+
+    return { start: start, seek: seek, state: state };
+  }
+
+  var api = { decode: decode, parseTrack: parseTrack, bandEdges: bandEdges, createPlayer: createPlayer };
+
+  if (typeof module === "object" && module.exports) {
+    module.exports = api;
+  } else {
+    global.CodeAudio = api;
+    var doc = global.document;
+    if (doc && doc.documentElement && doc.documentElement.namespaceURI === SVG_NS) {
+      var boot = function () {
+        api.player = createPlayer(doc);
+        global.setTimeout(api.player.start, 0);
+      };
+      if (doc.readyState === "complete") boot();
+      else global.addEventListener("load", boot);
+    }
+  }
+})(typeof window !== "undefined" ? window : globalThis);
+
+]]></script>
+</svg>

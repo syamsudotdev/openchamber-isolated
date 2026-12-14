@@ -1,0 +1,20 @@
+{
+  "skill_name": "svg-codelanguage",
+  "_assertion_sources": "Expected text: the input file evals/files/poem.txt (an original poem written for this eval). Structure thresholds: ../svg-codemedia-compose/tests/structure_ranges.json.",
+  "evals": [
+    {
+      "id": 1,
+      "eval_name": "poem-title-card-editable-text",
+      "prompt": "Here is a four-line poem I wrote (poem.txt). Typeset it into a 1024x576 SVG title card as real editable text, not outlines, so I can fix typos later. Keep my line breaks and punctuation exactly. Save it as poem-card.svg in the output folder.",
+      "expected_output": "poem-card.svg: one <text> per poem line with x and y, the text of each line identical to the input, in a paragraph group; loads in Chromium without errors.",
+      "files": ["evals/files/poem.txt"],
+      "expectations": [
+        "poem-card.svg parses as XML and its root is an SVG <svg> element with a viewBox",
+        "poem-card.svg has exactly 4 <text> elements and their textContent values equal the 4 lines of poem.txt byte for byte, in order",
+        "every <text> element in poem-card.svg has x and y attributes",
+        "structure_report.py passes every check on poem-card.svg with --lines poem.txt",
+        "render_check.cjs reports 0 console errors and 0 page errors for poem-card.svg"
+      ]
+    }
+  ]
+}

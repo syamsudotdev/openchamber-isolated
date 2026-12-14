@@ -1,0 +1,17 @@
+{"duration": 4.0, "tracks": [
+  {"id": "lid", "timing": "linear", "keys": [
+    {"t": 0, "rotate": 0},
+    {"t": 1.2, "rotate": 0},
+    {"t": 1.4, "rotate": -4, "translate": [0, -3]},
+    {"t": 1.6, "rotate": 3},
+    {"t": 1.8, "rotate": -4, "translate": [0, -3]},
+    {"t": 2.0, "rotate": 3},
+    {"t": 2.2, "rotate": -4, "translate": [0, -3]},
+    {"t": 2.4, "rotate": 0},
+    {"t": 4.0, "rotate": 0}]},
+  {"id": "steam", "timing": "linear", "keys": [
+    {"t": 0, "translate": [0, 20], "scale": 0.2},
+    {"t": 1.2, "translate": [0, 10], "scale": 0.5},
+    {"t": 2.6, "translate": [12, -40], "scale": 1.1},
+    {"t": 4.0, "translate": [24, -70], "scale": 1.3}]}
+]}

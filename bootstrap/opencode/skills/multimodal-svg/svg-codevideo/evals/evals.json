@@ -1,0 +1,20 @@
+{
+  "skill_name": "svg-codevideo",
+  "_assertion_sources": "Structure thresholds: ../svg-codemedia-compose/tests/structure_ranges.json (measured on the published Qwen-SVG samples). Frame comparison: ../svg-codemedia-compose/scripts/render_frames.cjs (pixel comparison only).",
+  "evals": [
+    {
+      "id": 1,
+      "eval_name": "paper-boat-4s-animation",
+      "prompt": "Make a 4-second animated SVG of a paper boat sailing across a pond from left to right. While it moves, the triangular sail should rock back and forth around its base. It should play once and stop at the end. Save it as paper-boat.svg in the output folder.",
+      "expected_output": "paper-boat.svg: grouped CodeImage artwork with CSS keyframes named kf_*, every animation 4 s, linear or steps(1,end) timing, fill both/forwards, the rocking sail in the pivot pattern; renders without errors and changes over time.",
+      "files": [],
+      "expectations": [
+        "paper-boat.svg parses as XML and its root is an SVG <svg> element with a viewBox",
+        "structure_report.py passes every image and video check on paper-boat.svg: kf_ keyframe names, every animation names a @keyframes, one shared duration, timing linear|steps(1,end), fill both|forwards, pivot pattern on rotating groups, plus the image checks",
+        "the shared animation duration of paper-boat.svg is 4 seconds",
+        "render_check.cjs reports 0 console errors and 0 page errors and at least 2 animations (CSS/Web Animations plus SMIL elements) for paper-boat.svg",
+        "frames rendered at t = 0 s and t = 2 s differ in more than 0.5 % of pixels"
+      ]
+    }
+  ]
+}
