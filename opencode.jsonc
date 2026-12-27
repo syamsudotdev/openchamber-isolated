@@ -12,16 +12,22 @@
   ],
   "agents": {
     "build": {
-      "disabled": true
     },
     "plan": {
-      "disabled": true
     },
     "explore": {
+    },
+    "explorer": {
+      "permissions": [
+        {
+          "action": "edit",
+          "resource": "*",
+          "effect": "deny"
+        }
+      ],
       "disabled": true
     },
     "general": {
-      "disabled": true
     }
   },
   "lsp": true,
@@ -37,6 +43,10 @@
         "type": "remote",
         "url": "https://mcp.atlassian.com/v2/mcp"
       },
+      "monid": {
+        "type": "remote",
+        "url": "https://mcp.monid.ai/v1"
+      },
       "figma": {
         "type": "local",
         "command": [
@@ -48,6 +58,10 @@
         "environment": {
           "FIGMA_API_KEY": "{env:FIGMA_API_KEY}"
         }
+      },
+      "inspicado": {
+        "type": "remote",
+        "url": "https://inspicado.com/api/mcp"
       }
     }
   },

@@ -43,12 +43,15 @@
       },
       "designer": {
         "model": "claude-agent/opus",
-        "variant": "low",
+        "variant": "high",
         "skills": [
           "compose-screens-footguns",
-          "compose-visuals-footguns"
+          "compose-visuals-footguns",
+          "inspicado"
         ],
-        "mcps": []
+        "mcps": [
+          "inspicado"
+        ]
       },
       "fixer": {
         "model": "opencode-go/deepseek-v4.1-flash",

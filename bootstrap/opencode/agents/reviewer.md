@@ -1,8 +1,8 @@
 ---
 description: Review changes without modifying files
 mode: subagent
-model: opencode-go/deepseek-v4.1-flash
-variant: high
+model: opencode-go/deepseek-v4.1-flash#high
+disabled: true
 permissions:
   - action: edit
     resource: "*"
