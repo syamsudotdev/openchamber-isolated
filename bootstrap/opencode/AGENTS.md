@@ -67,6 +67,20 @@ Remove unused files, references, and declarations that your change creates.
 
 Inspect your diff before your final response. Revert unrelated changes that you made with the edit tool. Do not revert changes that you did not make.
 
+### Tests
+
+Do not write new unit tests. A unit test calls an internal function or class directly instead of a public entry point of the app. Change an existing unit test only when it is broken.
+
+Write integration tests that run the real production code across multiple files.
+
+Interact with an interactive app only through its UI layer. Interact with a server only through its public API paths.
+
+Do not use a mock, a stub, or a fake unless it is absolutely necessary. Use one only for something outside the app boundary, such as I/O, the network, or an external service.
+
+Make each test able to run on headless CI. Use Playwright in headless mode for a web app. Use Robolectric for a native Android app.
+
+For another platform, search for the best mainstream test tools that fit it. Present the options, and wait for the user's approval before you use one. A subagent reports the options to its requester.
+
 ## 5. Commands
 
 Run Python only through `uv run`. Do not use bare `pip`.

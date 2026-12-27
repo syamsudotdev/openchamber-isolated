@@ -198,6 +198,8 @@ Use this workflow to select the checks for each claim.
 
 Apply the Test Evidence rules to each technique in this workflow.
 
+Apply the Tests rules from AGENTS.md to each technique in this workflow. A technique selects the inputs and the expected results. Run each check that executes app code through the UI layer or the public API paths.
+
 #### Planning
 
 In each plan, list each claim, its technique, its expected-value source, and the stage of each check.
@@ -210,13 +212,21 @@ Use a metamorphic relation when a rule connects the results of related inputs an
 
 Use differential testing for pure logic where a defect has a high cost, such as pricing, authorization rules, state transitions, serializers, and calculations.
 
+Use fuzz testing for code that reads untrusted or complex input, such as parsers, decoders, and deep links. Check that the code does not crash, hang, or accept invalid input.
+
+Use conformance testing when code must follow a published specification or a shared interface. Run the official test suite when one exists. Run the same tests on each implementation.
+
+Use a fitness check for a measurable quality of the whole system, such as module dependency rules, startup time, or application size. Give each check a fixed limit.
+
+Use integration testing for behavior that crosses multiple files, such as an API path that writes to a real database or a screen that loads data from a local test server.
+
 Use an end-to-end user journey for each claim that a user can observe.
 
 For state that concurrent events, retries, or event order can change, write a state-transition property: generate random event sequences, and check that each transition starts from an allowed prior state.
 
 Before implementation, write each journey: the initial state, each action, the expected observable result, and the failure condition.
 
-For a technology that is not Android or web, ask the user to find the developer tools that can drive and observe the app.
+For a platform that is not Android or web, search for the best mainstream tools that can drive and observe the app on headless CI. Present the options, and wait for the user's approval.
 
 #### Coding
 
@@ -244,7 +254,9 @@ Give the same random, fuzzed, or table-driven inputs to both implementations, an
 
 #### Testing
 
-Run data-driven, property, metamorphic, and differential checks before end-to-end journeys.
+Run data-driven, property, metamorphic, differential, fuzz, and conformance checks before integration tests.
+
+Run integration tests and fitness checks before end-to-end journeys.
 
 Run each generated-input check with a fixed seed, and print the seed and the case count in the test output.
 
@@ -254,11 +266,11 @@ Report a generated-input pass as sampled evidence, with the seed and the case co
 
 Run end-to-end journeys last, on the integrated build.
 
-For a web journey, use Playwright Test with locator assertions, and set `trace: 'retain-on-failure'`.
+For a web journey, use Playwright Test in headless mode with locator assertions, and set `trace: 'retain-on-failure'`.
 
 ### Defects in Existing Code
 
-When a check finds a defect in existing code and the user did not request a fix, add a deterministic reproduction test that fails on the current code.
+When a check finds a defect in existing code and the user did not request a fix, add a deterministic integration test that reproduces the defect and fails on the current code.
 
 Record the failed assertion of each reproduction test on the current code.
 
@@ -376,11 +388,11 @@ Examples of contract sentences:
 
 | Approach | Contract sentence in the brief |
 |---|---|
-| Data-driven | `parsePrice("1,50 €")` returns `150`. Source: requirement R-3. |
-| Property | For every valid `User`, `decode(encode(u)) == u`. |
-| Metamorphic | Adding a zero-amount line does not change `total()`. |
-| Differential | `fastTax(x) == refTax(x)` for the same generated inputs. `refTax` is at `test/ref/RefTax.kt`. |
-| State-transition | Over random `play/pause/seek/stop` sequences, each transition starts from a state that `PlayerState.kt` allows. |
+| Data-driven | `POST /prices` with `"1,50 €"` returns `150`. Source: requirement R-3. |
+| Property | For every valid user, `GET /users/{id}` returns the user that `POST /users` created. |
+| Metamorphic | Adding a zero-amount line does not change the total that `GET /cart` returns. |
+| Differential | For the same generated inputs, `GET /tax` returns the same value as the reference implementation in the brief. |
+| State-transition | Over random `play/pause/seek/stop` sequences through the player controls in the UI, each transition starts from a state that the state model in the brief allows. |
 | Journey (designer) | Initial state, actions, expected visible result, failure condition. |
 
 Name the exact check commands in each Fixer brief. The Fixer runs no JVM build without an assigned command.
@@ -642,6 +654,8 @@ Run the parent acceptance gate after delegated work is complete.
 Report the final status from the parent session.
 
 ## Android Projects
+
+Use Robolectric for each automated Android test that you write. An Android journey with `adb` is a manual check. It does not replace the automated test.
 
 For an Android journey, ask the user to confirm that the journey needs no scrolling, because a scrolling list can hide a step of the journey.
 
